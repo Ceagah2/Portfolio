@@ -1,5 +1,47 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+test("ícones estão disponíveis nas páginas e na exportação", async ({
+  browser,
+  request,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    baseURL,
+  });
+  const page = await context.newPage();
+  for (const path of ["/", "/pt-br/", "/en/", "/es/", "/inexistente/"]) {
+    await page.goto(path);
+    await expect(
+      page.locator('link[rel="icon"][href="/favicon.ico"]'),
+    ).toHaveCount(1);
+    for (const size of [16, 32, 48, 192, 512]) {
+      await expect(
+        page.locator(
+          `link[rel="icon"][href="/favicon-${size}.png"][sizes="${size}x${size}"]`,
+        ),
+      ).toHaveCount(1);
+    }
+    await expect(
+      page.locator(
+        'link[rel="apple-touch-icon"][href="/apple-touch-icon.png"][sizes="180x180"]',
+      ),
+    ).toHaveCount(1);
+  }
+  for (const [path, type] of [
+    ["/favicon.ico", "image/x-icon"],
+    ...[16, 32, 48, 192, 512].map((size) => [
+      `/favicon-${size}.png`,
+      "image/png",
+    ]),
+    ["/apple-touch-icon.png", "image/png"],
+  ]) {
+    const response = await request.get(path);
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toContain(type);
+  }
+  await context.close();
+});
 test("HTML estático, 404 e retorno pelo teclado", async ({ browser }) => {
   const context = await browser.newContext({
     javaScriptEnabled: false,
