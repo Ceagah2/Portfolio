@@ -1,10 +1,48 @@
 @import "tailwindcss" source("../");
-body {
-  background: #0d0b14;
-  color: #faf7ff;
-  font-family: Arial, sans-serif;
+@source "../components";
+:root {
+  color-scheme: light dark;
+  --background: light-dark(#fcfaff, #0d0b14);
+  --foreground: light-dark(#211733, #faf7ff);
+  --muted: light-dark(#f0e9fa, #191425);
+  --muted-foreground: light-dark(#534961, #c3bdcf);
+  --primary: light-dark(#6933ae, #c39aff);
+  --primary-foreground: light-dark(#fff, #170d25);
+  --action-hover: light-dark(#50248b, #decaff);
+  --border: light-dark(#e2d9ef, #30293f);
+  --ring: light-dark(#6933ae, #c39aff);
 }
-a:focus-visible {
-  outline: 3px solid #c39aff;
+[data-theme="light"] {
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-action-hover: var(--action-hover);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --radius-lg: 0.625rem;
+}
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font:
+    1.0625rem/1.6 Arial,
+    sans-serif;
+}
+:focus-visible {
+  outline: 3px solid var(--ring);
   outline-offset: 5px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }

@@ -66,3 +66,12 @@ Antes do deploy, identificar a última versão estável ou a configuração ante
 - Falha controlada em cópia local com a asserção do teste invertida retornou código 1 antes do build. O teste original foi restaurado.
 - Capturas da [raiz desktop](docs/evidencias/1440.png), [raiz mobile](docs/evidencias/390.png), [404 desktop](docs/evidencias/404-1440.png) e [404 mobile](docs/evidencias/404-390.png).
 - Pendente vincular o remoto correto, executar o workflow e validar a falha no Actions, revisar a PR e obter aceite visual. Nenhum deploy.
+
+## Meta 02 · Design System em revisão
+
+Carlos confirmou que a Meta 01 funcionou localmente. A base feat/v3 recebeu os arquivos da fundação. A PR da Meta 02 ajusta as configurações herdadas do Vite.
+
+- Q02 · Botão, títulos, Hero e detalhes nativos com foco visível. Testes de teclado, tema e axe-core em Chromium.
+- Q05 · Inventário de 15 matrizes em docs/assets.json. Hero com variantes AVIF/WebP. A página de demonstração carrega uma imagem de cada vez. Os demais derivados entram nas metas das respectivas telas.
+- Validação local inicial em 320, 390, 768, 1024 e 1440 px. Cinco testes unitários e cinco testes de navegador passaram. Nenhum PNG embutido no HTML da raiz.
+- Pendentes revisão visual de Carlos, CI e merge na feat/v2. Preferência persistente e controle manual do tema pertencem à meta 03.

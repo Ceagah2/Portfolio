@@ -34,3 +34,45 @@ for (const url of ["/", "/inexistente/"]) {
     }
   });
 }
+for (const colorScheme of ["dark", "light"] as const) {
+  test("componentes e mídia " + colorScheme, async ({ page }, info) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    const assets: string[] = [];
+    page.on("request", (req) => {
+      if (req.url().includes("/images/hero-")) assets.push(req.url());
+    });
+    await page.goto("/");
+    await expect(page.getByRole("img")).toHaveJSProperty("complete", true);
+    expect(
+      await page
+        .locator("img")
+        .evaluate((i) => (i as HTMLImageElement).naturalWidth),
+    ).toBeGreaterThan(0);
+    expect(assets).toHaveLength(1);
+    expect(assets[0]).toContain("hero-" + colorScheme);
+    expect(
+      await page
+        .locator("html")
+        .evaluate((el) => getComputedStyle(el).scrollBehavior),
+    ).toBe("auto");
+    await page.keyboard.press("Tab");
+    await expect(
+      page.getByRole("link", { name: "Explorar componentes" }),
+    ).toBeFocused();
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Space");
+    await expect(page.locator("details").first()).toHaveAttribute("open", "");
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+    for (const width of [320, 390, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(width);
+      await page.screenshot({
+        path: info.outputPath(colorScheme + "-" + width + ".png"),
+        fullPage: true,
+      });
+    }
+  });
+}
