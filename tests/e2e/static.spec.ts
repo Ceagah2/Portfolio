@@ -59,9 +59,12 @@ for (const colorScheme of ["dark", "light"] as const) {
         .evaluate((el) => getComputedStyle(el).scrollBehavior),
     ).toBe("auto");
     await page.keyboard.press("Tab");
-    await expect(page.getByRole("radio", { name: "Sistema" })).toBeFocused();
+    await expect(
+      page.getByRole("link", { name: "Pular para o conteúdo" }),
+    ).toBeFocused();
+    await page.getByRole("radio", { name: "Sistema" }).focus();
     await page.keyboard.press("Tab");
-    await expect(page.locator("summary").first()).toBeFocused();
+    await expect(page.locator("header summary:visible").last()).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(
       page.getByRole("link", { name: "Explorar componentes" }),

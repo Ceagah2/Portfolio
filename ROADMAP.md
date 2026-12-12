@@ -86,3 +86,11 @@ Carlos confirmou que a Meta 01 funcionou localmente. A base feat/v3 recebeu os a
 ## Meta 03 · Idiomas (F02)
 
 PR #5 integrada na feat/v3. A raiz neutra destaca a preferência salva sem redirecionar. As três páginas estáticas têm lang, textos, controles, alt, canonical e alternates próprios. Por enquanto existe apenas a entidade Home. A página 404 global usa português. Verificar yarn fcheck e as rotas /pt-br/, /en/ e /es/. Ao trocar de uma versão antiga, limpar o cache gerado .next se o TypeScript ainda referenciar as rotas anteriores.
+
+## Meta 04 · Navegação (F01–03)
+
+- A PR #6 de idiomas foi integrada à feat/v3. A Meta 04 usa essa base.
+- SiteHeader e SiteFooter com destino da marca por idioma, atalho para o conteúdo, menu responsivo e retorno ao topo. A troca de idioma preserva a âncora da seção e a preferência de tema.
+- Os cinco destinos usam seções resumidas da prévia. Conteúdo final da Home na Meta 05. Contato encaminha ao GitHub até a Meta 10.
+- Validação proposta em /pt-br/, /en/ e /es/ com Tab, Shift+Tab, Espaço, Enter e Escape. Conferir foco, mudança de viewport, recarga e preferência salva. Capturas no artefato Playwright do CI.
+- Manter noindex até a etapa de publicação. Sem merge ou deploy nesta entrega.
