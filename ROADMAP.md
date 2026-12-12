@@ -75,3 +75,10 @@ Carlos confirmou que a Meta 01 funcionou localmente. A base feat/v3 recebeu os a
 - Q05 · Inventário de 15 matrizes em docs/assets.json. Hero com variantes AVIF/WebP. A página de demonstração carrega uma imagem de cada vez. Os demais derivados entram nas metas das respectivas telas.
 - Validação local inicial em 320, 390, 768, 1024 e 1440 px. Cinco testes unitários e cinco testes de navegador passaram. Nenhum PNG embutido no HTML da raiz.
 - Pendentes revisão visual de Carlos, CI e merge na feat/v2. Preferência persistente e controle manual do tema pertencem à meta 03.
+
+## Meta 03 · Temas (F03) em revisão
+
+- Meta 02 integrada à feat/v3 pela PR #4. Carlos validou a prévia e solicitou acesso direto à escolha de tema.
+- Seletor de tema no cabeçalho, com Claro, Escuro e Sistema. Preferência local quando disponível, sem dependência de armazenamento para trocar de tema na página.
+- Verificar em Chromium a navegação por setas, persistência, mudança de preferência do sistema, variante do Hero e funcionamento sem JS. A ilustração segue o sistema sem JS. Com JS, o espaço é reservado até a hidratação para evitar baixar uma variante incorreta.
+- A etapa F02 de internacionalização permanece pendente. O seletor deve integrar o menu definitivo na Meta 04.

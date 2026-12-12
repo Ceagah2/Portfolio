@@ -17,6 +17,7 @@ test("HTML estático, 404 e retorno pelo teclado", async ({ browser }) => {
   await page.keyboard.press("Enter");
   await expect(page).toHaveTitle("ceagah.dev | Fundação");
   await expect(page.locator("main h1")).toHaveText("ceagah.dev");
+  await expect(page.locator("img")).toBeVisible();
   await context.close();
 });
 for (const url of ["/", "/inexistente/"]) {
@@ -56,6 +57,8 @@ for (const colorScheme of ["dark", "light"] as const) {
         .evaluate((el) => getComputedStyle(el).scrollBehavior),
     ).toBe("auto");
     await page.keyboard.press("Tab");
+    await expect(page.getByRole("radio", { name: "Sistema" })).toBeFocused();
+    await page.keyboard.press("Tab");
     await expect(
       page.getByRole("link", { name: "Explorar componentes" }),
     ).toBeFocused();
@@ -76,3 +79,51 @@ for (const colorScheme of ["dark", "light"] as const) {
     }
   });
 }
+test("escolha manual, recarga e retorno ao sistema", async ({ page }) => {
+  const images: string[] = [];
+  page.on("request", (req) => {
+    if (req.url().includes("/images/hero-")) images.push(req.url());
+  });
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/");
+  const art = async (value: string) => {
+    await expect
+      .poll(() =>
+        page.locator("img").evaluate((e) => (e as HTMLImageElement).currentSrc),
+      )
+      .toContain("hero-" + value);
+    await expect(page.locator("body")).toHaveCSS(
+      "background-color",
+      value === "light" ? "rgb(252, 250, 255)" : "rgb(13, 11, 20)",
+    );
+  };
+  await art("dark");
+  await page.getByText("Claro", { exact: true }).click();
+  await art("light");
+  images.length = 0;
+  await page.reload();
+  await expect(page.getByRole("radio", { name: "Claro" })).toBeChecked();
+  await art("light");
+  expect(images.filter((i) => i.includes("hero-dark"))).toEqual([]);
+  await page.getByRole("radio", { name: "Claro" }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("radio", { name: "Escuro" })).toBeChecked();
+  await page.emulateMedia({ colorScheme: "light" });
+  await art("dark");
+  await page.keyboard.press("ArrowRight");
+  await art("light");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await art("dark");
+});
+test("funciona com armazenamento bloqueado", async ({ page }) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(window, "localStorage", {
+      get() {
+        throw Error("blocked");
+      },
+    }),
+  );
+  await page.goto("/");
+  await page.getByText("Escuro", { exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});
