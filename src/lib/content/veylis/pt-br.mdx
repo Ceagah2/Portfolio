@@ -1,0 +1,21 @@
+## A ideia
+
+Às vezes, reler uma pergunta diz tanto quanto a resposta. No Veylis, quero que a pessoa possa voltar ao que pensou durante uma leitura de tarô e perceber o que mudou.
+
+## Por que essa stack?
+
+React Native e Expo para o app. No backend, NestJS separa a autenticação das regras de leitura. Clerk cuida da identidade e Prisma descreve as relações entre contas e leituras no PostgreSQL.
+
+## Da especificação ao teste · SDD
+
+Escrevi a regra de entrada em duas partes. No primeiro acesso autenticado, criar a conta local. Nos próximos, recuperar a mesma conta. O teste precisa repetir o acesso para provar a segunda parte.
+
+<ExpandableContent summary="Uma decisão de produto">
+
+Criar a conta sob demanda evita sincronizar cadastros antes do primeiro uso, mas coloca a responsabilidade de tratar acessos repetidos na API.
+
+</ExpandableContent>
+
+## O que levo adiante
+
+Identidade e histórico têm ciclos diferentes. A próxima validação é acompanhar esse vínculo pelo app, do login à consulta de uma leitura anterior.
