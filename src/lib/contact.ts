@@ -88,6 +88,7 @@ export const copy = {
   ),
 };
 export async function send(message: Message, token: string, key: string) {
+  if (!token.trim() || !key.trim()) return "error";
   const controller = new AbortController();
   const signal = controller.signal;
   const timer = setTimeout(() => controller.abort(), 15000);

@@ -5,6 +5,8 @@ const mock = `
 const onload=new URL(document.currentScript.src).searchParams.get("onload")
 window.hcaptcha={
  render(el,options){
+ el.dataset.theme=options.theme
+ el.dataset.sitekey=options.sitekey
  for(const [name,callback] of [["Solve",options.callback],["Expire",options["expired-callback"]],["Fail",options["error-callback"]]]){
  const button=document.createElement("button")
  button.textContent=name
@@ -67,6 +69,7 @@ test("envio único, falha do serviço, nova tentativa e sucesso", async ({
   await page.route(endpoint, async (route) => {
     const body = route.request().postDataJSON();
     expect(body).toMatchObject({
+      access_key: "test-only",
       name: "Carlos",
       email: "dev@example.org",
       message: "Teste local",
@@ -155,4 +158,25 @@ test("idioma do contato e alternativa sem JavaScript", async ({
     plain.locator("main a[href='https://github.com/Ceagah2']"),
   ).toBeVisible();
   await plain.close();
+});
+test("captcha respeita o sistema e o tema escolhido sem reutilizar o token", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await fill(page);
+  const verify = page.getByRole("button", { name: "Iniciar verificação" });
+  await verify.press("Space");
+  const widget = page.locator("[data-sitekey]");
+  await expect(widget).toHaveAttribute(
+    "data-sitekey",
+    "50b2fe65-b00b-4b9e-ad62-3ba471098be2",
+  );
+  await expect(widget).toHaveAttribute("data-theme", "dark");
+  await page.getByText("Solve", { exact: true }).press("Enter");
+  await page.getByText("Claro", { exact: true }).click();
+  await expect(widget).toHaveAttribute("data-theme", "light");
+  await submit(page).click();
+  await expect(page.getByRole("status")).toContainText("Conclua");
+  await expect(page.getByRole("group", { name: "hCaptcha" })).toBeFocused();
+  await expect(page.locator("#message")).toHaveValue("Teste local");
 });

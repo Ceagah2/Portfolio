@@ -27,7 +27,7 @@ function choose(value: Theme) {
   }
   window.dispatchEvent(new Event(change));
 }
-function useTheme() {
+export function useTheme() {
   return useSyncExternalStore(subscribe, read, () => null);
 }
 

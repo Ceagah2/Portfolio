@@ -44,3 +44,11 @@ it.each([
     ),
   ).toBe("error");
 });
+it("não transmite dados sem a chave pública ou a verificação", async () => {
+  const request = vi.fn();
+  vi.stubGlobal("fetch", request);
+  const fields = { name: "Carlos", email: "dev@example.org", message: "Teste" };
+  expect(await send(fields, " ", "test-only")).toBe("error");
+  expect(await send(fields, "token", "")).toBe("error");
+  expect(request).not.toHaveBeenCalled();
+});

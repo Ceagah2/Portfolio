@@ -1,5 +1,12 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useTheme } from "./theme-switcher";
+import {
+  useSyncExternalStore,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { useForm, useWatch } from "react-hook-form";
 import HCaptcha from "@hcaptcha/react-hcaptcha";
 import { Button } from "@/components/ui/button";
@@ -18,6 +25,15 @@ const key = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
 const sitekey =
   process.env.NEXT_PUBLIC_HCAPTCHA_SITE_KEY?.trim() ||
   "50b2fe65-b00b-4b9e-ad62-3ba471098be2";
+const darkQuery = "(prefers-color-scheme: dark)";
+function subscribeSystem(update: () => void) {
+  const media = window.matchMedia?.(darkQuery);
+  media?.addEventListener("change", update);
+  return () => media?.removeEventListener("change", update);
+}
+function systemDark() {
+  return window.matchMedia?.(darkQuery).matches ?? false;
+}
 export function ContactForm({ locale: l }: { locale: Locale }) {
   const {
     register,
@@ -30,7 +46,19 @@ export function ContactForm({ locale: l }: { locale: Locale }) {
   const [show, setShow] = useState(false);
   const [status, setStatus] = useState<Status>();
   const [loaded, setLoaded] = useState(false);
+  const preference = useTheme();
+  const dark = useSyncExternalStore(subscribeSystem, systemDark, () => false);
+  const theme =
+    preference === "system" || !preference
+      ? dark
+        ? "dark"
+        : "light"
+      : preference;
   const token = useRef("");
+  // A remounted widget must never reuse the previous challenge.
+  const widgetRef = useCallback((widget: HCaptcha | null) => {
+    if (!widget) token.current = "";
+  }, []);
   const pending = useRef(false);
   const verification = useRef<HTMLDivElement>(null);
   function invalidate(reason: "expired" | "blocked") {
@@ -73,6 +101,7 @@ export function ContactForm({ locale: l }: { locale: Locale }) {
     <form
       noValidate
       onSubmit={submit}
+      aria-label={c.title[l]}
       aria-busy={busy}
       className="rounded-2xl bg-muted/50 border border-border p-5 sm:p-8"
     >
@@ -125,9 +154,17 @@ export function ContactForm({ locale: l }: { locale: Locale }) {
         {key && (
           <>
             <p className="text-sm text-muted-foreground">{c.privacy[l]}</p>
-            <div ref={verification} tabIndex={-1}>
+            <div
+              ref={verification}
+              role="group"
+              aria-label="hCaptcha"
+              tabIndex={-1}
+            >
               {show ? (
                 <HCaptcha
+                  key={theme}
+                  ref={widgetRef}
+                  theme={theme}
                   sitekey={sitekey}
                   size="compact"
                   languageOverride={l === "pt-br" ? "pt-BR" : l}
@@ -136,7 +173,7 @@ export function ContactForm({ locale: l }: { locale: Locale }) {
                   onReady={() => setLoaded(true)}
                   onVerify={(value) => {
                     if (!pending.current) {
-                      token.current = value;
+                      token.current = value.trim();
                       setLoaded(true);
                       setStatus(undefined);
                     }
@@ -150,6 +187,7 @@ export function ContactForm({ locale: l }: { locale: Locale }) {
                   variant="outline"
                   onClick={() => {
                     setStatus(undefined);
+                    verification.current?.focus();
                     setShow(true);
                   }}
                 >
