@@ -16,8 +16,8 @@ test("HTML estático, 404 e retorno pelo teclado", async ({ browser }) => {
   ).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page).toHaveTitle("ceagah.dev | Portfólio");
-  await expect(page.locator("main h1")).toHaveText("ceagah.dev");
-  await expect(page.locator("img")).toBeVisible();
+  await expect(page.locator("main h1")).toContainText("Carlos");
+  await expect(page.locator("main header img")).toBeVisible();
   await context.close();
 });
 for (const url of ["/", "/pt-br/", "/inexistente/"]) {
@@ -49,10 +49,13 @@ for (const colorScheme of ["dark", "light"] as const) {
       if (req.url().includes("/images/hero-")) assets.push(req.url());
     });
     await page.goto("/pt-br/");
-    await expect(page.getByRole("img")).toHaveJSProperty("complete", true);
+    await expect(page.locator("main header img")).toHaveJSProperty(
+      "complete",
+      true,
+    );
     expect(
       await page
-        .locator("img")
+        .locator("main header img")
         .evaluate((i) => (i as HTMLImageElement).naturalWidth),
     ).toBeGreaterThan(0);
     expect(assets).toHaveLength(1);
@@ -71,10 +74,11 @@ for (const colorScheme of ["dark", "light"] as const) {
     await expect(page.locator("header summary:visible").last()).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(
-      page.getByRole("link", { name: "Explorar componentes" }),
+      page.getByRole("link", { name: "Ver projetos" }),
     ).toBeFocused();
     await page.keyboard.press("Enter");
-    await page.keyboard.press("Tab");
+    await expect(page.locator("#projects")).toBeFocused();
+    await page.locator("main summary").first().focus();
     await page.keyboard.press("Space");
     await expect(page.locator("main details").first()).toHaveAttribute(
       "open",
@@ -103,7 +107,9 @@ test("escolha manual, recarga e retorno ao sistema", async ({ page }) => {
   const art = async (value: string) => {
     await expect
       .poll(() =>
-        page.locator("img").evaluate((e) => (e as HTMLImageElement).currentSrc),
+        page
+          .locator("main header img")
+          .evaluate((e) => (e as HTMLImageElement).currentSrc),
       )
       .toContain("hero-" + value);
     await expect(page.locator("body")).toHaveCSS(

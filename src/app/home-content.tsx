@@ -1,45 +1,167 @@
-import { SectionPreviews } from "@/components/shared/navigation";
-import { ArrowDown } from "lucide-react";
+import { ArrowRight, ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   PageHero,
   SectionHeading,
   ExpandableContent,
 } from "@/components/shared/editorial";
-import { ThemedHero } from "@/components/shared/theme-switcher";
+import { ThemedHero, Scene } from "@/components/shared/theme-switcher";
+import { ProjectGrid } from "@/components/shared/projects";
 import { translate, type Locale } from "@/lib/i18n/catalog";
-export function HomeContent({ locale }: { locale: Locale }) {
-  const t = translate(locale);
+import { navigation } from "@/lib/i18n/navigation";
+import { features, url, tr } from "@/lib/portfolio";
+export function HomeContent({ locale: l }: { locale: Locale }) {
+  const n = navigation[l];
+  const work = tr("Como eu trabalho", "How I work", "Cómo trabajo")[l];
   return (
-    <main id="content" tabIndex={-1} className="mx-auto w-[89%] max-w-[1160px]">
+    <main id="content" tabIndex={-1} className="wrap home">
       <PageHero
-        label={t("label")}
+        label="Front-end & mobile"
         title={
           <>
-            ceagah<span className="text-primary">.dev</span>
+            {tr("Oi, eu sou o", "Hi, I’m", "Hola, soy")[l]}{" "}
+            <span className="text-primary">Carlos.</span>
           </>
         }
-        description={t("intro")}
-        media={<ThemedHero alt={t("alt")} />}
+        description={
+          tr(
+            "Desenvolvo interfaces para a web e para o celular. Aqui eu conto como as ideias viram produtos e o que aprendo pelo caminho.",
+            "I build interfaces for the web and mobile. Here I share how ideas become products and what I learn along the way.",
+            "Desarrollo interfaces web y móviles. Aquí cuento cómo las ideas se convierten en productos y qué aprendo en el camino.",
+          )[l]
+        }
+        media={<ThemedHero alt={translate(l)("alt")} />}
       >
-        <Button asChild>
-          <a href="#componentes">
-            {t("explore")} <ArrowDown size={18} aria-hidden />
-          </a>
-        </Button>
+        <div className="flex flex-wrap gap-3">
+          <Button asChild>
+            <a href="#projects">
+              {tr("Ver projetos", "View projects", "Ver proyectos")[l]}
+              <ArrowDown size={17} aria-hidden />
+            </a>
+          </Button>
+          <Button variant="outline" asChild>
+            <a href="#work">{work}</a>
+          </Button>
+        </div>
       </PageHero>
-      <section className="border-t border-border py-12" id="componentes">
-        <SectionHeading label={t("preview")} title={t("components")} />
-        <div className="mt-6">
-          <ExpandableContent summary={t("themeQuestion")}>
-            {t("themeAnswer")}
+      <section id="projects" tabIndex={-1}>
+        <SectionHeading
+          label={n.projects}
+          title={
+            tr(
+              "O que estou construindo",
+              "What I’m building",
+              "Lo que estoy construyendo",
+            )[l]
+          }
+        />
+        <ProjectGrid locale={l} />
+        <a className="go mt-6" href={url(l, "projects")}>
+          {tr("Todos os projetos", "All projects", "Todos los proyectos")[l]}{" "}
+          <ArrowRight aria-hidden size={18} />
+        </a>
+      </section>
+      <section id="work" tabIndex={-1} className="pair">
+        <SectionHeadingBlock
+          label={work}
+          title={
+            tr(
+              "Da ideia ao teste",
+              "From idea to test",
+              "De la idea a la prueba",
+            )[l]
+          }
+        />
+        <div>
+          <p className="mb-4">
+            {
+              tr(
+                "Antes de abrir o editor, escrevo o que a pessoa precisa conseguir fazer e como vou verificar isso. É a base do Spec Driven Development (SDD).",
+                "Before opening the editor, I write down what someone needs to do and how I’ll verify it. That’s the basis of Spec Driven Development (SDD).",
+                "Antes de abrir el editor, escribo qué necesita hacer la persona y cómo lo voy a verificar. Es la base de Spec Driven Development (SDD).",
+              )[l]
+            }
+          </p>
+          <ExpandableContent
+            summary={
+              tr(
+                "O que acontece no primeiro acesso ao Veylis?",
+                "What happens on the first Veylis login?",
+                "¿Qué pasa al entrar en Veylis por primera vez?",
+              )[l]
+            }
+          >
+            {
+              tr(
+                "A conta nasce no primeiro acesso autenticado. Se a mesma pessoa voltar, deve encontrar a conta original. Esse segundo acesso vira um teste contra duplicações.",
+                "The first authenticated visit creates an account. The same person must find that account on return. That second visit becomes a test for duplicates.",
+                "La primera visita autenticada crea una cuenta. Al volver, la persona debe encontrar esa misma cuenta. La segunda visita se convierte en una prueba contra duplicados.",
+              )[l]
+            }
           </ExpandableContent>
-          <ExpandableContent summary={t("keyboard")}>
-            {t("keys")}
+          <ExpandableContent
+            summary={
+              tr(
+                "Onde entra a IA?",
+                "Where does AI fit in?",
+                "¿Dónde entra la IA?",
+              )[l]
+            }
+          >
+            {
+              tr(
+                "Uso IA para explorar alternativas e escrever código a partir da especificação. Eu reviso as mudanças, ajusto a implementação e valido o resultado.",
+                "I use AI to explore alternatives and write code from the spec. I review changes, refine the implementation and verify the result.",
+                "Uso IA para explorar alternativas y escribir código a partir de la especificación. Reviso los cambios, ajusto la implementación y valido el resultado.",
+              )[l]
+            }
           </ExpandableContent>
         </div>
       </section>
-      <SectionPreviews locale={locale} />
+      {features.map(({ key, title, alt, art, action }) => (
+        <section key={key} id={key} tabIndex={-1} className="pair">
+          <div>
+            <SectionHeading label={n[key]} title={title[l]} />
+            <p className="my-5 text-muted-foreground">{n.notes[key]}</p>
+            <a className="go" href={url(l, key)}>
+              {action[l]}
+              <ArrowRight aria-hidden size={18} />
+            </a>
+          </div>
+          <div className={key === "lab" ? "md:order-first" : ""}>
+            <Scene name={art} alt={alt[l]} />
+          </div>
+        </section>
+      ))}
+      <section id="contact" tabIndex={-1} className="text-center">
+        <h2 className="text-4xl font-bold tracking-tight">
+          {tr("Vamos conversar?", "Let’s talk", "¿Hablamos?")[l]}
+        </h2>
+        <Button className="my-6" asChild>
+          <a href="https://github.com/Ceagah2">
+            GitHub <ArrowRight size={18} aria-hidden />
+          </a>
+        </Button>
+        <div className="closing">
+          <Scene
+            name="closing"
+            alt={
+              tr(
+                "Castelo sobre o vale e o rio",
+                "Castle above a valley and river",
+                "Castillo sobre el valle y el río",
+              )[l]
+            }
+          />
+        </div>
+      </section>
     </main>
+  );
+}
+function SectionHeadingBlock(props: { label: string; title: string }) {
+  return (
+    <div>
+      <SectionHeading {...props} />
+    </div>
   );
 }

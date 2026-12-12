@@ -18,28 +18,56 @@
     "width": 1672,
     "height": 941,
     "sha256": "2fb8fec5e7061d65bc2a9a5512cee0a2573a3772c9aa50a1d7cc0b12dd094656",
-    "outputs": []
+    "outputs": [
+      {
+        "path": "public/images/ascension.webp",
+        "width": 900,
+        "height": 507,
+        "bytes": 42214
+      }
+    ]
   },
   {
     "file": "cards/ceagah.png",
     "width": 1672,
     "height": 941,
     "sha256": "3a9f30ff3ffa06f028a3d7dfd2d195542bec90e653aff94c00542945d0e47609",
-    "outputs": []
+    "outputs": [
+      {
+        "path": "public/images/ceagah.webp",
+        "width": 900,
+        "height": 507,
+        "bytes": 64500
+      }
+    ]
   },
   {
     "file": "cards/veylis.png",
     "width": 1672,
     "height": 941,
     "sha256": "8bc3067cf8039f044a846a7c2e2a2db190c2d0bb4ecc330c106d04cf94ca79ed",
-    "outputs": []
+    "outputs": [
+      {
+        "path": "public/images/veylis.webp",
+        "width": 900,
+        "height": 507,
+        "bytes": 60808
+      }
+    ]
   },
   {
     "file": "parallax/dark/master.png",
     "width": 1672,
     "height": 941,
     "sha256": "ad126799b22a20c3db6091b754fc367a8aa9de6adf139a01c95627686794121a",
-    "outputs": []
+    "outputs": [
+      {
+        "path": "public/images/closing-dark.webp",
+        "width": 1440,
+        "height": 810,
+        "bytes": 81880
+      }
+    ]
   },
   {
     "file": "art/hero-dark-v1.0.png",
@@ -78,28 +106,56 @@
     "width": 1672,
     "height": 941,
     "sha256": "8767b417ff36bedd1db14f85cca078a818e98802ea89ff61ec45302a587058f7",
-    "outputs": []
+    "outputs": [
+      {
+        "path": "public/images/lab-dark.webp",
+        "width": 900,
+        "height": 507,
+        "bytes": 99870
+      }
+    ]
   },
   {
     "file": "art/career-dark-v1.0.png",
     "width": 1448,
     "height": 1086,
     "sha256": "a79a3caa4646912a76ee0066faa949c566d9e0061ec72e09fbb1b00a2af60323",
-    "outputs": []
+    "outputs": [
+      {
+        "path": "public/images/career-dark.webp",
+        "width": 900,
+        "height": 675,
+        "bytes": 92202
+      }
+    ]
   },
   {
     "file": "art/writings-dark-v1.0.png",
     "width": 1671,
     "height": 465,
     "sha256": "e3c93aaf071464a658fc9bae9265eeb1554659a244d7e5a4a966b2251fa5ae87",
-    "outputs": []
+    "outputs": [
+      {
+        "path": "public/images/writings-dark.webp",
+        "width": 900,
+        "height": 250,
+        "bytes": 35494
+      }
+    ]
   },
   {
     "file": "parallax/light/master.png",
     "width": 1671,
     "height": 941,
     "sha256": "730c8a6cfaf9c379f433d2811e3de5805ac87a36cba0134c237c2680f82e4487",
-    "outputs": []
+    "outputs": [
+      {
+        "path": "public/images/closing-light.webp",
+        "width": 1440,
+        "height": 811,
+        "bytes": 251332
+      }
+    ]
   },
   {
     "file": "art/hero-light-v1.0.png",
@@ -138,20 +194,41 @@
     "width": 1672,
     "height": 941,
     "sha256": "1fc1b8c2c98549b1d7aa8df1fba7f60c404e937a96654c9dab5f0eadeaf98b30",
-    "outputs": []
+    "outputs": [
+      {
+        "path": "public/images/lab-light.webp",
+        "width": 900,
+        "height": 507,
+        "bytes": 111098
+      }
+    ]
   },
   {
     "file": "art/career-light-v1.0.png",
     "width": 1448,
     "height": 1086,
     "sha256": "48b17b97e3c3a784744b0ee90a7eaef08c1d927d2610c2cb8b4c22d5253f63fd",
-    "outputs": []
+    "outputs": [
+      {
+        "path": "public/images/career-light.webp",
+        "width": 900,
+        "height": 675,
+        "bytes": 109380
+      }
+    ]
   },
   {
     "file": "art/writings-light-v1.0.png",
     "width": 1671,
     "height": 470,
     "sha256": "e019bada7f25763903a33784284bba03ca7df838580adf8ae600367cfba4ecaf",
-    "outputs": []
+    "outputs": [
+      {
+        "path": "public/images/writings-light.webp",
+        "width": 900,
+        "height": 253,
+        "bytes": 44412
+      }
+    ]
   }
 ]

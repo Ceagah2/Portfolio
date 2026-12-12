@@ -46,3 +46,25 @@ body {
     scroll-behavior: smooth;
   }
 }
+.wrap {
+  @apply mx-auto w-[89%] max-w-[1160px] wrap-anywhere;
+}
+.home > section,
+.band {
+  @apply border-t border-border py-12 md:py-20 scroll-mt-5;
+}
+.pair {
+  @apply grid items-center gap-8 md:grid-cols-2 md:gap-16;
+}
+.go {
+  @apply inline-flex min-h-11 items-center gap-2 text-primary font-bold hover:underline underline-offset-4;
+}
+.home header img,
+.pair img,
+.closing img {
+  mask-image: radial-gradient(ellipse 70% 69%, black 52%, transparent 100%);
+}
+.closing img {
+  aspect-ratio: 3/1;
+  mask-image: linear-gradient(transparent, black 30%);
+}

@@ -75,3 +75,40 @@ export function ThemedHero({ alt }: { alt: string }) {
     );
   return <HeroArt alt={alt} theme={theme} />;
 }
+
+export function Scene({
+  name,
+  alt,
+}: {
+  name: "career" | "lab" | "writings" | "closing";
+  alt: string;
+}) {
+  const theme = useTheme();
+  const art = (
+    <picture>
+      {(!theme || theme === "system") && (
+        <source
+          media="(prefers-color-scheme: dark)"
+          srcSet={"/images/" + name + "-dark.webp"}
+        />
+      )}
+      <img
+        className="w-full aspect-video object-cover rounded-2xl"
+        src={
+          "/images/" + name + (theme === "dark" ? "-dark" : "-light") + ".webp"
+        }
+        width={900}
+        height={506}
+        loading="lazy"
+        alt={alt}
+      />
+    </picture>
+  );
+  return theme ? (
+    art
+  ) : (
+    <div className="aspect-video">
+      <noscript>{art}</noscript>
+    </div>
+  );
+}

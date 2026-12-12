@@ -52,6 +52,23 @@ for (const name of sources) {
       }
     }
   }
+  if (/^(cards|parallax)\/|^art\/(career|lab|writings)-/.test(name)) {
+    const landscape = name.startsWith("parallax");
+    const id = landscape
+      ? "closing-" + name.split("/")[1]
+      : name.split("/")[1].replace("-v1.0", "");
+    const path = "public/images/" + id + ".webp";
+    const info = await sharp(buffer)
+      .resize({ width: landscape ? 1440 : 900, withoutEnlargement: true })
+      .webp({ quality: 81 })
+      .toFile(path);
+    entry.outputs.push({
+      path,
+      width: info.width,
+      height: info.height,
+      bytes: info.size,
+    });
+  }
   catalog.push(entry);
 }
 await writeFile("docs/assets.json", JSON.stringify(catalog, null, 2) + "\n");

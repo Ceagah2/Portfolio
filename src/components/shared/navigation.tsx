@@ -1,4 +1,4 @@
-import { ArrowUp, Menu, ArrowUpRight } from "lucide-react";
+import { ArrowUp, Menu } from "lucide-react";
 import { home, translate, type Locale } from "@/lib/i18n/catalog";
 import { navigation, sections } from "@/lib/i18n/navigation";
 import { Disclosure, LocaleSwitcher } from "./language";
@@ -100,32 +100,5 @@ export function SiteFooter({ locale }: Props) {
         </a>
       </div>
     </footer>
-  );
-}
-export function SectionPreviews({ locale }: Props) {
-  const n = navigation[locale];
-  return (
-    <div className="grid gap-x-12 md:grid-cols-2">
-      {sections.map((id) => (
-        <section
-          id={id}
-          tabIndex={-1}
-          key={id}
-          className="scroll-mt-6 border-t border-border py-8 last:col-span-full"
-        >
-          <h2 className="mb-3 text-3xl font-bold tracking-tight">{n[id]}</h2>
-          {id === "contact" ? (
-            <a
-              className="inline-flex min-h-11 items-center gap-2 text-primary"
-              href="https://github.com/Ceagah2"
-            >
-              GitHub <ArrowUpRight size={16} aria-hidden />
-            </a>
-          ) : (
-            <p className="text-muted-foreground">{n.notes[id]}</p>
-          )}
-        </section>
-      ))}
-    </div>
   );
 }
