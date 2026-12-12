@@ -48,3 +48,17 @@ for (const path of [
     }
   });
 }
+test("atalhos seguem a ordem da linha do tempo", async ({ page }) => {
+  await page.goto("/pt-br/trajetoria/");
+  const links = page.locator("main nav a");
+  const items = page.locator("main ol li");
+  await expect(links).toHaveCount(3);
+  for (let i = 0; i < 3; i++) {
+    await expect(links.nth(i)).toHaveAttribute(
+      "href",
+      "#" + (await items.nth(i).getAttribute("id")),
+    );
+    await links.nth(i).click();
+    await expect(items.nth(i)).toBeFocused();
+  }
+});

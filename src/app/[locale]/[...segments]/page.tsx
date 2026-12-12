@@ -1,3 +1,4 @@
+import { Career } from "@/components/shared/career";
 import { notFound } from "next/navigation";
 import {
   isLocale,
@@ -75,6 +76,7 @@ export default async function Page(props: Props) {
           </p>
         </header>
         {collection === "projects" && <ProjectPage locale={l} item={item} />}
+        {collection === "career" && <Career locale={l} />}
         <div className="mt-12">{back}</div>
       </main>
       <SiteFooter locale={l} routes={routes} />
