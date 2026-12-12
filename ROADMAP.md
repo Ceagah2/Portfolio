@@ -1,0 +1,68 @@
+# Roadmap · ceagah.dev v1.0
+
+[Guia de execução](AGENTS.md) · [Requisitos](docs/SPEC.md) · [Decisões](docs/DECISIONS.md)
+
+**Situação em 12/12/2026** — layouts aprovados, documentação inicial preparada, Meta 01 em validação. A sequência começa na meta 01. Os números em “Depende” indicam pré-requisitos mínimos. Fazer uma PR por meta, sem antecipar publicação.
+
+## 01 · Fundação
+
+**Estado** Em revisão · validação local aprovada · **Requisitos** Q01, Q02 · **Decisões** D01, D02
+
+- [x] Inspecionar repositório e preservar arquivos existentes. Fixar versões compatíveis de Node, Yarn, Next.js, React e TypeScript. Registrar comandos reais e ambiente em README.
+- [x] Configurar App Router, TypeScript strict, alias de imports, Tailwind e exportação estática. Criar página mínima sem conteúdo editorial de produção e uma 404.
+- [x] Configurar ESLint, Prettier, Vitest, Testing Library, Playwright e axe-core. Implementar teste de renderização e teste de navegação sobre o build servido.
+- [ ] Criar scripts de instalação reproduzível e verificação. Rodar no GitHub Actions. Registrar verificações ainda não aplicáveis, sem criar comandos vazios.
+- [ ] Demonstrar em checkout limpo que o lockfile permanece estável, o HTML tem título e h1 sem JS, uma rota inexistente retorna 404 e o CI acusa quebra de teste.
+- [x] Anexar resultado de yarn fcheck, captura da página mínima, caminho do build e instruções para reproduzir o teste local.
+
+Fora desta PR ficam páginas finais, integrações externas, deploy e conteúdo real. Finalizada a fundação, registrar os comandos confirmados no guia.
+
+## Metas 02–14
+
+Estado inicial de cada linha: pendente. A coluna final descreve a verificação específica, além da rotina comum.
+
+| Meta | Depende | Requisitos | Entrega e prova de aceite |
+|---|---|---|---|
+| 02 · Design System | 01 | Q02, Q05 | Mapear tokens, importar primitivos e catalogar assets. Demonstrar tema, foco, estados, recortes e ausência de PNGs em base64 no HTML final. |
+| 03 · Idiomas e temas | 02 | F02, F03, Q01 | Provar exportação com rotas traduzidas. Testar URL direta, slug diferente, idioma ausente, preferência salva, troca de sistema e armazenamento indisponível. |
+| 04 · Navegação | 03 | F01–03 | Header, footer, skip link e menu mobile. Testar Escape, foco, teclado e retorno à Home. Não expor links sem destino. |
+| 05 · Home | 04 | F04, Q02 | Reproduzir as sete seções e compor os cards com dados. Comparar com os dois mockups e testar movimento reduzido. Usar fixtures somente no ambiente de teste. |
+| 06 · Projetos | 05 | F05–06, Q01 | Validar manifesto, MDX e templates com três projetos. Testar link desde a Home, rota direta, detalhes expansíveis e rejeição de slugs duplicados. |
+| 07 · Trajetória | 06 | F07 | Gerar timeline por dados. Testar intervalos sobrepostos e ordem dos atalhos. Preencher histórico definitivo após entrevista com Carlos. |
+| 08 · Lab | 06 | F08 | Testar filtros, estado vazio, destaque opcional e exclusão de uma nota privada do build inteiro. |
+| 09 · Escritos | 06 | F09 | Demonstrar lista com zero, um e vários artigos, índice, âncoras únicas, código longo, URL direta, atualização e retorno. |
+| 10 · Contato | 04 | F10, Q02 | Integrar Web3Forms e hCaptcha. Testar sucesso, falha, timeout, token expirado e duplo clique com mocks. Registrar prova de entrega autorizada antes do lançamento. |
+| 11 · SEO e métricas | 05–10 | Q03, Q04 | Rastrear exportação, checar reciprocidade, canonical, JSON-LD, sitemap e robots. Validar eventos únicos e ausência de dados do formulário. |
+| 12 · Segurança e performance | 11 | Q05 | Validar CSP e demais headers em preview. Medir Lighthouse, recursos externos, fontes e imagens em ambos os temas. Registrar configurações da borda. |
+| 13 · Auditoria | 12 | F01–10, Q01–05 | Executar matriz de telas, temas e idiomas. Testar teclado e leitores de tela. Corrigir regressões, repetir testes e documentar lacunas. |
+| 14 · Publicação | 13 | Q01–05 | Revisar curadoria, destino de contato e configurações. Com autorização, publicar build identificado, verificar DNS, HTTPS, rotas, Search Console e GA4. Documentar rollback. |
+
+## Critério comum de conclusão
+
+- [ ] Critérios específicos demonstrados, testes executados e evidências vinculadas à PR.
+- [ ] Para UI, comparar desktop e mobile, idiomas e temas. Registrar validação visual de Carlos.
+- [ ] Nenhuma pendência impeditiva oculta. Revisão técnica, merge e histórico atualizados.
+
+## Registro de execução
+
+Copiar o bloco para cada meta iniciada e manter as anteriores.
+
+- Meta e estado — pendente / em andamento / em revisão / bloqueada / concluída
+- Branch, PR e commit
+- Requisitos e cenários demonstrados
+- Testes, resultado e artefatos
+- Validação visual e editorial, quando aplicável
+- Bloqueios e próximo passo
+
+## Retorno de produção
+
+Antes do deploy, identificar a última versão estável ou a configuração anterior do domínio no primeiro lançamento. Se o teste de navegação, privacidade ou contato falhar, restaurar a versão anterior, conferir o domínio e registrar a falha. Reverter separadamente configurações externas alteradas.
+
+## Execução da meta 01 · 12/12/2026
+
+- Branch local feat/01-fundacao, código fbef131, Q01 e Q02. Exportação em out/.
+- Clone limpo, Node 24.24.0, Yarn 1.22.22, instalação com cache local e --offline --frozen-lockfile. Git permaneceu limpo após a verificação.
+- [fcheck](docs/evidencias/fcheck.log) aprovado com 1 teste unitário e 3 testes Playwright em Chromium 158. Sem violações detectadas pelo axe nas duas páginas. Uma rodada anterior teve encerramento do Chromium durante a análise da 404. A suíte final passou e a [repetição](docs/evidencias/repeticao.log) passou 9 vezes em 9 execuções de teste.
+- Falha controlada em cópia local com a asserção do teste invertida retornou código 1 antes do build. O teste original foi restaurado.
+- Capturas da [raiz desktop](docs/evidencias/1440.png), [raiz mobile](docs/evidencias/390.png), [404 desktop](docs/evidencias/404-1440.png) e [404 mobile](docs/evidencias/404-390.png).
+- Pendente vincular o remoto correto, executar o workflow e validar a falha no Actions, revisar a PR e obter aceite visual. Nenhum deploy.
