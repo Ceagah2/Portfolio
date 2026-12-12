@@ -62,3 +62,14 @@ test("atalhos seguem a ordem da linha do tempo", async ({ page }) => {
     await expect(items.nth(i)).toBeFocused();
   }
 });
+test("Lab combina assuntos e recupera a lista vazia", async ({ page }) => {
+  await page.goto("/pt-br/lab/");
+  const articles = page.locator("main article");
+  await expect(articles).toHaveCount(3);
+  await page.getByRole("button", { name: /Web/ }).click();
+  await expect(articles).toHaveCount(1);
+  await page.getByRole("button", { name: /Jogos/ }).click();
+  await expect(page.getByRole("status")).toContainText("Nenhuma");
+  await page.getByRole("button", { name: "Limpar filtros" }).click();
+  await expect(articles).toHaveCount(3);
+});

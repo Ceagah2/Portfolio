@@ -1,3 +1,5 @@
+import { Lab } from "@/components/shared/lab";
+import { labNotes } from "@/lib/lab";
 import { Career } from "@/components/shared/career";
 import { notFound } from "next/navigation";
 import {
@@ -17,8 +19,9 @@ export const dynamicParams = false;
 export function generateStaticParams({
   params,
 }: {
-  params: { locale: Locale };
+  params: { locale: string };
 }) {
+  if (!isLocale(params.locale)) return [];
   return manifest(params.locale).map(({ path }) => ({
     segments: path.split("/").slice(2, -1),
   }));
@@ -77,6 +80,7 @@ export default async function Page(props: Props) {
         </header>
         {collection === "projects" && <ProjectPage locale={l} item={item} />}
         {collection === "career" && <Career locale={l} />}
+        {collection === "lab" && <Lab locale={l} notes={labNotes(l)} />}
         <div className="mt-12">{back}</div>
       </main>
       <SiteFooter locale={l} routes={routes} />
