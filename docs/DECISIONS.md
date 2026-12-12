@@ -38,3 +38,7 @@ Para revisar uma decisão, acrescentar data, contexto, alternativa, consequênci
 Usar Node 24.24.0, Yarn 1.22.22 e versões diretas exatas no package.json. A exportação usa Webpack e caminhos com barra final. O preview local inclui 404 real e só escuta na interface de loopback. A raiz está em português com noindex temporário. Revisar a raiz na meta 03 e a política de indexação na meta 11. Repositório remoto ainda não vinculado.
 
 A linha 9 do ESLint está fora de suporte. Os plugins eslint-plugin-react, eslint-plugin-import e eslint-plugin-jsx-a11y desta instalação declaram compatibilidade até a linha 9. Mantemos 9.39.5 por compatibilidade e registramos a atualização da cadeia de lint como pendência técnica.
+
+## D11 · Entrada direta na Home
+
+Substitui P01 após a validação da Meta 04. Carlos dispensou a escolha inicial de idioma. O menu continua disponível. A regra adotada para a raiz prioriza a escolha explícita salva, o primeiro idioma compatível do navegador e por fim pt-BR. Links localizados abrem como compartilhados e não alteram a preferência manual. Sem JavaScript, a raiz exibe a Home em português com links para os demais idiomas.

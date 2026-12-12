@@ -22,6 +22,10 @@ test("HTML estático, 404 e retorno pelo teclado", async ({ browser }) => {
 });
 for (const url of ["/", "/pt-br/", "/inexistente/"]) {
   test("acessibilidade " + url, async ({ page }, info) => {
+    if (url === "/")
+      await page.addInitScript(() =>
+        localStorage.setItem("ceagah.locale", "pt-br"),
+      );
     expect((await page.goto(url))?.status()).toBe(
       url === "/inexistente/" ? 404 : 200,
     );
