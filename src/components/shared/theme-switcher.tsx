@@ -5,9 +5,9 @@ import { type Theme, themeKey } from "@/lib/theme";
 import { HeroArt } from "./hero-art";
 
 const options = [
-  ["light", "Claro", Sun],
-  ["dark", "Escuro", Moon],
-  ["system", "Sistema", Monitor],
+  ["light", Sun],
+  ["dark", Moon],
+  ["system", Monitor],
 ] as const;
 const change = "ceagah:theme";
 function subscribe(callback: () => void) {
@@ -31,14 +31,18 @@ function useTheme() {
   return useSyncExternalStore(subscribe, read, () => null);
 }
 
-export function ThemeSwitcher() {
+export function ThemeSwitcher({
+  labels,
+}: {
+  labels: Record<Theme | "theme", string>;
+}) {
   const current = useTheme();
   return (
-    <div className="mx-auto flex min-h-18 w-[89%] max-w-[1160px] justify-end pt-5">
+    <div className="flex min-h-14">
       {current && (
         <fieldset className="flex flex-wrap items-center rounded-2xl border border-border bg-muted p-1">
-          <legend className="sr-only">Tema da página</legend>
-          {options.map(([value, label, Icon]) => (
+          <legend className="sr-only">{labels.theme}</legend>
+          {options.map(([value, Icon]) => (
             <label key={value} className="cursor-pointer">
               <input
                 type="radio"
@@ -50,7 +54,7 @@ export function ThemeSwitcher() {
               />
               <span className="flex min-h-11 items-center gap-1.5 rounded-xl px-2 text-sm text-muted-foreground peer-checked:bg-primary peer-checked:font-bold peer-checked:text-primary-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring sm:px-4">
                 <Icon size={16} aria-hidden />
-                {label}
+                {labels[value]}
               </span>
             </label>
           ))}

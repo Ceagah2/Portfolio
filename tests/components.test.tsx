@@ -12,11 +12,11 @@ it("não submete formulários por padrão", () => {
 it("preserva o link e evita controles aninhados", () => {
   render(
     <Button asChild>
-      <a href="/lab">Lab</a>
+      <a href="#lab">Lab</a>
     </Button>,
   );
   expect(screen.queryByRole("button")).toBeNull();
-  expect(screen.getByRole("link").getAttribute("href")).toBe("/lab");
+  expect(screen.getByRole("link").getAttribute("href")).toBe("#lab");
 });
 it.each(["dark", "light"] as const)(
   "fixa a arte em %s independentemente do sistema",

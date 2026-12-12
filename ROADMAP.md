@@ -82,3 +82,7 @@ Carlos confirmou que a Meta 01 funcionou localmente. A base feat/v3 recebeu os a
 - Seletor de tema no cabeçalho, com Claro, Escuro e Sistema. Preferência local quando disponível, sem dependência de armazenamento para trocar de tema na página.
 - Verificar em Chromium a navegação por setas, persistência, mudança de preferência do sistema, variante do Hero e funcionamento sem JS. A ilustração segue o sistema sem JS. Com JS, o espaço é reservado até a hidratação para evitar baixar uma variante incorreta.
 - A etapa F02 de internacionalização permanece pendente. O seletor deve integrar o menu definitivo na Meta 04.
+
+## Meta 03 · Idiomas (F02)
+
+PR #5 integrada na feat/v3. A raiz neutra destaca a preferência salva sem redirecionar. As três páginas estáticas têm lang, textos, controles, alt, canonical e alternates próprios. Por enquanto existe apenas a entidade Home. A página 404 global usa português. Verificar yarn fcheck e as rotas /pt-br/, /en/ e /es/. Ao trocar de uma versão antiga, limpar o cache gerado .next se o TypeScript ainda referenciar as rotas anteriores.
