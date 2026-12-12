@@ -10,6 +10,8 @@ const types = {
   ".css": "text/css",
   ".txt": "text/plain",
   ".png": "image/png",
+  ".avif": "image/avif",
+  ".webp": "image/webp",
   ".svg": "image/svg+xml",
   ".woff2": "font/woff2",
 };

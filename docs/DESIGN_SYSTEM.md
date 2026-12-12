@@ -53,3 +53,13 @@ A Home usa largura de 89% limitada a 1160 px, internas até 1120 px. Referência
 Inventariar originais pelo papel, tema, proporção, ponto focal e texto alternativo por idioma. Preservar o avatar, o estúdio, a bússola, a bancada com Switch, o canto de escrita e o castelo. Separar os painéis diurno e noturno de Escritos e Encerramento em derivados distintos. Cards de projeto mantêm as cores originais.
 
 Em telas estreitas, preservar a ordem de leitura, empilhar cards e reposicionar o índice antes do artigo. Evitar texto sobre áreas de contraste instável. Conferir 320, 390, 768, 1024 e 1440 px, com títulos longos em espanhol e inglês. Registrar diferenças aceitáveis e capturas na PR.
+
+## Meta 02 · Implementação
+
+O catálogo [assets.json](assets.json) relaciona 15 matrizes aprovadas a dimensões, hashes e derivados. Para regenerar o Hero, execute `node scripts/assets.mjs /caminho/do/acervo` com a raiz extraída do pacote de assets e depois `yarn format`. Mantenha a pasta do acervo fora de public. Apenas os derivados utilizados entram no site.
+
+- A raiz é uma vitrine temporária e continua com noindex. A Home completa é a meta 05.
+- O tema inicial segue o sistema por CSS e picture. Ao implementar o seletor na meta 03, sincronizar data-theme no elemento html com a prop theme de HeroArt e testar a preferência salva antes do primeiro download.
+- Button segue o padrão shadcn/ui com Slot para links. Use a variante outline para ações secundárias. Não use disabled em links.
+- PageHero recebe a mídia por composição. SectionHeading cria um h2 e ExpandableContent usa details e summary nativos. As setas são decorativas.
+- O preview e a exportação usam arquivos AVIF e WebP locais, nas larguras 640 e 1200. A altura visual do Hero segue 16:9 com object-fit cover.

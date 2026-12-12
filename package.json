@@ -7,9 +7,14 @@
     "node": "24.24.0"
   },
   "dependencies": {
+    "@radix-ui/react-slot": "1.5.3",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "lucide-react": "1.91.0",
     "next": "16.5.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "tailwind-merge": "3.7.3"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
@@ -27,6 +32,7 @@
     "playwright-core": "1.66.0",
     "postcss": "8.5.35",
     "prettier": "3.10.2",
+    "sharp": "0.35.6",
     "tailwindcss": "4.3.5",
     "typescript": "5.9.3",
     "vite": "8.4.2",
@@ -36,9 +42,9 @@
     "dev": "next dev",
     "build": "next build --webpack",
     "preview": "node scripts/preview.mjs",
-    "format": "prettier --write src/app tests scripts next.config.ts playwright.config.ts vitest.config.mts eslint.config.mjs postcss.config.mjs package.json tsconfig.json .github/workflows/ci.yml",
-    "format:check": "prettier --check src/app tests scripts next.config.ts playwright.config.ts vitest.config.mts eslint.config.mjs postcss.config.mjs package.json tsconfig.json .github/workflows/ci.yml",
-    "lint": "eslint src/app tests scripts next.config.ts playwright.config.ts vitest.config.mts eslint.config.mjs postcss.config.mjs --max-warnings 0",
+    "format": "prettier --write src/app tests scripts next.config.ts playwright.config.ts vitest.config.mts eslint.config.mjs postcss.config.mjs src/components src/lib package.json tsconfig.json .github/workflows/ci.yml components.json docs/assets.json",
+    "format:check": "prettier --check src/app tests scripts next.config.ts playwright.config.ts vitest.config.mts eslint.config.mjs postcss.config.mjs src/components src/lib package.json tsconfig.json .github/workflows/ci.yml components.json docs/assets.json",
+    "lint": "eslint src/app tests scripts next.config.ts playwright.config.ts vitest.config.mts eslint.config.mjs postcss.config.mjs src/components src/lib --max-warnings 0",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test",
