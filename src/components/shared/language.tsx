@@ -1,13 +1,7 @@
 "use client";
 import { Globe } from "lucide-react";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import {
-  home,
-  isLocale,
-  languages,
-  locales,
-  type Locale,
-} from "@/lib/i18n/catalog";
+import { useEffect, useRef, useSyncExternalStore } from "react";
+import { home, languages, locales, type Locale } from "@/lib/i18n/catalog";
 import { sections } from "@/lib/i18n/navigation";
 function subscribeHash(update: () => void) {
   window.addEventListener("hashchange", update);
@@ -29,35 +23,21 @@ function save(locale: Locale) {
     /* URL remains authoritative. */
   }
 }
-export function LanguageLinks({ current }: { current?: Locale }) {
+export function LanguageLinks({ current }: { current: Locale }) {
   const section = useSyncExternalStore(subscribeHash, currentSection, () => "");
-  const [preferred, setPreferred] = useState<Locale>();
-  useEffect(() => {
-    if (current) {
-      save(current);
-      return;
-    }
-    try {
-      const saved = localStorage.getItem(key);
-      if (saved && isLocale(saved)) queueMicrotask(() => setPreferred(saved));
-    } catch {
-      /* No saved preference. */
-    }
-  }, [current]);
   return (
     <>
       {locales.map((id) => (
         <a
           key={id}
           className="block min-h-11 rounded-lg px-4 py-3 hover:bg-muted aria-[current=page]:font-bold aria-[current=page]:text-primary"
-          href={home(id) + (current ? section : "")}
+          href={home(id) + section}
           hrefLang={languages[id].lang}
           lang={languages[id].lang}
           aria-current={id === current ? "page" : undefined}
           onClick={() => save(id)}
         >
           {languages[id].name}
-          {!current && preferred === id && <span aria-hidden> ✓</span>}
         </a>
       ))}
     </>

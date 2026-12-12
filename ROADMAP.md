@@ -94,3 +94,7 @@ PR #5 integrada na feat/v3. A raiz neutra destaca a preferência salva sem redir
 - Os cinco destinos usam seções resumidas da prévia. Conteúdo final da Home na Meta 05. Contato encaminha ao GitHub até a Meta 10.
 - Validação proposta em /pt-br/, /en/ e /es/ com Tab, Shift+Tab, Espaço, Enter e Escape. Conferir foco, mudança de viewport, recarga e preferência salva. Capturas no artefato Playwright do CI.
 - Manter noindex até a etapa de publicação. Sem merge ou deploy nesta entrega.
+
+## Ajuste após a Meta 04 · F02
+
+PR #7 integrada. A decisão D11 substitui a tela inicial de idiomas. Validar acesso direto, parâmetros de campanha, seção, preferência salva, idioma explícito, armazenamento bloqueado e navegação sem JavaScript. Manter noindex até a etapa de publicação.

@@ -26,7 +26,7 @@ Next.js App Router, React, TypeScript strict e Yarn. Usar Tailwind, shadcn/ui e 
 3. Gerar HTML e metadata a partir do mesmo registro. Renderizar conteúdo no build. Isolar JS interativo em ilhas pequenas para tema, menu, formulário, filtros e medição.
 4. Servir `out/` no Cloudflare Pages. Testar URL profunda recarregada, caminhos inexistentes e arquivos estáticos com o mesmo padrão de barra final usado nos canonicals. Sem fallback universal para a Home.
 
-A raiz proposta é uma página estática de escolha de idioma com links reais. Destacar a última escolha salva sem redirecionar uma URL explícita. Não depender de middleware, cookies de servidor, ISR, Server Actions ou otimização dinâmica de imagens.
+A raiz entrega HTML da Home em português. Antes da primeira pintura, um script envia apenas o acesso sem idioma ao endereço localizado conforme D11. Preservar query e fragmento. Incluir o script na política CSP antes da publicação. Não depender de middleware, cookies de servidor, ISR, Server Actions ou otimização dinâmica de imagens.
 
 ## Integrações
 
