@@ -2,7 +2,7 @@
 
 [Guia de execução](AGENTS.md) · [Requisitos](docs/SPEC.md) · [Decisões](docs/DECISIONS.md)
 
-**Situação em 12/12/2026** — layouts aprovados, documentação inicial preparada, Meta 01 em validação. A sequência começa na meta 01. Os números em “Depende” indicam pré-requisitos mínimos. Fazer uma PR por meta, sem antecipar publicação.
+**Situação em 12/12/2026** — Metas 01 a 04 integradas na feat/v3. Metas 05 a 09 em revisão conjunta conforme D12. Próxima etapa após validação de Carlos é a Meta 10.
 
 ## 01 · Fundação
 
@@ -98,3 +98,19 @@ PR #5 integrada na feat/v3. A raiz neutra destaca a preferência salva sem redir
 ## Ajuste após a Meta 04 · F02
 
 PR #7 integrada. A decisão D11 substitui a tela inicial de idiomas. Validar acesso direto, parâmetros de campanha, seção, preferência salva, idioma explícito, armazenamento bloqueado e navegação sem JavaScript. Manter noindex até a etapa de publicação.
+
+## Metas 05 a 09 · Revisão conjunta na feat/v3
+
+Base com a PR #8 integrada. Decisão D12. A revisão visual e a aprovação dos textos continuam com Carlos.
+
+| Meta | Entrega e cenário de revisão |
+|---|---|
+| 05 · F04 | Abrir a Home nos três idiomas. Comparar as sete seções, os temas e as ilustrações. Conferir rolagem com movimento reduzido. |
+| 06 · F05 e F06 | Abrir os bastidores dos três projetos pela Home e pela listagem. Expandir a decisão de produto e trocar de idioma no detalhe. Conferir URL direta, canonical e alternates. |
+| 07 · F07 | Seguir cada atalho na Trajetória. A ordem inclui vínculos simultâneos. Confirmar os anos e os relatos de WePedal, AMORC e IntellTech. Completar os demais vínculos desde 2020 após entrevista. |
+| 08 · F08 | Combinar Web e Jogos no Lab e limpar os filtros. Conferir a contagem e o destaque. Resident Evil aparece apenas no Lab da prévia. Seleção de notas pendente. |
+| 09 · F09 | Abrir o texto da palestra em preparação, seguir o índice, trocar de idioma e voltar. Conferir autoria e leitura estimada. Data de publicação pendente. |
+
+Executar `yarn fcheck` com Chromium instalado. Conferir as capturas em test-results/ ou no artefato playwright do CI. A Home tem capturas em 320, 390, 768, 1024 e 1440 px nos dois temas. As páginas internas em português têm capturas em 320 e 1440 px. A auditoria de exportação percorre os arquivos gerados, confere destinos locais e procura um marcador de rascunho criado a cada execução. Revisão manual com leitor de tela pendente.
+
+Contato leva ao GitHub até a Meta 10. A publicação e a liberação para indexação continuam fora deste lote.

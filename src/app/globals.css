@@ -65,7 +65,7 @@ body {
   mask-image: radial-gradient(ellipse 70% 69%, black 52%, transparent 100%);
 }
 .closing img {
-  aspect-ratio: 3/1;
+  aspect-ratio: 3.55;
   mask-image: linear-gradient(transparent, black 30%);
 }
 .prose {
@@ -79,4 +79,61 @@ body {
 }
 .prose pre {
   @apply overflow-x-auto rounded-xl p-4 bg-muted;
+}
+@media (min-width: 768px) {
+  .home > header {
+    position: relative;
+    min-height: min(47vw, 620px);
+  }
+  .home > header > div:first-child {
+    position: relative;
+    z-index: 1;
+    max-width: 44%;
+  }
+  .home > header > div:last-child {
+    position: absolute;
+    right: -4%;
+    width: 70%;
+    height: 100%;
+    z-index: 0;
+  }
+  .home > header picture,
+  .home > header picture img {
+    display: block;
+    height: 100%;
+    width: 100%;
+  }
+  .home > header picture img {
+    mask-image:
+      linear-gradient(90deg, transparent 1%, black 43%),
+      linear-gradient(transparent, black 13%, black 84%, transparent);
+    mask-composite: intersect;
+  }
+  .project-story .prose {
+    max-width: none;
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    column-gap: 4rem;
+  }
+  .project-story .prose h2 {
+    grid-column: 1;
+    margin: 0;
+    padding: 2.5rem 0 1rem;
+    border-top: 1px solid var(--border);
+  }
+  .project-story .prose p {
+    grid-column: 2;
+    margin: 0;
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--border);
+  }
+  .project-story .prose details {
+    grid-column: 2;
+    margin-bottom: 2rem;
+    border-bottom: none;
+  }
+  .project-story .prose details p {
+    padding: 0;
+    border: none;
+  }
 }

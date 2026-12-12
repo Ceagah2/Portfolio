@@ -1,15 +1,6 @@
+import { visible, type State } from "./publication";
 import { tr } from "./portfolio";
 import type { Locale } from "./i18n/catalog";
-export type State = "draft" | "review" | "preview" | "published";
-export function visible<T extends { state: State }>(
-  entries: T[],
-  preview = process.env.PORTFOLIO_PREVIEW === "1" ||
-    process.env.NODE_ENV === "development",
-) {
-  return entries.filter(
-    (e) => e.state === "published" || (preview && e.state === "preview"),
-  );
-}
 type Note = {
   state: State;
   featured?: boolean;
@@ -72,7 +63,18 @@ const notes: Note[] = [
   },
 ];
 export function labNotes(l: Locale) {
-  return visible(notes).map((n) => ({
+  const marker = process.env.TEST_DRAFT;
+  const input = marker
+    ? [
+        ...notes,
+        {
+          ...notes[0],
+          state: "draft" as const,
+          body: tr(marker, marker, marker),
+        },
+      ]
+    : notes;
+  return visible(input).map((n) => ({
     title: n.title[l],
     body: n.body[l],
     topics: n.extra ? [n.topic[l], n.extra[l]] : [n.topic[l]],

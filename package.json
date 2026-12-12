@@ -7,6 +7,7 @@
     "node": "24.24.0"
   },
   "dependencies": {
+    "@mdx-js/mdx": "3.1.1",
     "@radix-ui/react-slot": "1.5.3",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
@@ -15,7 +16,8 @@
     "next-intl": "4.17.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "tailwind-merge": "3.7.3"
+    "tailwind-merge": "3.7.3",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
@@ -42,6 +44,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build --webpack",
+    "build:preview": "PORTFOLIO_PREVIEW=1 next build --webpack",
     "preview": "node scripts/preview.mjs",
     "format": "prettier --write src/app tests scripts next.config.ts playwright.config.ts vitest.config.mts eslint.config.mjs postcss.config.mjs src/components src/lib package.json tsconfig.json .github/workflows/ci.yml components.json docs/assets.json",
     "format:check": "prettier --check src/app tests scripts next.config.ts playwright.config.ts vitest.config.mts eslint.config.mjs postcss.config.mjs src/components src/lib package.json tsconfig.json .github/workflows/ci.yml components.json docs/assets.json",
@@ -49,6 +52,6 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test",
-    "fcheck": "yarn format:check && yarn lint && yarn typecheck && yarn test && yarn build && yarn e2e"
+    "fcheck": "yarn format:check && yarn lint && yarn typecheck && yarn test && node scripts/check-build.mjs && yarn e2e"
   }
 }

@@ -1,3 +1,5 @@
+import { previewEnabled } from "@/lib/publication";
+import { Writing } from "@/components/shared/writing";
 import { Lab } from "@/components/shared/lab";
 import { labNotes } from "@/lib/lab";
 import { Career } from "@/components/shared/career";
@@ -11,7 +13,9 @@ import {
 } from "@/lib/i18n/catalog";
 import { manifest } from "@/lib/manifest";
 import { navigation } from "@/lib/i18n/navigation";
-import { url } from "@/lib/portfolio";
+import Image from "next/image";
+import { Scene } from "@/components/shared/theme-switcher";
+import { features, projects, tr, url } from "@/lib/portfolio";
 import { SiteHeader, SiteFooter } from "@/components/shared/navigation";
 import { Eyebrow } from "@/components/shared/editorial";
 import { ProjectPage } from "@/components/shared/project-page";
@@ -56,6 +60,19 @@ export default async function Page(props: Props) {
   const { l, item } = await resolve(props);
   const { collection, detail, routes } = item;
   const n = navigation[l];
+  const feature = !detail && features.find((f) => f.key === collection);
+  const project = projects.find((p) => p.id === item.id);
+  const media = feature ? (
+    <Scene name={feature.art} alt={feature.alt[l]} />
+  ) : project ? (
+    <Image
+      className="rounded-2xl w-full"
+      src={"/images/" + project.id + ".webp"}
+      alt={project.alt[l]}
+      width={900}
+      height={506}
+    />
+  ) : null;
   const back = (
     <a
       className="go"
@@ -69,17 +86,27 @@ export default async function Page(props: Props) {
       <SiteHeader locale={l} routes={routes} />
       <main className="wrap py-10" id="content" tabIndex={-1}>
         {back}
-        <header className="py-10">
-          <Eyebrow>{detail ? n[collection] : "ceagah.dev"}</Eyebrow>
-          <h1 className="mt-4 max-w-[22ch] text-[clamp(2.5rem,6vw,5rem)] leading-[1.06] font-bold tracking-tighter">
-            {item.title}
-          </h1>
-          <p className="mt-5 text-xl text-muted-foreground max-w-[56ch]">
-            {item.summary}
-          </p>
+        <header className={media ? "pair py-12 md:py-16" : "py-10"}>
+          <div>
+            <Eyebrow>{detail ? n[collection] : "ceagah.dev"}</Eyebrow>
+            <h1 className="mt-4 max-w-[22ch] text-[clamp(2.5rem,6vw,5rem)] leading-[1.06] font-bold tracking-tighter">
+              {item.title}
+            </h1>
+            <p className="mt-5 text-xl text-muted-foreground max-w-[56ch]">
+              {item.summary}
+            </p>
+            {project && (
+              <p className="mt-6 text-primary font-mono text-sm">
+                {project.tag} ·{" "}
+                {tr("Em desenvolvimento", "In development", "En desarrollo")[l]}
+              </p>
+            )}
+          </div>
+          {media}
         </header>
         {collection === "projects" && <ProjectPage locale={l} item={item} />}
-        {collection === "career" && <Career locale={l} />}
+        {previewEnabled && collection === "career" && <Career locale={l} />}
+        {collection === "writing" && <Writing locale={l} item={item} />}
         {collection === "lab" && <Lab locale={l} notes={labNotes(l)} />}
         <div className="mt-12">{back}</div>
       </main>

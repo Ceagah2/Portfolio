@@ -7,7 +7,7 @@ it("rejeita caminhos repetidos e resolve equivalências pelo mesmo registro", ()
     "Duplicate",
   );
 });
-import { visible } from "@/lib/lab";
+import { visible } from "@/lib/publication";
 it("separa prévias de material privado e publicado", () => {
   const entries = [
     { state: "draft", title: "private-note-sentinel" },

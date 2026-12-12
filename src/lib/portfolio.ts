@@ -68,9 +68,9 @@ export const features = [
     title: tr("Entre a web e o mobile", "Career", "Entre la web y el móvil"),
     action: tr("Ver trajetória", "Explore my career", "Ver trayectoria"),
     alt: tr(
-      "Caminho iluminado subindo a montanha",
-      "A lit path climbing a mountain",
-      "Sendero iluminado que sube la montaña",
+      "Caderno com um mapa de caminhos ao lado de uma bússola",
+      "Notebook with a route map beside a compass",
+      "Cuaderno con un mapa de rutas junto a una brújula",
     ),
   },
   {
@@ -87,16 +87,12 @@ export const features = [
   {
     key: "writing",
     art: "writings",
-    title: tr(
-      "Procurar o seu emprego também é um emprego",
-      "Looking for a job is a job in itself",
-      "Buscar trabajo también es un trabajo",
-    ),
+    title: tr("Ideias no papel", "Ideas on paper", "Ideas en papel"),
     action: tr("Ver escritos", "Browse writing", "Ver escritos"),
     alt: tr(
-      "Poltrona e caderno junto à janela",
-      "Armchair and notebook by the window",
-      "Sillón y cuaderno junto a la ventana",
+      "Caderno aberto entre livros e uma janela",
+      "Open notebook between books and a window",
+      "Cuaderno abierto entre libros y una ventana",
     ),
   },
 ] as const;

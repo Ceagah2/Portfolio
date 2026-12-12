@@ -30,7 +30,7 @@ export const navigation: Record<Locale, Labels> = {
         "Minha experiência com interfaces para a web e aplicativos móveis.",
       lab: "Experimentos de tecnologia e jogos que faço fora do expediente.",
       writing:
-        "Bastidores da palestra “Procurar o seu emprego também é um emprego”.",
+        "Reflexões sobre carreira, tecnologia e os bastidores das minhas palestras.",
     },
   },
   en: {
@@ -49,8 +49,7 @@ export const navigation: Record<Locale, Labels> = {
       projects: "Veylis, Ascension and the making of ceagah.dev.",
       career: "My experience building interfaces for the web and mobile apps.",
       lab: "Technology and gaming experiments in my spare time.",
-      writing:
-        "Behind the scenes of my talk “Looking for a job is a job in itself”.",
+      writing: "Thoughts on careers, technology and how I prepare my talks.",
     },
   },
   es: {
@@ -69,7 +68,8 @@ export const navigation: Record<Locale, Labels> = {
       projects: "Veylis, Ascension y el desarrollo de ceagah.dev.",
       career: "Mi experiencia creando interfaces web y aplicaciones móviles.",
       lab: "Experimentos con tecnología y videojuegos en mi tiempo libre.",
-      writing: "Cómo preparo mi charla “Buscar trabajo también es un trabajo”.",
+      writing:
+        "Reflexiones sobre carrera, tecnología y cómo preparo mis charlas.",
     },
   },
 };

@@ -1,3 +1,4 @@
+import { writings } from "@/lib/writing";
 import { ArrowRight, ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -12,6 +13,7 @@ import { navigation } from "@/lib/i18n/navigation";
 import { features, url, tr } from "@/lib/portfolio";
 export function HomeContent({ locale: l }: { locale: Locale }) {
   const n = navigation[l];
+  const latest = writings()[0];
   const work = tr("Como eu trabalho", "How I work", "Cómo trabajo")[l];
   return (
     <main id="content" tabIndex={-1} className="wrap home">
@@ -121,19 +123,24 @@ export function HomeContent({ locale: l }: { locale: Locale }) {
       {features.map(({ key, title, alt, art, action }) => (
         <section key={key} id={key} tabIndex={-1} className="pair">
           <div>
-            <SectionHeading label={n[key]} title={title[l]} />
-            <p className="my-5 text-muted-foreground">{n.notes[key]}</p>
+            <SectionHeading
+              label={n[key]}
+              title={key === "writing" && latest ? latest.title[l] : title[l]}
+            />
+            <p className="my-5 text-muted-foreground">
+              {key === "writing" && latest ? latest.summary[l] : n.notes[key]}
+            </p>
             <a className="go" href={url(l, key)}>
               {action[l]}
               <ArrowRight aria-hidden size={18} />
             </a>
           </div>
-          <div className={key === "lab" ? "md:order-first" : ""}>
+          <div className={key !== "lab" ? "md:order-first" : ""}>
             <Scene name={art} alt={alt[l]} />
           </div>
         </section>
       ))}
-      <section id="contact" tabIndex={-1} className="text-center">
+      <section id="contact" tabIndex={-1}>
         <h2 className="text-4xl font-bold tracking-tight">
           {tr("Vamos conversar?", "Let’s talk", "¿Hablamos?")[l]}
         </h2>
@@ -147,9 +154,9 @@ export function HomeContent({ locale: l }: { locale: Locale }) {
             name="closing"
             alt={
               tr(
-                "Castelo sobre o vale e o rio",
-                "Castle above a valley and river",
-                "Castillo sobre el valle y el río",
+                "Carlos de costas, contemplando o castelo do outro lado do vale",
+                "Carlos looking towards a castle across the valley",
+                "Carlos de espaldas mirando el castillo al otro lado del valle",
               )[l]
             }
           />

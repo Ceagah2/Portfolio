@@ -84,6 +84,10 @@ export function Scene({
   alt: string;
 }) {
   const theme = useTheme();
+  const aspect =
+    name === "writings" || name === "closing"
+      ? "aspect-[3.55]"
+      : "aspect-video";
   const art = (
     <picture>
       {(!theme || theme === "system") && (
@@ -93,7 +97,7 @@ export function Scene({
         />
       )}
       <img
-        className="w-full aspect-video object-cover rounded-2xl"
+        className={"w-full object-cover rounded-2xl " + aspect}
         src={
           "/images/" + name + (theme === "dark" ? "-dark" : "-light") + ".webp"
         }
@@ -107,7 +111,7 @@ export function Scene({
   return theme ? (
     art
   ) : (
-    <div className="aspect-video">
+    <div className={aspect}>
       <noscript>{art}</noscript>
     </div>
   );

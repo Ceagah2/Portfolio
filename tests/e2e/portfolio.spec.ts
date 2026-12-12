@@ -22,6 +22,7 @@ test("da vitrine à mesma página traduzida", async ({ page }) => {
   await expect(page.locator("h1")).toHaveText("Ascension");
 });
 for (const path of [
+  "escritos/procurar-emprego",
   "projetos",
   "projetos/veylis",
   "projetos/ascension",
@@ -72,4 +73,17 @@ test("Lab combina assuntos e recupera a lista vazia", async ({ page }) => {
   await expect(page.getByRole("status")).toContainText("Nenhuma");
   await page.getByRole("button", { name: "Limpar filtros" }).click();
   await expect(articles).toHaveCount(3);
+});
+test("artigo único, índice, tradução e retorno", async ({ page }) => {
+  await page.goto("/pt-br/escritos/");
+  await expect(page.locator("main article")).toHaveCount(1);
+  await page.getByRole("link", { name: /Ler texto/ }).click();
+  await expect(page.locator("main article")).toContainText("min de leitura");
+  await page.locator("main nav a").last().click();
+  await expect(page.locator("main .prose h2").last()).toBeInViewport();
+  await page.locator("header summary:visible").last().click();
+  await page.getByRole("link", { name: "Español" }).click();
+  await expect(page).toHaveURL(/es\/escritos\/buscar-trabajo\/$/);
+  await page.locator("main a").last().click();
+  await expect(page).toHaveURL(/es\/escritos\/$/);
 });

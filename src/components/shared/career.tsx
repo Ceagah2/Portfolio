@@ -1,13 +1,15 @@
 import { career } from "@/lib/career";
-import { features, tr } from "@/lib/portfolio";
+import { tr } from "@/lib/portfolio";
 import type { Locale } from "@/lib/i18n/catalog";
 import { ExpandableContent } from "./editorial";
-import { Scene } from "./theme-switcher";
+
 export function Career({ locale: l }: { locale: Locale }) {
   return (
     <div className="grid gap-12 items-start md:grid-cols-[2fr_3fr]">
       <div className="md:sticky md:top-8">
-        <Scene name="career" alt={features[0].alt[l]} />
+        <h2 className="font-bold text-3xl">
+          {tr("Experiências", "Experience", "Experiencias")[l]}
+        </h2>
         <nav
           aria-label={tr("Experiências", "Experience", "Experiencias")[l]}
           className="grid mt-6"

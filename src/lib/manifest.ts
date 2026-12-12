@@ -1,3 +1,4 @@
+import { writings } from "./writing";
 import { z } from "zod";
 import { type Locale } from "./i18n/catalog";
 import { navigation } from "./i18n/navigation";
@@ -61,5 +62,8 @@ export function manifest(l: Locale) {
     list("career"),
     list("lab"),
     list("writing"),
+    ...writings().map((a) =>
+      entry("writing", a.id, a.title[l], a.summary[l], a.slugs),
+    ),
   ]);
 }
