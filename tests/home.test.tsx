@@ -6,8 +6,6 @@ it("identifica o portfólio na região principal", () => {
   expect(
     screen
       .getByRole("main")
-      .contains(
-        screen.getByRole("heading", { level: 1, name: /ceagah\s*\.dev/ }),
-      ),
+      .contains(screen.getByRole("heading", { level: 1, name: /Carlos/ })),
   ).toBe(true);
 });

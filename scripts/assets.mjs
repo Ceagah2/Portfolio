@@ -52,6 +52,42 @@ for (const name of sources) {
       }
     }
   }
+  if (name === "art/closing-dark-light") {
+    for (const theme of ["dark", "light"]) {
+      const path = "public/images/closing-" + theme + ".webp";
+      const crop = Math.floor(height / 2) - 6;
+      const info = await sharp(buffer)
+        .extract({
+          left: 0,
+          width,
+          top: theme === "dark" ? 0 : height - crop,
+          height: crop,
+        })
+        .resize(1440)
+        .webp({ quality: 81 })
+        .toFile(path);
+      entry.outputs.push({
+        path,
+        width: info.width,
+        height: info.height,
+        bytes: info.size,
+      });
+    }
+  }
+  if (/^cards\/|^art\/(career|lab|writings)-/.test(name)) {
+    const id = name.split("/")[1].replace("-v1.0", "");
+    const path = "public/images/" + id + ".webp";
+    const info = await sharp(buffer)
+      .resize({ width: 900, withoutEnlargement: true })
+      .webp({ quality: 81 })
+      .toFile(path);
+    entry.outputs.push({
+      path,
+      width: info.width,
+      height: info.height,
+      bytes: info.size,
+    });
+  }
   catalog.push(entry);
 }
 await writeFile("docs/assets.json", JSON.stringify(catalog, null, 2) + "\n");

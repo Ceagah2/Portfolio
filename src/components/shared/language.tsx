@@ -9,9 +9,7 @@ function subscribeHash(update: () => void) {
 }
 function currentSection() {
   const hash = window.location.hash;
-  return [...sections, "componentes", "content", "top"].some(
-    (id) => hash === "#" + id,
-  )
+  return [...sections, "work", "content", "top"].some((id) => hash === "#" + id)
     ? hash
     : "";
 }
@@ -23,7 +21,13 @@ function save(locale: Locale) {
     /* URL remains authoritative. */
   }
 }
-export function LanguageLinks({ current }: { current: Locale }) {
+export function LanguageLinks({
+  current,
+  routes,
+}: {
+  current: Locale;
+  routes?: Record<Locale, string>;
+}) {
   const section = useSyncExternalStore(subscribeHash, currentSection, () => "");
   return (
     <>
@@ -31,7 +35,7 @@ export function LanguageLinks({ current }: { current: Locale }) {
         <a
           key={id}
           className="block min-h-11 rounded-lg px-4 py-3 hover:bg-muted aria-[current=page]:font-bold aria-[current=page]:text-primary"
-          href={home(id) + section}
+          href={routes?.[id] ?? home(id) + section}
           hrefLang={languages[id].lang}
           lang={languages[id].lang}
           aria-current={id === current ? "page" : undefined}
@@ -44,9 +48,11 @@ export function LanguageLinks({ current }: { current: Locale }) {
   );
 }
 export function LocaleSwitcher({
+  routes,
   locale,
   label,
 }: {
+  routes?: Record<Locale, string>;
   locale: Locale;
   label: string;
 }) {
@@ -62,7 +68,7 @@ export function LocaleSwitcher({
         </>
       }
     >
-      <LanguageLinks current={locale} />
+      <LanguageLinks routes={routes} current={locale} />
     </Disclosure>
   );
 }

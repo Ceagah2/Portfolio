@@ -1,0 +1,21 @@
+## La idea
+
+Una lista de tecnologías deja fuera mi parte favorita de la historia. ¿Por qué lo hice así? Cada proyecto tiene una página para responder.
+
+## ¿Por qué esta stack?
+
+Next.js genera HTML estático por idioma. Tailwind y componentes basados en shadcn/ui permiten compartir botones y estilos de foco.
+
+## De la especificación a la prueba · SDD
+
+El cambio de idioma tiene un criterio concreto. Al pasar de portugués a inglés durante la lectura, se mantiene el proyecto. La prueba verifica la URL y el título.
+
+<ExpandableContent summary="Una decisión de producto">
+
+Eliminé la pantalla de selección inicial. El navegador sugiere un idioma y una URL explícita tiene prioridad.
+
+</ExpandableContent>
+
+## Lo que sigue
+
+Un identificador compartido permite traducir rutas sin romper enlaces. Cada cambio exige otra exportación, un coste que acepto para mantener la lectura independiente de un servidor de aplicaciones.

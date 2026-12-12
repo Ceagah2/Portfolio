@@ -42,3 +42,11 @@ A linha 9 do ESLint está fora de suporte. Os plugins eslint-plugin-react, eslin
 ## D11 · Entrada direta na Home
 
 Substitui P01 após a validação da Meta 04. Carlos dispensou a escolha inicial de idioma. O menu continua disponível. A regra adotada para a raiz prioriza a escolha explícita salva, o primeiro idioma compatível do navegador e por fim pt-BR. Links localizados abrem como compartilhados e não alteram a preferência manual. Sem JavaScript, a raiz exibe a Home em português com links para os demais idiomas.
+
+## D12 · Revisão conjunta e conteúdo provisório · 12/12/2026
+
+Por solicitação de Carlos, as Metas 05 a 09 compartilham uma branch e uma PR para feat/v3. A exceção vale para este lote. Mantemos a entrada direta definida em D11.
+
+O modo de revisão permite conferir as páginas com conteúdo provisório nos três idiomas sem liberar material no build padrão. No desenvolvimento e na exportação de prévia, o portfólio contém os exemplos editoriais preparados para esta revisão. A exportação padrão omite as narrativas MDX provisórias, os vínculos, as notas e o artigo em preparação. O site permanece com noindex. Textos de apresentação da Home e resumos dos projetos ainda precisam de revisão antes do lançamento.
+
+A validação editorial é conjunta para as três traduções nesta etapa. Para liberar versões em datas diferentes, será necessário separar os estados por idioma e adaptar alternates e seletor às traduções disponíveis.

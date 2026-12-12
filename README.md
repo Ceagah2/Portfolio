@@ -34,3 +34,13 @@ Manter noindex durante a fundação. Remover ou substituir a política temporár
 O projeto Next.js usa src/app, src/components, src/lib, scripts e tests. Os fontes do portfólio Vite anterior continuam no repositório como histórico. O build usa Yarn e o lockfile yarn.lock. Ao criar novas pastas de implementação, inclua-as nas verificações de TypeScript, ESLint, Prettier e na detecção de classes do Tailwind.
 
 Consulte [Design System](docs/DESIGN_SYSTEM.md) para reproduzir os derivados do Hero.
+
+## Revisão das Metas 05 a 09
+
+Use Node 24.24.0 e Yarn 1.22.22. Para revisar a prévia com os textos provisórios, rode `yarn install --frozen-lockfile` e `yarn dev`. Acesse `/pt-br/`, `/en/` ou `/es/`. A raiz entra direto na Home.
+
+Para revisar o HTML estático, rode `yarn build:preview` e depois `yarn preview`. O comando `yarn fcheck` verifica as duas exportações, termina com a prévia em `out/` e usa essa versão no Playwright. Não publique essa pasta. O comando `yarn build` sem PORTFOLIO_PREVIEW gera a versão restrita, ainda com noindex.
+
+- `src/lib/manifest.ts` resolve rotas e traduções. Cada detalhe usa o ID do registro e um arquivo MDX por idioma em `src/lib/content/<id>/`. MDX é código executável durante a geração. Aceite apenas arquivos revisados do repositório.
+- `src/lib/career.ts` contém os vínculos provisórios. `src/lib/lab.ts` e `src/lib/writing.ts` controlam os itens editoriais. Registros em draft ou review ficam fora das duas exportações. O estado preview aparece apenas no desenvolvimento e na prévia explícita. O estado published exige liberação editorial de todas as traduções. Atualize as sentinelas de `scripts/check-export.mjs` quando houver autorização.
+- Para gerar as imagens, execute `node scripts/assets.mjs /caminho/do/kit` e `yarn format`. O script lê as matrizes do pacote aprovado, gera WebP e variantes do Hero e atualiza `docs/assets.json`.

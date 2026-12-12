@@ -1,9 +1,9 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 for (const [id, lang, theme, heading] of [
-  ["en", "en", "Page theme", "Interface components"],
-  ["es", "es", "Tema de la página", "Componentes de interfaz"],
-  ["pt-br", "pt-BR", "Tema da página", "Componentes de interface"],
+  ["en", "en", "Page theme", "What I’m building"],
+  ["es", "es", "Tema de la página", "Lo que estoy construyendo"],
+  ["pt-br", "pt-BR", "Tema da página", "O que estou construindo"],
 ]) {
   test("idioma " + id, async ({ page }) => {
     await page.goto("/" + id + "/");
@@ -43,7 +43,7 @@ for (const [browserLocale, expected] of [
     await expect(page).toHaveURL(
       new URL("/" + expected + "/?utm_source=cv#projects", baseURL).href,
     );
-    await expect(page.locator("main h1")).toHaveText("ceagah.dev");
+    await expect(page.locator("main h1")).toContainText("Carlos");
     await page.close();
   });
 }

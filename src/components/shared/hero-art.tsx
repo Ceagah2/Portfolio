@@ -6,7 +6,7 @@ export function HeroArt({
   theme?: "light" | "dark" | "system";
 }) {
   const fallback = theme === "dark" ? "dark" : "light";
-  const sizes = "(min-width: 1300px) 604px, (min-width: 768px) 46vw, 89vw";
+  const sizes = "(min-width: 1300px) 812px, (min-width: 768px) 63vw, 89vw";
   const sources = (mode: string, ext: string) =>
     [640, 1200].map((w) => `/images/hero-${mode}-${w}.${ext} ${w}w`).join(", ");
   return (
