@@ -144,11 +144,19 @@ export function HomeContent({ locale: l }: { locale: Locale }) {
         <h2 className="text-4xl font-bold tracking-tight">
           {tr("Vamos conversar?", "Let’s talk", "¿Hablamos?")[l]}
         </h2>
-        <Button className="my-6" asChild>
-          <a href="https://github.com/Ceagah2">
-            GitHub <ArrowRight size={18} aria-hidden />
-          </a>
-        </Button>
+        <div className="flex flex-wrap gap-5 items-center my-6">
+          <Button asChild>
+            <a href={url(l, "contact")}>
+              {tr("Enviar mensagem", "Send a message", "Enviar mensaje")[l]}{" "}
+              <ArrowRight size={18} aria-hidden />
+            </a>
+          </Button>
+          <Button variant="outline" asChild>
+            <a href="https://github.com/Ceagah2">
+              GitHub <ArrowRight size={18} aria-hidden />
+            </a>
+          </Button>
+        </div>
         <div className="closing">
           <Scene
             name="closing"

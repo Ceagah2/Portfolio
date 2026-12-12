@@ -2,7 +2,7 @@
 
 [Guia de execução](AGENTS.md) · [Requisitos](docs/SPEC.md) · [Decisões](docs/DECISIONS.md)
 
-**Situação em 12/12/2026** — Metas 01 a 04 integradas na feat/v3. Metas 05 a 09 em revisão conjunta conforme D12. Próxima etapa após validação de Carlos é a Meta 10.
+**Situação em 12/12/2026** — Metas 01 a 09 integradas na feat/v3. Meta 10 em revisão. A validação editorial será feita em uma conversa separada.
 
 ## 01 · Fundação
 
@@ -114,3 +114,11 @@ Base com a PR #8 integrada. Decisão D12. A revisão visual e a aprovação dos 
 Executar `yarn fcheck` com Chromium instalado. Conferir as capturas em test-results/ ou no artefato playwright do CI. A Home tem capturas em 320, 390, 768, 1024 e 1440 px nos dois temas. As páginas internas em português têm capturas em 320 e 1440 px. A auditoria de exportação percorre os arquivos gerados, confere destinos locais e procura um marcador de rascunho criado a cada execução. Revisão manual com leitor de tela pendente.
 
 Contato leva ao GitHub até a Meta 10. A publicação e a liberação para indexação continuam fora deste lote.
+
+## Meta 10 · Contato em revisão · F10, Q02, D07
+
+A PR #9 foi integrada à feat/v3. O encerramento da Home mantém o GitHub e leva a uma página de contato por idioma. A escolha de idioma preserva a página. O hCaptcha só é carregado depois que a pessoa inicia a verificação.
+
+- Executar `yarn fcheck`. A exportação padrão de teste não recebe chave, a prévia de teste usa uma chave fictícia e o Playwright intercepta o captcha e o envio. Conferir no artefato playwright as capturas em português, inglês e espanhol.
+- Conferir foco e descrição dos erros, bloqueio de envio duplicado, campos preservados em falhas, timeout de 15 segundos, expiração, nova verificação e limpeza após resposta positiva. O sucesso indica aceitação pelo serviço.
+- Carlos confirmou a criação do formulário exclusivo e a ativação do hCaptcha no Web3Forms. O build aceita a chave pública de WEB3_FORMS_API_KEY e prioriza NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY quando preenchida. Confirmar a rejeição de um token inválido e o recebimento de uma mensagem autorizada na caixa correta. Registrar data e resultado sem incluir dados pessoais. Pendentes também revisão de privacidade, textos e leitor de tela com o widget real.

@@ -60,6 +60,7 @@ export function manifest(l: Locale) {
       entry("projects", p.id, p.name, p.summary[l], tr(p.id, p.id, p.id)),
     ),
     list("career"),
+    list("contact"),
     list("lab"),
     list("writing"),
     ...writings().map((a) =>

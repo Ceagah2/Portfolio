@@ -10,7 +10,7 @@ type Section = (typeof sections)[number];
 type Labels = Record<
   Section | "skip" | "main" | "footer" | "menu" | "top" | "start",
   string
-> & { notes: Record<Exclude<Section, "contact">, string> };
+> & { notes: Record<Section, string> };
 export const navigation: Record<Locale, Labels> = {
   "pt-br": {
     skip: "Pular para o conteúdo",
@@ -25,6 +25,8 @@ export const navigation: Record<Locale, Labels> = {
     writing: "Escritos",
     contact: "Contato",
     notes: {
+      contact:
+        "Tem uma oportunidade em mente, quer me convidar para uma palestra ou ficou curioso sobre algum projeto?",
       projects: "Veylis, Ascension e a construção do próprio ceagah.dev.",
       career:
         "Minha experiência com interfaces para a web e aplicativos móveis.",
@@ -46,6 +48,8 @@ export const navigation: Record<Locale, Labels> = {
     writing: "Writing",
     contact: "Contact",
     notes: {
+      contact:
+        "Have a role in mind, a speaking invitation or a question about a project?",
       projects: "Veylis, Ascension and the making of ceagah.dev.",
       career: "My experience building interfaces for the web and mobile apps.",
       lab: "Technology and gaming experiments in my spare time.",
@@ -65,6 +69,8 @@ export const navigation: Record<Locale, Labels> = {
     writing: "Escritos",
     contact: "Contacto",
     notes: {
+      contact:
+        "¿Tienes una oportunidad, una invitación para dar una charla o una pregunta sobre un proyecto?",
       projects: "Veylis, Ascension y el desarrollo de ceagah.dev.",
       career: "Mi experiencia creando interfaces web y aplicaciones móviles.",
       lab: "Experimentos con tecnología y videojuegos en mi tiempo libre.",

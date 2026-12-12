@@ -1,3 +1,5 @@
+import { ContactForm } from "@/components/shared/contact";
+import { copy } from "@/lib/contact";
 import { previewEnabled } from "@/lib/publication";
 import { Writing } from "@/components/shared/writing";
 import { Lab } from "@/components/shared/lab";
@@ -81,20 +83,37 @@ export default async function Page(props: Props) {
       ← {detail ? n[collection] : n.start}
     </a>
   );
+  const contact = collection === "contact";
   return (
     <>
       <SiteHeader locale={l} routes={routes} />
       <main className="wrap py-10" id="content" tabIndex={-1}>
         {back}
-        <header className={media ? "pair py-12 md:py-16" : "py-10"}>
+        <header
+          className={
+            contact
+              ? "pair py-10 md:items-start"
+              : media
+                ? "pair py-12 md:py-16"
+                : "py-10"
+          }
+        >
           <div>
             <Eyebrow>{detail ? n[collection] : "ceagah.dev"}</Eyebrow>
             <h1 className="mt-4 max-w-[22ch] text-[clamp(2.5rem,6vw,5rem)] leading-[1.06] font-bold tracking-tighter">
-              {item.title}
+              {contact ? copy.title[l] : item.title}
             </h1>
             <p className="mt-5 text-xl text-muted-foreground max-w-[56ch]">
               {item.summary}
             </p>
+            {contact && (
+              <>
+                <p className="my-5">{copy.intro[l]}</p>
+                <a href="https://github.com/Ceagah2" className="go">
+                  GitHub ↗
+                </a>
+              </>
+            )}
             {project && (
               <p className="mt-6 text-primary font-mono text-sm">
                 {project.tag} ·{" "}
@@ -102,7 +121,7 @@ export default async function Page(props: Props) {
               </p>
             )}
           </div>
-          {media}
+          {contact ? <ContactForm locale={l} /> : media}
         </header>
         {collection === "projects" && <ProjectPage locale={l} item={item} />}
         {previewEnabled && collection === "career" && <Career locale={l} />}

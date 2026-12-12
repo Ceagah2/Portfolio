@@ -44,3 +44,20 @@ Para revisar o HTML estático, rode `yarn build:preview` e depois `yarn preview`
 - `src/lib/manifest.ts` resolve rotas e traduções. Cada detalhe usa o ID do registro e um arquivo MDX por idioma em `src/lib/content/<id>/`. MDX é código executável durante a geração. Aceite apenas arquivos revisados do repositório.
 - `src/lib/career.ts` contém os vínculos provisórios. `src/lib/lab.ts` e `src/lib/writing.ts` controlam os itens editoriais. Registros em draft ou review ficam fora das duas exportações. O estado preview aparece apenas no desenvolvimento e na prévia explícita. O estado published exige liberação editorial de todas as traduções. Atualize as sentinelas de `scripts/check-export.mjs` quando houver autorização.
 - Para gerar as imagens, execute `node scripts/assets.mjs /caminho/do/kit` e `yarn format`. O script lê as matrizes do pacote aprovado, gera WebP e variantes do Hero e atualiza `docs/assets.json`.
+
+## Contato · Meta 10
+
+O botão na Home leva a `/pt-br/contato/`, `/en/contact/` ou `/es/contacto/`. Sem uma chave de acesso, o formulário fica desabilitado e a página indica o GitHub. O formulário envia diretamente do navegador.
+
+1. Crie ou selecione o formulário do portfólio no painel Web3Forms e confirme o e-mail de destino. Ative a exigência de [hCaptcha](https://docs.web3forms.com/getting-started/customizations/spam-protection/hcaptcha) nesse formulário.
+2. Mantenha `WEB3_FORMS_API_KEY` no `.env` existente ou use `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` conforme [o exemplo](.env.example). O nome com prefixo público tem prioridade quando preenchido. O Next.js inclui o valor escolhido no cliente durante a compilação. A integração usa a site key padrão do Web3Forms. Só defina `NEXT_PUBLIC_HCAPTCHA_SITE_KEY` quando a conta estiver configurada com site key própria. Nunca coloque a chave secreta no cliente.
+3. Reinicie `yarn dev` ou gere novamente a exportação. Para verificar a prévia configurada use `yarn build:preview` e `yarn preview`. As variáveis públicas ficam no JavaScript exportado.
+4. Com autorização para o teste real, use uma mensagem sem dados sensíveis, confirme o recebimento na caixa de destino e verifique a proteção no provedor. Não inclua o conteúdo da mensagem nem e-mail nos registros de teste.
+
+O comando `yarn fcheck` substitui a chave nas duas exportações de teste. Ao final, `out/` contém a prévia de testes com chave fictícia. Use `yarn build` para gerar uma nova exportação com a configuração do ambiente. Não publique o resultado de fcheck.
+
+Para testar a entrega, reinicie `yarn dev` e acesse `/pt-br/contato/`. O resultado de `yarn fcheck` contém apenas uma chave de teste. Para usar a chave local com a exportação estática, gere novamente com `yarn build:preview` antes de executar `yarn preview`.
+
+### CSP da página de contato
+
+O projeto estático ainda não define uma CSP ativa. Se houver política na hospedagem, verificar em modo de relatório as diretivas de script, frame, estilo e conexão para os domínios indicados na [documentação do hCaptcha](https://docs.hcaptcha.com/#content-security-policy-settings). A requisição de envio usa `connect-src` para `https://api.web3forms.com`. Esta integração não requer adicionar permissões globais a todas as páginas.

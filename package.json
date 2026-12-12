@@ -7,6 +7,7 @@
     "node": "24.24.0"
   },
   "dependencies": {
+    "@hcaptcha/react-hcaptcha": "2.2.0",
     "@mdx-js/mdx": "3.1.1",
     "@radix-ui/react-slot": "1.5.3",
     "class-variance-authority": "0.7.1",
@@ -16,6 +17,7 @@
     "next-intl": "4.17.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "react-hook-form": "7.93.0",
     "tailwind-merge": "3.7.3",
     "zod": "4.6.7"
   },
