@@ -16,7 +16,7 @@ for (const [id, lang, theme, heading] of [
 }
 test("idioma salvo, URL explícita e Escape", async ({ page }) => {
   await page.goto("/pt-br/");
-  const trigger = page.locator("summary").first();
+  const trigger = page.locator("header summary:visible").last();
   await trigger.click();
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();

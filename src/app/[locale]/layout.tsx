@@ -1,6 +1,6 @@
 import { DocumentShell } from "@/app/document-shell";
-import { LocaleSwitcher } from "@/components/shared/language";
-import { ThemeSwitcher } from "@/components/shared/theme-switcher";
+import { SiteHeader, SiteFooter } from "@/components/shared/navigation";
+
 import {
   locales,
   translate,
@@ -40,21 +40,11 @@ export default async function Layout({
 }: Props & { children: React.ReactNode }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const t = translate(locale);
   return (
     <DocumentShell locale={locale}>
-      <header className="mx-auto flex w-[89%] max-w-[1160px] flex-wrap items-center justify-end gap-3 pt-5">
-        <ThemeSwitcher
-          labels={{
-            theme: t("theme"),
-            light: t("light"),
-            dark: t("dark"),
-            system: t("system"),
-          }}
-        />
-        <LocaleSwitcher locale={locale} label={t("language")} />
-      </header>
+      <SiteHeader locale={locale} />
       {children}
+      <SiteFooter locale={locale} />
     </DocumentShell>
   );
 }

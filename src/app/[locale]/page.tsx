@@ -1,3 +1,4 @@
+import { SectionPreviews } from "@/components/shared/navigation";
 import { ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -17,7 +18,7 @@ export default async function Home({
   if (!isLocale(locale)) notFound();
   const t = translate(locale);
   return (
-    <main className="mx-auto w-[89%] max-w-[1160px]">
+    <main id="content" tabIndex={-1} className="mx-auto w-[89%] max-w-[1160px]">
       <PageHero
         label={t("label")}
         title={
@@ -45,6 +46,7 @@ export default async function Home({
           </ExpandableContent>
         </div>
       </section>
+      <SectionPreviews locale={locale} />
     </main>
   );
 }
