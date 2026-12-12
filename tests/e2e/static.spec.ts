@@ -15,11 +15,28 @@ test("HTML estático, 404 e retorno pelo teclado", async ({ browser }) => {
     page.getByRole("link", { name: "Voltar ao início" }),
   ).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(page).toHaveTitle("ceagah.dev | Portfólio");
+  await expect(page).toHaveTitle("ceagah.dev — Além do Código");
   await expect(page.locator("main h1")).toContainText("Carlos");
   await expect(page.locator("main header img")).toBeVisible();
   await context.close();
 });
+for (const [locale, title] of [
+  ["pt-br", "ceagah.dev — Além do Código"],
+  ["en", "ceagah.dev — Beyond the Code"],
+  ["es", "ceagah.dev — Más allá del código"],
+]) {
+  test(`404 retorna à Home no idioma escolhido: ${locale}`, async ({
+    page,
+  }) => {
+    await page.addInitScript((selected) => {
+      localStorage.setItem("ceagah.locale", selected);
+    }, locale);
+    expect((await page.goto("/inexistente/"))?.status()).toBe(404);
+    await page.getByRole("link", { name: "Voltar ao início" }).click();
+    await expect(page).toHaveURL(new RegExp(`/${locale}/$`));
+    await expect(page).toHaveTitle(title);
+  });
+}
 for (const url of ["/", "/pt-br/", "/inexistente/"]) {
   test("acessibilidade " + url, async ({ page }, info) => {
     if (url === "/")

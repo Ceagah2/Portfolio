@@ -31,7 +31,11 @@ Manter noindex durante a fundação. Remover ou substituir a política temporár
 
 ## Integração na feat/v3
 
-O projeto Next.js usa src/app, src/components, src/lib, scripts e tests. Os fontes do portfólio Vite anterior continuam no repositório como histórico. O build usa Yarn e o lockfile yarn.lock. Ao criar novas pastas de implementação, inclua-as nas verificações de TypeScript, ESLint, Prettier e na detecção de classes do Tailwind.
+O projeto Next.js usa src/app, src/components, src/lib, scripts e tests. O build usa Yarn e o lockfile yarn.lock. Ao criar novas pastas de implementação, inclua-as nas verificações de TypeScript, ESLint, Prettier e na detecção de classes do Tailwind. O Vitest mantém o Vite como dependência transitiva dos testes.
+
+## Mensagens de commit
+
+Execute `yarn commit:setup` uma vez em cada clone para ativar o hook local. Ele configura `core.hooksPath` para `.githooks`, substituindo eventual configuração anterior. As mensagens seguem `tipo(escopo): descrição`, com escopo opcional e `!` para mudanças incompatíveis, por exemplo `feat(home): add project cards` ou `fix: correct navigation`. Os tipos aceitos são `build`, `chore`, `ci`, `docs`, `feat`, `fix`, `perf`, `refactor`, `revert`, `style` e `test`. Use inglês nas mensagens. Execute `yarn test:commits` para testar o validador. O hook é local e pode ser ignorado com `--no-verify`.
 
 Consulte [Design System](docs/DESIGN_SYSTEM.md) para reproduzir os derivados do Hero.
 
