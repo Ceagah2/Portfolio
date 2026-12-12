@@ -1,0 +1,83 @@
+import { notFound } from "next/navigation";
+import {
+  isLocale,
+  locales,
+  languages,
+  home,
+  type Locale,
+} from "@/lib/i18n/catalog";
+import { manifest } from "@/lib/manifest";
+import { navigation } from "@/lib/i18n/navigation";
+import { url } from "@/lib/portfolio";
+import { SiteHeader, SiteFooter } from "@/components/shared/navigation";
+import { Eyebrow } from "@/components/shared/editorial";
+import { ProjectPage } from "@/components/shared/project-page";
+export const dynamicParams = false;
+export function generateStaticParams({
+  params,
+}: {
+  params: { locale: Locale };
+}) {
+  return manifest(params.locale).map(({ path }) => ({
+    segments: path.split("/").slice(2, -1),
+  }));
+}
+type Props = { params: Promise<{ locale: string; segments: string[] }> };
+async function resolve({ params }: Props) {
+  const { locale, segments } = await params;
+  if (!isLocale(locale)) notFound();
+  const item = manifest(locale).find(
+    (e) => e.path === home(locale) + segments.join("/") + "/",
+  );
+  if (!item) notFound();
+  return { l: locale as Locale, item };
+}
+export async function generateMetadata(props: Props) {
+  const { item } = await resolve(props);
+  return {
+    title: item.title + " | ceagah.dev",
+    description: item.summary,
+    alternates: {
+      canonical: item.path,
+      languages: {
+        ...Object.fromEntries(
+          locales.map((l) => [languages[l].lang, item.routes[l]]),
+        ),
+        "x-default": item.routes["pt-br"],
+      },
+    },
+  };
+}
+export default async function Page(props: Props) {
+  const { l, item } = await resolve(props);
+  const { collection, detail, routes } = item;
+  const n = navigation[l];
+  const back = (
+    <a
+      className="go"
+      href={detail ? url(l, collection) : home(l) + "#" + collection}
+    >
+      ← {detail ? n[collection] : n.start}
+    </a>
+  );
+  return (
+    <>
+      <SiteHeader locale={l} routes={routes} />
+      <main className="wrap py-10" id="content" tabIndex={-1}>
+        {back}
+        <header className="py-10">
+          <Eyebrow>{detail ? n[collection] : "ceagah.dev"}</Eyebrow>
+          <h1 className="mt-4 max-w-[22ch] text-[clamp(2.5rem,6vw,5rem)] leading-[1.06] font-bold tracking-tighter">
+            {item.title}
+          </h1>
+          <p className="mt-5 text-xl text-muted-foreground max-w-[56ch]">
+            {item.summary}
+          </p>
+        </header>
+        {collection === "projects" && <ProjectPage locale={l} item={item} />}
+        <div className="mt-12">{back}</div>
+      </main>
+      <SiteFooter locale={l} routes={routes} />
+    </>
+  );
+}

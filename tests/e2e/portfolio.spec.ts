@@ -1,0 +1,50 @@
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+test("da vitrine à mesma página traduzida", async ({ page }) => {
+  await page.goto("/pt-br/");
+  await expect(page.locator("main > section")).toHaveCount(6);
+  await page
+    .getByRole("link", { name: /Ver os bastidores.*Ascension/ })
+    .click();
+  await expect(page).toHaveURL(/projetos\/ascension\/$/);
+  await expect(page.locator("main")).toContainText("perder um dia");
+  await page.locator("main summary").press("Space");
+  await expect(page.locator("main details")).toHaveAttribute("open", "");
+  await page.locator("header summary:visible").last().click();
+  await page.getByRole("link", { name: "English" }).click();
+  await expect(page).toHaveURL(/en\/projects\/ascension\/$/);
+  await expect(page.locator("h1")).toHaveText("Ascension");
+  await expect(page.locator("link[rel=canonical]")).toHaveAttribute(
+    "href",
+    "https://ceagah.dev/en/projects/ascension/",
+  );
+  await page.goBack();
+  await expect(page.locator("h1")).toHaveText("Ascension");
+});
+for (const path of [
+  "projetos",
+  "projetos/veylis",
+  "projetos/ascension",
+  "projetos/ceagah",
+  "trajetoria",
+  "lab",
+  "escritos",
+]) {
+  test("exportação e acessibilidade " + path, async ({ page }, info) => {
+    await page.setViewportSize({ width: 320, height: 750 });
+    expect((await page.goto("/pt-br/" + path + "/"))?.status()).toBe(200);
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator("link[hreflang]")).toHaveCount(4);
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+    for (const width of [320, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(width);
+      await page.screenshot({
+        path: info.outputPath(width + ".png"),
+        fullPage: true,
+      });
+    }
+  });
+}

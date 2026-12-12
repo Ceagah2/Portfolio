@@ -1,5 +1,4 @@
 import { DocumentShell } from "@/app/document-shell";
-import { SiteHeader, SiteFooter } from "@/components/shared/navigation";
 
 import { homeMetadata } from "@/app/home-metadata";
 import { locales, isLocale } from "@/lib/i18n/catalog";
@@ -20,11 +19,5 @@ export default async function Layout({
 }: Props & { children: React.ReactNode }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  return (
-    <DocumentShell locale={locale}>
-      <SiteHeader locale={locale} />
-      {children}
-      <SiteFooter locale={locale} />
-    </DocumentShell>
-  );
+  return <DocumentShell locale={locale}>{children}</DocumentShell>;
 }

@@ -3,7 +3,7 @@ import { home, translate, type Locale } from "@/lib/i18n/catalog";
 import { navigation, sections } from "@/lib/i18n/navigation";
 import { Disclosure, LocaleSwitcher } from "./language";
 import { ThemeSwitcher } from "./theme-switcher";
-type Props = { locale: Locale };
+type Props = { locale: Locale; routes?: Record<Locale, string> };
 const width = "mx-auto w-[89%] max-w-[1160px]";
 function Brand({ locale }: Props) {
   return (
@@ -16,14 +16,14 @@ function Brand({ locale }: Props) {
     </a>
   );
 }
-function Links({ locale }: Props) {
+function Links({ locale, routes }: Props) {
   return (
     <>
       {sections.map((id) => (
         <a
           key={id}
           className="flex min-h-11 items-center rounded-lg px-2.5 text-base hover:bg-muted hover:text-primary"
-          href={"#" + id}
+          href={(routes ? home(locale) : "") + "#" + id}
         >
           {navigation[locale][id]}
         </a>
@@ -31,7 +31,7 @@ function Links({ locale }: Props) {
     </>
   );
 }
-export function SiteHeader({ locale }: Props) {
+export function SiteHeader({ locale, routes }: Props) {
   const n = navigation[locale],
     t = translate(locale);
   return (
@@ -52,7 +52,7 @@ export function SiteHeader({ locale }: Props) {
       >
         <Brand locale={locale} />
         <nav aria-label={n.main} className="hidden xl:flex">
-          <Links locale={locale} />
+          <Links routes={routes} locale={locale} />
         </nav>
         <nav aria-label={n.main} className="xl:hidden">
           <Disclosure
@@ -64,7 +64,7 @@ export function SiteHeader({ locale }: Props) {
               </>
             }
           >
-            <Links locale={locale} />
+            <Links routes={routes} locale={locale} />
           </Disclosure>
         </nav>
         <div className="flex w-full flex-wrap items-center justify-end gap-2 sm:w-auto">
@@ -76,20 +76,24 @@ export function SiteHeader({ locale }: Props) {
               system: t("system"),
             }}
           />
-          <LocaleSwitcher locale={locale} label={t("language")} />
+          <LocaleSwitcher
+            routes={routes}
+            locale={locale}
+            label={t("language")}
+          />
         </div>
       </header>
     </>
   );
 }
-export function SiteFooter({ locale }: Props) {
+export function SiteFooter({ locale, routes }: Props) {
   const n = navigation[locale];
   return (
     <footer className={width + " border-t border-border py-8"}>
       <div className="flex flex-wrap items-center justify-between gap-5">
         <Brand locale={locale} />
         <nav aria-label={n.footer} className="flex flex-wrap">
-          <Links locale={locale} />
+          <Links routes={routes} locale={locale} />
         </nav>
         <a
           className="inline-flex min-h-11 items-center gap-2 text-primary"

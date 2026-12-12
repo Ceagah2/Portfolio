@@ -68,3 +68,15 @@ body {
   aspect-ratio: 3/1;
   mask-image: linear-gradient(transparent, black 30%);
 }
+.prose {
+  @apply min-w-0 max-w-[68ch] text-lg text-muted-foreground;
+}
+.prose h2 {
+  @apply font-bold text-3xl text-foreground tracking-tight mb-4 mt-10 first:mt-0 scroll-mt-6;
+}
+.prose p {
+  @apply mb-5 leading-relaxed;
+}
+.prose pre {
+  @apply overflow-x-auto rounded-xl p-4 bg-muted;
+}

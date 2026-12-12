@@ -1,0 +1,21 @@
+## The idea
+
+A list of technologies leaves out my favorite part of the story. Why did I build it this way? Each project gets a page to answer that question.
+
+## Why this stack?
+
+Next.js generates static HTML for each language. Tailwind and components based on shadcn/ui give pages shared buttons and focus styles.
+
+## From spec to test · SDD
+
+The language switch has a concrete criterion. Switch from Portuguese to English while reading a project and stay on that project. The test checks the URL and title.
+
+<ExpandableContent summary="A product decision">
+
+I removed the initial language screen. The browser suggests a language and an explicit URL takes precedence.
+
+</ExpandableContent>
+
+## What comes next
+
+Shared IDs allow translated paths without breaking links. Each edit needs a new export, a trade-off I accept to keep reading independent of an application server.
