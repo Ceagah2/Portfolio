@@ -15,14 +15,16 @@ test("HTML estático, 404 e retorno pelo teclado", async ({ browser }) => {
     page.getByRole("link", { name: "Voltar ao início" }),
   ).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(page).toHaveTitle("ceagah.dev | Fundação");
+  await expect(page).toHaveTitle("ceagah.dev | Portfólio");
   await expect(page.locator("main h1")).toHaveText("ceagah.dev");
   await expect(page.locator("img")).toBeVisible();
   await context.close();
 });
-for (const url of ["/", "/inexistente/"]) {
+for (const url of ["/", "/pt-br/", "/inexistente/"]) {
   test("acessibilidade " + url, async ({ page }, info) => {
-    expect((await page.goto(url))?.status()).toBe(url === "/" ? 200 : 404);
+    expect((await page.goto(url))?.status()).toBe(
+      url === "/inexistente/" ? 404 : 200,
+    );
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
     await expect(page.locator("h1")).toHaveCount(1);
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
@@ -42,7 +44,7 @@ for (const colorScheme of ["dark", "light"] as const) {
     page.on("request", (req) => {
       if (req.url().includes("/images/hero-")) assets.push(req.url());
     });
-    await page.goto("/");
+    await page.goto("/pt-br/");
     await expect(page.getByRole("img")).toHaveJSProperty("complete", true);
     expect(
       await page
@@ -59,13 +61,18 @@ for (const colorScheme of ["dark", "light"] as const) {
     await page.keyboard.press("Tab");
     await expect(page.getByRole("radio", { name: "Sistema" })).toBeFocused();
     await page.keyboard.press("Tab");
+    await expect(page.locator("summary").first()).toBeFocused();
+    await page.keyboard.press("Tab");
     await expect(
       page.getByRole("link", { name: "Explorar componentes" }),
     ).toBeFocused();
     await page.keyboard.press("Enter");
     await page.keyboard.press("Tab");
     await page.keyboard.press("Space");
-    await expect(page.locator("details").first()).toHaveAttribute("open", "");
+    await expect(page.locator("main details").first()).toHaveAttribute(
+      "open",
+      "",
+    );
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     for (const width of [320, 390, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
@@ -85,7 +92,7 @@ test("escolha manual, recarga e retorno ao sistema", async ({ page }) => {
     if (req.url().includes("/images/hero-")) images.push(req.url());
   });
   await page.emulateMedia({ colorScheme: "dark" });
-  await page.goto("/");
+  await page.goto("/pt-br/");
   const art = async (value: string) => {
     await expect
       .poll(() =>
@@ -123,7 +130,7 @@ test("funciona com armazenamento bloqueado", async ({ page }) => {
       },
     }),
   );
-  await page.goto("/");
+  await page.goto("/pt-br/");
   await page.getByText("Escuro", { exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
