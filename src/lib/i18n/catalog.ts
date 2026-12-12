@@ -18,7 +18,7 @@ export function localizedPath(
   return slug ? home(locale) + slug + "/" : undefined;
 }
 const pt = {
-  title: "ceagah.dev | Portfólio",
+  title: "ceagah.dev — Além do Código",
   description:
     "Portfólio de Carlos Henrique, desenvolvedor front-end e mobile.",
   intro:
@@ -43,7 +43,7 @@ export type Messages = typeof pt;
 const catalogs: Record<Locale, Messages> = {
   "pt-br": pt,
   en: {
-    title: "ceagah.dev | Portfolio",
+    title: "ceagah.dev — Beyond the Code",
     description:
       "Portfolio of Carlos Henrique, front-end and mobile developer.",
     intro:
@@ -65,13 +65,13 @@ const catalogs: Record<Locale, Messages> = {
     keys: "Use Tab to move forward, Shift + Tab to go back and Enter to open each section.",
   },
   es: {
-    title: "ceagah.dev | Portafolio",
+    title: "ceagah.dev — Más allá del código",
     description:
       "Portafolio de Carlos Henrique, desarrollador front-end y móvil.",
     intro:
       "Portafolio en construcción. Elige el tema y el idioma en la parte superior de la página.",
     label: "Vista previa / Sistema de diseño",
-    alt: "Carlos entre los monitores del estudio, con la consola sobre el escritorio.",
+    alt: "Carlos entre los monitores del estudio, con la consola sobre el escrwitorio.",
     explore: "Explorar componentes",
     preview: "Vista previa",
     components: "Componentes de interfaz",
