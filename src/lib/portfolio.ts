@@ -9,6 +9,7 @@ export const paths = {
   career: tr("trajetoria", "career", "trayectoria"),
   lab: tr("lab", "lab", "lab"),
   writing: tr("escritos", "writings", "escritos"),
+  contact: tr("contato", "contact", "contacto"),
 };
 export type Collection = keyof typeof paths;
 export function url(locale: Locale, key: Collection, slug = "") {
