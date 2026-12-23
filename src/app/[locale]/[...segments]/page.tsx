@@ -1,6 +1,5 @@
 import { ContactForm } from "@/components/shared/contact";
 import { copy } from "@/lib/contact";
-import { previewEnabled } from "@/lib/publication";
 import { Writing } from "@/components/shared/writing";
 import { Lab } from "@/components/shared/lab";
 import { labNotes } from "@/lib/lab";
@@ -124,7 +123,7 @@ export default async function Page(props: Props) {
           {contact ? <ContactForm locale={l} /> : media}
         </header>
         {collection === "projects" && <ProjectPage locale={l} item={item} />}
-        {previewEnabled && collection === "career" && <Career locale={l} />}
+        {collection === "career" && <Career locale={l} />}
         {collection === "writing" && <Writing locale={l} item={item} />}
         {collection === "lab" && <Lab locale={l} notes={labNotes(l)} />}
         <div className="mt-12">{back}</div>
