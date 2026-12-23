@@ -1,5 +1,3 @@
-import { previewEnabled } from "@/lib/publication";
-
 import type { Locale } from "@/lib/i18n/catalog";
 import type { Entry } from "@/lib/manifest";
 import { tr } from "@/lib/portfolio";
@@ -21,5 +19,5 @@ export function ProjectPage({
         <ProjectGrid locale={l} />
       </section>
     );
-  return previewEnabled ? <Body id={item.id} locale={l} /> : null;
+  return <Body id={item.id} locale={l} />;
 }

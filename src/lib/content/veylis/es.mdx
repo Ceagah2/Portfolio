@@ -1,21 +1,133 @@
-## La idea
+## Mientras bromeaba, ya estaba planeando un producto.
 
-A veces releer una pregunta dice tanto como la respuesta. Con Veylis quiero que cada persona pueda volver a lo que pensó durante una lectura de tarot y notar qué cambió.
+Veylis nació de una conversación familiar.
 
-## ¿Por qué esta stack?
+Mi suegra, una mujer cristiana evangélica, estaba contando que había sacado algunas cartas del Tarot y le había preguntado a Meta, el asistente de inteligencia artificial de WhatsApp, qué podían decir aquellas cartas sobre una cuestión personal.
 
-React Native y Expo para la app. En el backend, NestJS separa la autenticación de las reglas de lectura. Clerk gestiona la identidad y Prisma describe las relaciones entre cuentas y lecturas en PostgreSQL.
+Aquello despertó mi curiosidad.
 
-## De la especificación a la prueba · SDD
+Si una persona a la que jamás habría imaginado utilizando el Tarot estaba recurriendo a las cartas como herramienta de reflexión, quizás existiera un público mucho más amplio para este tipo de experiencia de lo que había imaginado.
 
-Dividí el acceso en dos requisitos. Crear una cuenta local en la primera visita autenticada. Recuperar la misma cuenta al volver. La prueba debe repetir el acceso para comprobar la segunda parte.
+Hice algunas bromas en aquel momento, pero, mientras bromeaba, ya estaba estructurando una idea en mi cabeza.
 
-<ExpandableContent summary="Una decisión de producto">
+Después llegaron la planificación, la definición del MVP, las posibilidades de monetización y la exploración de funcionalidades que podrían formar parte de futuras versiones.
 
-Crear la cuenta bajo demanda evita sincronizar registros antes del primer uso, pero la API debe gestionar accesos repetidos.
+Así nació Veylis.
+
+## Mucho más que Tarot
+
+La propuesta inicial de Veylis es ofrecer una experiencia digital de Tarot accesible para diferentes públicos.
+
+Sin embargo, nunca imaginé que el producto tuviera que terminar ahí.
+
+Mi intención es que, con el tiempo, se convierta en una especie de centro esotérico digital, reuniendo diferentes experiencias de autoconocimiento, espiritualidad y reflexión personal.
+
+Entre las posibilidades que pretendo explorar se encuentran las cartas astrales, un espacio zen con meditaciones guiadas, un diario de afirmaciones personales y otras herramientas que puedan complementar esta experiencia.
+
+Quiero construir un entorno que no esté vinculado a una religión específica, donde cada persona pueda explorar estos recursos de acuerdo con sus propias creencias y convicciones.
+
+**El Tarot es el punto de partida, no el destino final.**
+
+## Pensando como creador de productos, no solo como desarrollador
+
+Desde el momento en que tuve la idea, vi en Veylis la posibilidad de construir mi primer producto propio capaz de generar ingresos.
+
+Por eso, el desarrollo no comienza necesariamente con la elección de las tecnologías o la implementación de una funcionalidad.
+
+Comienza con una pregunta: **¿por qué alguien estaría dispuesto a pagar por esta experiencia?**
+
+Intento comprender el valor que cada funcionalidad puede ofrecer, qué necesidades satisface y de qué manera puede justificar una suscripción o la adquisición de un servicio.
+
+Incluso realicé una investigación de mercado, analizando los precios que cobran los profesionales que realizan lecturas de Tarot e intentando comprender cómo se ofrecen actualmente estas experiencias.
+
+A lo largo de mi carrera, he trabajado en startups que tenían buenos productos, pero que enfrentaron dificultades para convertirse en negocios financieramente sostenibles.
+
+En Veylis, quiero considerar la sostenibilidad del negocio desde su concepción, sin permitir que la monetización comprometa la experiencia de las personas que utilizan el producto.
+
+## Volviendo a explorar el desarrollo backend
+
+En 2022, después de mi experiencia en Evolved Technologies, decidí concentrar mi carrera en el desarrollo front-end y móvil.
+
+En aquel momento, creía que intentar aprender todas las capas del desarrollo de software simultáneamente podría comprometer mi crecimiento profesional.
+
+Años después, mi perspectiva ha cambiado.
+
+Todavía tengo mucho que aprender como desarrollador front-end, pero hoy cuento con una base profesional que me permite explorar nuevas responsabilidades sin comprometer mi trabajo en el área en la que me he especializado.
+
+Por eso, decidí asumir también el desarrollo del backend de Veylis.
+
+Mientras que la aplicación móvil utiliza React Native y Expo, la API está siendo desarrollada con NestJS, TypeScript, Prisma y PostgreSQL.
+
+Más que simplemente construir una API para respaldar la aplicación, quiero comprender las decisiones relacionadas con la autenticación, el modelado de datos, los contratos entre aplicaciones, la seguridad y la arquitectura de sistemas.
+
+En 2022, ampliar mis responsabilidades podría haber dificultado mi crecimiento profesional.
+
+Hoy, representa una oportunidad para seguir creciendo.
+
+<ExpandableContent summary="¿Por qué este stack tecnológico?">
+
+React Native y Expo son tecnologías con las que ya tengo experiencia profesional, lo que me permite desarrollar la aplicación móvil sin tener que empezar desde cero en una nueva plataforma.
+
+En el backend, utilizo NestJS para organizar las responsabilidades de la aplicación y separar la autenticación de las reglas de negocio.
+
+Clerk se encarga de la identidad de los usuarios, mientras que Prisma me permite modelar las relaciones entre cuentas y lecturas en PostgreSQL.
+
+Esta combinación me permite explorar nuevas responsabilidades técnicas sin abandonar las herramientas con las que ya estoy familiarizado.
 
 </ExpandableContent>
 
-## Lo que sigue
+## Desarrollando con inteligencia artificial
 
-La identidad y el historial tienen ciclos distintos. Quiero verificar ese vínculo en la app, desde el acceso hasta la consulta de una lectura anterior.
+Veylis también representa un cambio significativo en mi forma de desarrollar software.
+
+Después de superar mi resistencia inicial a la inteligencia artificial, aprendí a incorporarla a mi proceso de desarrollo mediante Spec Driven Development (SDD).
+
+Antes de comenzar una implementación, intento comprender la necesidad, definir los comportamientos esperados, establecer restricciones y determinar cómo se validará el resultado.
+
+Divido el desarrollo en objetivos, elaboro especificaciones y utilizo agentes de inteligencia artificial para ayudar con la implementación.
+
+Mi objetivo es conseguir que el agente escriba **código que supere la prueba, en lugar de escribir una prueba que simplemente confirme el código que acaba de producir.**
+
+Las especificaciones y los criterios de aceptación orientan la implementación. La revisión técnica y la validación siguen siendo mi responsabilidad.
+
+Además de la oportunidad de aprender sobre tecnologías y decisiones técnicas que aún no domino completamente, esta forma de trabajar me proporciona una velocidad que difícilmente podría alcanzar por mi cuenta.
+
+Puedo establecer objetivos para cada sesión de desarrollo y avanzar en diferentes partes del producto de manera organizada.
+
+<ExpandableContent summary="De la especificación a la prueba: el primer acceso">
+
+Una de las primeras reglas de negocio de Veylis está relacionada con la creación de cuentas.
+
+En el primer acceso autenticado, la API debe crear una cuenta local vinculada a la identidad del usuario.
+
+En los accesos posteriores, esa misma cuenta debe recuperarse sin crear un nuevo registro.
+
+Antes de la implementación, estos comportamientos se definen como criterios de aceptación:
+
+- Crear una cuenta local en el primer acceso autenticado.
+- Recuperar la cuenta existente en los accesos posteriores.
+- Garantizar que los accesos repetidos no generen cuentas duplicadas.
+
+Las pruebas deben demostrar que la implementación respeta estos comportamientos.
+
+Crear la cuenta bajo demanda evita sincronizar los registros de usuarios antes de su primer uso, pero coloca sobre la API la responsabilidad de gestionar correctamente los accesos repetidos.
+
+Esta es una de las formas en las que aplico Spec Driven Development dentro del proyecto.
+
+</ExpandableContent>
+
+**La inteligencia artificial no sustituye mi responsabilidad sobre el proyecto. Amplía mi capacidad para ejecutarlo.**
+
+## El futuro de Veylis
+
+Quiero que Veylis crezca de manera gradual, comenzando con una propuesta bien definida y ampliando sus posibilidades a medida que el producto madure.
+
+Mi ambición es construir un espacio digital dedicado al autoconocimiento y a la reflexión personal, accesible para personas con diferentes creencias, experiencias y maneras de ver el mundo.
+
+También quiero descubrir si soy capaz de transformar una idea propia en un producto útil, sostenible y capaz de generar ingresos.
+
+Veylis representa una oportunidad para poner en práctica muchos de los aprendizajes que he acumulado a lo largo de mi carrera, tomando esta vez mis propias decisiones de producto.
+
+Todo comenzó con una conversación, algunas cartas del Tarot y una pregunta.
+
+**El resto de la historia todavía se está escribiendo.**

@@ -1,4 +1,5 @@
 import { career } from "@/lib/career";
+import { previewEnabled } from "@/lib/publication";
 import { tr } from "@/lib/portfolio";
 import type { Locale } from "@/lib/i18n/catalog";
 import { ExpandableContent } from "./editorial";
@@ -34,6 +35,19 @@ function CareerText({ paragraphs }: { paragraphs: string[] }) {
 }
 
 export function Career({ locale: l }: { locale: Locale }) {
+  if (!previewEnabled)
+    return (
+      <p>
+        {
+          tr(
+            "A trajetória está em preparação.",
+            "The career timeline is being prepared.",
+            "La trayectoria está en preparación.",
+          )[l]
+        }
+      </p>
+    );
+
   return (
     <div className="grid gap-12 items-start md:grid-cols-[2fr_3fr]">
       <div className="md:sticky md:top-8">

@@ -1,21 +1,215 @@
-## La idea
+## Todo empezó porque quería aprender a publicar un sitio web.
 
-Una lista de tecnologías deja fuera mi parte favorita de la historia. ¿Por qué lo hice así? Cada proyecto tiene una página para responder.
+A pesar de llevar casi siete años trabajando en el desarrollo de software, nunca había profundizado en la configuración de dominios, el alojamiento web y los procesos necesarios para poner un producto a disposición de las personas en internet.
 
-## ¿Por qué esta stack?
+Ya tenía un portafolio publicado en Vercel, pero quería tener algo propio. Mi propio dominio, un espacio independiente y la posibilidad de publicar pequeños proyectos y herramientas, como el generador de contraseñas que ya he publicado.
 
-Next.js genera HTML estático por idioma. Tailwind y componentes basados en shadcn/ui permiten compartir botones y estilos de foco.
+Pensé que la manera más interesante de aprender sobre esta parte de la profesión era construyendo algo que realmente utilizaría.
 
-## De la especificación a la prueba · SDD
+Comprar un dominio, configurar el alojamiento, entender los procesos de compilación, automatizar las publicaciones y aprender a proteger una aplicación expuesta a internet.
 
-El cambio de idioma tiene un criterio concreto. Al pasar de portugués a inglés durante la lectura, se mantiene el proyecto. La prueba verifica la URL y el título.
+Lo que inicialmente era una oportunidad de aprendizaje terminó convirtiéndose en un proyecto mucho más personal.
 
-<ExpandableContent summary="Una decisión de producto">
+Así nació ceagah.dev.
 
-Eliminé la pantalla de selección inicial. El navegador sugiere un idioma y una URL explícita tiene prioridad.
+## No necesitaba otro currículum.
+
+Mi antiguo portafolio era una reinterpretación divertida de la interfaz de mi perfil de Steam. En lugar de presentar mi biblioteca de videojuegos, mostraba mis experiencias profesionales.
+
+Era una idea divertida, pero, conversando con algunos amigos desarrolladores con más experiencia, recibí una observación bastante acertada: aquello era simplemente una versión más bonita de mi currículum.
+
+Y tenían razón.
+
+Toda esa información ya estaba disponible en mi perfil de LinkedIn. Simplemente estaba presentando el mismo contenido de una manera diferente.
+
+Esta vez, quería construir algo que ayudara a las personas a entender no solo dónde había trabajado, sino también en quién me había convertido a lo largo de esa trayectoria.
+
+Cómo aprendí a trabajar en equipo, cómo afronto los problemas, cómo tomo decisiones, cómo desarrollo productos e incluso cómo me divierto.
+
+Creo que, al contratar a un profesional, también existe un interés por conocer a la persona con la que se va a trabajar diariamente.
+
+No somos máquinas encargadas de transformar tareas en líneas de código. Tenemos personalidades, opiniones, experiencias, errores, aciertos y diferentes maneras de ver el mundo.
+
+Por eso, decidí que mi nuevo portafolio sería una especie de libro abierto.
+
+**LinkedIn cuenta dónde he trabajado. Aquí, yo cuento las historias que viví en esos lugares.**
+
+## Menos Carlos, más Ceagah.
+
+Una de las cosas que más valoro en todo lo que creo es la personalidad.
+
+Me gusta la idea de que alguien pueda mirar algo que he desarrollado y reconocer que es mío, incluso antes de encontrar mi nombre.
+
+La identidad visual de este sitio nació de ese deseo.
+
+Curiosamente, el color morado viene de los videojuegos. Cuando tengo la posibilidad de elegir una clase en un RPG, casi siempre termino eligiendo un mago. Y, de alguna manera, sus túnicas, sus hechizos y su estética suelen estar asociados a ese color.
+
+Las referencias a la fantasía, los videojuegos, la tecnología y el café no fueron elegidas simplemente para llenar espacios en la interfaz.
+
+Son pequeñas representaciones de las cosas que forman parte de mi vida.
+
+Quería traer a este espacio un poco menos del Carlos que aparece en el currículum y un poco más del Ceagah que conocen mis amigos.
+
+El tipo creativo, comunicativo y extrovertido al que le gusta hacer bromas y que frecuentemente transforma una ocurrencia en un nuevo proyecto.
+
+No quería crear un personaje para representar mi identidad profesional.
+
+Simplemente quería permitir que mi personalidad también formara parte de ella.
+
+## Un stack conocido, nuevos aprendizajes.
+
+Elegí desarrollar ceagah.dev utilizando Next.js, TypeScript y Tailwind CSS.
+
+Son tecnologías con las que ya tengo experiencia profesional y que me permiten trabajar con confianza, prestando especial atención al rendimiento, la accesibilidad y la indexación del contenido en los motores de búsqueda.
+
+La principal novedad durante el desarrollo fue la utilización de MDX.
+
+Como la propuesta del portafolio dejó de ser simplemente presentar información y pasó a incluir textos más cercanos a artículos, necesitaba una manera práctica de organizar, escribir y mantener ese contenido.
+
+MDX me permite combinar la simplicidad de Markdown con componentes React, creando experiencias de lectura más interesantes sin tener que desarrollar una nueva página para cada publicación.
+
+La elección de Cloudflare como plataforma de alojamiento fue menos elaborada de lo que podría parecer.
+
+Fue donde compré mi dominio. Ya conocía la empresa a través de creadores de contenido sobre tecnología y decidí aprovechar la oportunidad para conocer mejor sus servicios.
+
+No todas las decisiones técnicas necesitan surgir de semanas de investigación.
+
+A veces, la curiosidad también es un excelente punto de partida.
+
+<ExpandableContent summary="¿Por qué este stack tecnológico?">
+
+Next.js permite generar páginas HTML estáticas para cada idioma, manteniendo el contenido disponible sin necesidad de un servidor de aplicaciones.
+
+TypeScript ayuda a mantener la organización y la consistencia de las estructuras utilizadas por el proyecto, incluidos los catálogos de traducción y los datos que alimentan las páginas.
+
+Con Tailwind CSS y componentes basados en shadcn/ui, consigo mantener patrones visuales y de comportamiento consistentes en diferentes partes del sitio.
+
+MDX permite que cada proyecto tenga su propia narrativa, combinando contenido editorial con componentes interactivos sin duplicar las estructuras de la interfaz.
+
+La publicación se realiza mediante Cloudflare Pages, integrada con el repositorio del proyecto.
+
+Cada nuevo artículo requiere una nueva exportación estática y publicación. Es un coste que considero aceptable para mantener una arquitectura sencilla, con contenido estático e independiente de un servidor de aplicaciones.
 
 </ExpandableContent>
 
-## Lo que sigue
+<ExpandableContent summary="La accesibilidad no es un detalle.">
 
-Un identificador compartido permite traducir rutas sin romper enlaces. Cada cambio exige otra exportación, un coste que acepto para mantener la lectura independiente de un servidor de aplicaciones.
+Desde el principio, una de mis prioridades fue construir un sitio que pudiera ser utilizado por diferentes personas, en diferentes dispositivos y con diferentes necesidades.
+
+La navegación mediante teclado, el contraste, la estructura semántica, la internacionalización y la compatibilidad con tecnologías de asistencia formaron parte de la planificación y las validaciones.
+
+La utilización de componentes compartidos también permite mantener comportamientos consistentes entre las páginas, incluidos los estados de foco y los elementos interactivos.
+
+No quería que la identidad visual comprometiera la experiencia de quienes intentaran conocer mi trabajo.
+
+</ExpandableContent>
+
+<ExpandableContent summary="Aprendiendo a proteger lo que construyo.">
+
+Poco después de poner mi dominio a disposición de las personas en internet, empecé a observar intentos automatizados de acceso a archivos y rutas que ni siquiera existían en mi aplicación.
+
+Curiosamente, algunas de esas solicitudes buscaban archivos de configuración de WordPress en un sitio que nunca había utilizado WordPress.
+
+Eso hizo mucho más concreta una preocupación que, hasta entonces, formaba parte principalmente de la planificación.
+
+Incluso una aplicación sencilla, sin información sensible ni funcionalidades complejas, puede convertirse en objetivo de escaneos automatizados.
+
+Empecé a estudiar formas de identificar, bloquear y mitigar esos intentos.
+
+El portafolio también terminó convirtiéndose en un entorno de aprendizaje sobre seguridad, infraestructura y protección de aplicaciones.
+
+Prefiero aprender sobre estas cuestiones ahora, en un proyecto de menor complejidad, que descubrir su importancia únicamente después de publicar un producto comercial.
+
+</ExpandableContent>
+
+## Mucho más que generar código.
+
+Al igual que en Veylis y Ascension, la inteligencia artificial estuvo presente durante todo el proceso de desarrollo.
+
+Sin embargo, en este proyecto exploré posibilidades que van mucho más allá de implementar funcionalidades.
+
+Utilicé inteligencia artificial para discutir la concepción del producto, explorar direcciones artísticas, crear ilustraciones, planificar la arquitectura, elaborar especificaciones, revisar código y ayudar con las validaciones de accesibilidad.
+
+En diferentes momentos, asumió funciones que normalmente estarían distribuidas entre profesionales de distintas áreas.
+
+Aun así, las decisiones finales siguieron siendo mi responsabilidad.
+
+Cada nuevo proyecto desarrollado utilizando Spec Driven Development mejora mi capacidad para organizar ideas, comunicar requisitos, anticipar problemas y establecer criterios de validación.
+
+Aprender a trabajar con inteligencia artificial también me ha enseñado a trabajar mejor como desarrollador.
+
+Cuanto más claramente consigo explicar un problema, mayor es mi capacidad para comprenderlo antes incluso de comenzar a resolverlo.
+
+Existe una enorme diferencia entre solicitar la creación de un portafolio y participar en todas las decisiones necesarias para construirlo.
+
+**No quiero simplemente aprender a utilizar inteligencia artificial. Quiero aprender a trabajar mejor con ella.**
+
+<ExpandableContent summary="De la especificación a las pruebas: una experiencia en tres idiomas">
+
+Una de las decisiones del proyecto fue ofrecer todo el contenido en portugués, inglés y español.
+
+Sin embargo, internacionalizar una aplicación implica mucho más que traducir textos.
+
+Una de las especificaciones establecidas durante el desarrollo determina que, cuando una persona esté leyendo sobre un proyecto en portugués y decida cambiar el idioma a inglés, deberá permanecer en la página correspondiente a ese mismo proyecto.
+
+La prueba debe verificar tanto la URL como el título presentado después del cambio de idioma.
+
+Para permitir que las rutas también puedan traducirse, utilizamos identificadores compartidos entre las diferentes versiones de cada página.
+
+Otra decisión fue eliminar la necesidad de seleccionar un idioma antes de acceder al sitio.
+
+El navegador puede sugerir el idioma inicial, pero una URL que indique explícitamente un idioma siempre debe tener prioridad.
+
+Estas especificaciones representan comportamientos que podrían pasar desapercibidos durante la implementación, pero que marcan una diferencia en la experiencia de navegación.
+
+</ExpandableContent>
+
+## No vivo únicamente para desarrollar software.
+
+Aunque este espacio presenta mi trayectoria como desarrollador, no quiero limitar su contenido a la programación.
+
+Me gusta crear cosas.
+
+A veces, esas cosas son aplicaciones. En otras ocasiones, son modificaciones de videojuegos, historias, experimentos, herramientas o ideas que probablemente comenzaron durante una conversación informal.
+
+También me gusta compartir experiencias que puedan ayudar a otras personas.
+
+Un ejemplo de ello es una charla que estoy preparando, de aproximadamente 45 minutos de duración, titulada _Buscar trabajo también es un trabajo_.
+
+En ella, pretendo compartir aprendizajes sobre cómo buscar oportunidades profesionales de una manera más consciente, organizada y efectiva.
+
+Cuando esté terminada, quiero transformar su contenido en un artículo y publicarlo en este espacio.
+
+Esa es también la propuesta de las secciones Lab y Escritos.
+
+Tener un lugar donde pueda documentar experimentos, compartir conocimientos, presentar ideas y hablar sobre temas que considero interesantes, incluso cuando no tienen una relación directa con mi trabajo.
+
+**La programación es mi profesión. Crear cosas es lo que me gusta hacer.**
+
+## Finalmente, un proyecto que no necesita terminar.
+
+Tengo una dificultad particular con mis proyectos personales: siempre encuentro algo nuevo que añadir.
+
+Una nueva funcionalidad, una idea complementaria, una integración o una posibilidad que no había considerado anteriormente.
+
+Veylis y Ascension son excelentes ejemplos de ello.
+
+Tuve que esforzarme para establecer los límites de sus respectivos MVP y aceptar que un producto no necesita incluir todas las funcionalidades imaginadas para poder publicarse.
+
+Con ceagah.dev, puedo permitirme trabajar de otra manera.
+
+La primera versión ya puede cumplir su propósito sin que necesite considerar el proyecto terminado.
+
+Quiero seguir documentando la evolución de mis productos, publicando artículos, compartiendo modificaciones de videojuegos, hablando sobre el juego que pretendo desarrollar y registrando cualquier idea loca que se me ocurra y que considere digna de compartir.
+
+No sé exactamente cuál será el contenido de este sitio dentro de cinco o diez años.
+
+Y eso es precisamente una de las cosas que más me gustan de él.
+
+Mientras siga aprendiendo, creando y encontrando cosas interesantes que compartir, este espacio continuará evolucionando conmigo.
+
+No necesita existir una versión definitiva.
+
+No necesita existir una última publicación.
+
+**Este es mi laboratorio con las puertas abiertas.**

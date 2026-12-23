@@ -8,8 +8,11 @@ test("da vitrine à mesma página traduzida", async ({ page }) => {
     .click();
   await expect(page).toHaveURL(/projetos\/ascension\/$/);
   await expect(page.locator("main")).toContainText("perder um dia");
-  await page.locator("main summary").press("Space");
-  await expect(page.locator("main details")).toHaveAttribute("open", "");
+  const stackDetails = page.locator("main details").filter({
+    has: page.getByText("Por que essa stack?", { exact: true }),
+  });
+  await stackDetails.locator("summary").press("Space");
+  await expect(stackDetails).toHaveAttribute("open", "");
   await page.locator("header summary:visible").last().click();
   await page.getByRole("link", { name: "English" }).click();
   await expect(page).toHaveURL(/en\/projects\/ascension\/$/);

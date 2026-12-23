@@ -1,21 +1,215 @@
-## The idea
+## It all started because I wanted to learn how to publish a website.
 
-A list of technologies leaves out my favorite part of the story. Why did I build it this way? Each project gets a page to answer that question.
+Despite working in software development for almost seven years, I had never really explored domain configuration, hosting, and the processes involved in making a product available on the internet.
 
-## Why this stack?
+I already had a portfolio published on Vercel, but I wanted something of my own. My own domain, an independent space, and the possibility of publishing small projects and tools, such as the password generator I've already released.
 
-Next.js generates static HTML for each language. Tailwind and components based on shadcn/ui give pages shared buttons and focus styles.
+I figured the most interesting way to learn about this side of the profession was to build something I would actually use.
 
-## From spec to test · SDD
+Buying a domain, configuring hosting, understanding build processes, automating deployments, and learning how to protect an application exposed to the internet.
 
-The language switch has a concrete criterion. Switch from Portuguese to English while reading a project and stay on that project. The test checks the URL and title.
+What initially started as a learning opportunity eventually became a much more personal project.
 
-<ExpandableContent summary="A product decision">
+That is how ceagah.dev was born.
 
-I removed the initial language screen. The browser suggests a language and an explicit URL takes precedence.
+## I didn't need another résumé.
+
+My previous portfolio was a playful take on the interface of my Steam profile. Instead of displaying my game library, it showcased my professional experiences.
+
+It was a fun idea, but while talking to some more experienced developer friends, I received a rather insightful observation: it was simply a prettier version of my résumé.
+
+And they were right.
+
+All that information was already available on my LinkedIn profile. I was just presenting the same content in a different way.
+
+This time, I wanted to build something that would help people understand not only where I had worked, but also who I had become throughout that journey.
+
+How I learned to work as part of a team, how I deal with problems, how I make decisions, how I build products, and even how I have fun.
+
+I believe that when hiring a professional, there is also an interest in getting to know the person you will be working with every day.
+
+We are not machines responsible for turning tasks into lines of code. We have personalities, opinions, experiences, mistakes, achievements, and different ways of looking at the world.
+
+That's why I decided that my new portfolio would become something of an open book.
+
+**LinkedIn tells you where I've worked. Here, I tell you the stories behind those experiences.**
+
+## Less Carlos, more Ceagah.
+
+One of the things I value most in everything I create is personality.
+
+I like the idea that someone could look at something I've built and recognize it as mine, even before finding my name.
+
+The visual identity of this website grew out of that desire.
+
+Interestingly enough, the purple comes from video games. Whenever I get to choose a class in an RPG, I almost always end up playing as a mage. Somehow, their robes, spells, and overall aesthetic are often associated with that color.
+
+The references to fantasy, gaming, technology, and coffee were not chosen simply to fill empty spaces in the interface.
+
+They are small representations of the things that are part of my life.
+
+I wanted to bring a little less of the Carlos people see on my résumé into this space, and a little more of the Ceagah my friends know.
+
+The creative, talkative, outgoing guy who enjoys making jokes and frequently turns a silly idea into a new project.
+
+I didn't want to create a character to represent my professional identity.
+
+I simply wanted to allow my personality to become part of it.
+
+## A familiar stack, new lessons.
+
+I chose to develop ceagah.dev using Next.js, TypeScript, and Tailwind CSS.
+
+These are technologies I already have professional experience with, allowing me to work confidently while paying particular attention to performance, accessibility, and search engine indexing.
+
+The main novelty during development was the use of MDX.
+
+As the portfolio evolved beyond simply presenting information and began to feature content closer to articles, I needed a practical way to organize, write, and maintain that content.
+
+MDX allows me to combine the simplicity of Markdown with React components, creating more interesting reading experiences without having to develop a new page for every publication.
+
+The decision to use Cloudflare as my hosting platform was less elaborate than it might seem.
+
+It was where I purchased my domain. I was already familiar with the company through technology content creators and decided to take the opportunity to learn more about its services.
+
+Not every technical decision needs to come from weeks of research.
+
+Sometimes, curiosity is an excellent starting point.
+
+<ExpandableContent summary="Why this stack?">
+
+Next.js allows me to generate static HTML pages for each language, keeping the content available without requiring an application server.
+
+TypeScript helps maintain consistency and organization across the project's data structures, including translation catalogs and the data used to populate pages.
+
+With Tailwind CSS and components based on shadcn/ui, I can maintain consistent visual and behavioral patterns throughout the website.
+
+MDX gives each project its own narrative, combining editorial content with interactive components without duplicating interface structures.
+
+Deployment is handled through Cloudflare Pages, integrated with the project's repository.
+
+Every new article requires a new static export and deployment. I consider that an acceptable trade-off for maintaining a simple architecture with static content that does not depend on an application server.
 
 </ExpandableContent>
 
-## What comes next
+<ExpandableContent summary="Accessibility is not an afterthought.">
 
-Shared IDs allow translated paths without breaking links. Each edit needs a new export, a trade-off I accept to keep reading independent of an application server.
+From the beginning, one of my priorities was to build a website that could be used by different people, on different devices, and with different needs.
+
+Keyboard navigation, contrast, semantic structure, internationalization, and compatibility with assistive technologies were part of the planning and validation process.
+
+Shared components also help maintain consistent behavior across pages, including focus states and interactive elements.
+
+I didn't want the visual identity to compromise the experience of anyone trying to learn more about my work.
+
+</ExpandableContent>
+
+<ExpandableContent summary="Learning to protect what I build.">
+
+Shortly after making my domain available on the internet, I started noticing automated attempts to access files and paths that didn't even exist in my application.
+
+Interestingly, some of those requests were looking for WordPress configuration files on a website that had never used WordPress.
+
+That made a concern that had previously been mostly theoretical feel very real.
+
+Even a simple application, without sensitive information or complex functionality, can become a target for automated scanning.
+
+I began studying ways to identify, block, and mitigate these attempts.
+
+The portfolio also became a learning environment for security, infrastructure, and application protection.
+
+I'd rather learn about these challenges now, through a less complex project, than discover their importance only after launching a commercial product.
+
+</ExpandableContent>
+
+## Much more than generating code.
+
+Just as with Veylis and Ascension, artificial intelligence was present throughout the entire development process.
+
+In this project, however, I explored possibilities that go far beyond implementing features.
+
+I used artificial intelligence to discuss the product concept, explore artistic directions, create illustrations, plan the architecture, write specifications, review code, and assist with accessibility validation.
+
+At different stages, it took on roles that would normally be distributed among professionals from different fields.
+
+Even so, the final decisions remained my responsibility.
+
+Each new project developed using Spec Driven Development improves my ability to organize ideas, communicate requirements, anticipate problems, and establish validation criteria.
+
+Learning to work with artificial intelligence has also taught me how to become a better developer.
+
+The more clearly I can explain a problem, the better I can understand it before I even start solving it.
+
+There is a significant difference between asking for a portfolio to be created and participating in every decision required to build one.
+
+**I don't just want to learn how to use artificial intelligence. I want to learn how to work better with it.**
+
+<ExpandableContent summary="From specification to testing: an experience in three languages">
+
+One of the project's decisions was to make all content available in Portuguese, English, and Spanish.
+
+However, internationalizing an application involves more than translating text.
+
+One of the specifications established during development states that when someone is reading about a project in Portuguese and decides to switch to English, they must remain on the corresponding page for that same project.
+
+The test must verify both the URL and the title displayed after switching languages.
+
+To allow paths to be translated as well, we use shared identifiers across the different versions of each page.
+
+Another decision was to remove the requirement to select a language before accessing the website.
+
+The browser can suggest an initial language, but a URL that explicitly specifies a language must always take priority.
+
+These specifications represent behaviors that could easily go unnoticed during implementation but make a difference in the navigation experience.
+
+</ExpandableContent>
+
+## I don't live just to develop software.
+
+Although this space showcases my journey as a developer, I don't want to limit its content to programming.
+
+I like creating things.
+
+Sometimes those things are applications. Other times, they are game modifications, stories, experiments, tools, or ideas that probably began during a casual conversation.
+
+I also enjoy sharing experiences that might help other people.
+
+One example is a talk I'm currently developing, approximately 45 minutes long, titled _Looking for a job is a job in itself_.
+
+Through it, I intend to share lessons about searching for professional opportunities in a more thoughtful, organized, and effective way.
+
+Once it is finished, I want to turn its content into an article and make it available here.
+
+That's also the purpose of the Lab and Writings sections.
+
+To have a place where I can document experiments, share knowledge, present ideas, and talk about subjects I find interesting, even when they are not directly related to my work.
+
+**Programming is my profession. Creating things is what I love to do.**
+
+## Finally, a project that doesn't need to end.
+
+I have a particular difficulty with my personal projects: I always find something new to add.
+
+A new feature, a complementary idea, an integration, or a possibility I hadn't previously considered.
+
+Veylis and Ascension are excellent examples of this.
+
+I had to make a conscious effort to establish the boundaries of their respective MVPs and accept that a product does not need to include every imaginable feature before it can be released.
+
+With ceagah.dev, I can allow myself to work differently.
+
+The first version can already serve its purpose without requiring me to consider the project finished.
+
+I want to continue documenting the evolution of my products, publishing articles, sharing game modifications, talking about the game I intend to develop, and recording any crazy idea that crosses my mind and seems worth sharing.
+
+I don't know exactly what this website will contain five or ten years from now.
+
+And that's precisely one of the things I like most about it.
+
+As long as I keep learning, creating, and finding interesting things to share, this space will continue to evolve alongside me.
+
+There doesn't need to be a definitive version.
+
+There doesn't need to be a final publication.
+
+**This is my laboratory, with its doors wide open.**

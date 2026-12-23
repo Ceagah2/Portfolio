@@ -1,21 +1,162 @@
-## The idea
+## Another idea born while I was procrastinating.
 
-Taking the first step is already hard when you’ve been putting it off. The idea is to pick a small challenge, practice a daily habit and follow your progress.
+The idea for Ascension came to me while I was watching YouTube Shorts.
 
-## Why this stack?
+I'm not someone who wakes up before sunrise to exercise or follow an extremely disciplined routine. But I genuinely admire people who do.
 
-I chose React Native with Expo to try the flow on a phone from day one. Android comes first, so I can assess the effort of logging a habit during the day.
+Every now and then, the algorithm shows me a series of videos about discipline, habits, productivity, and personal growth.
 
-## From spec to test · SDD
+I began to realize that many people, just like me, admired that lifestyle but struggled to incorporate it into their own routines.
 
-One question guides the spec. If I miss a day, can I open the challenge tomorrow and see what to do next? The test scenario covers the break and the return.
+Once again, I saw an opportunity.
 
-<ExpandableContent summary="A product decision">
+I combined that observation with previous professional experiences, where I had worked on applications focused on habit tracking and personal challenges, and started thinking about how to turn that idea into a product.
 
-A 30-day challenge gives a time frame. Today’s screen prioritizes the action that fits right now.
+That is how Ascension was born.
+
+## Building and maintaining good habits
+
+Ascension serves two purposes.
+
+The first is to support people who have already established certain habits and want to maintain their discipline and consistency.
+
+The second is to help those who want to introduce new habits into their lives but struggle to take the first steps.
+
+Waking up earlier, exercising, dedicating time to studying, taking care of their health, or pursuing some form of personal growth.
+
+I don't want to determine which habits someone should have. I want to provide tools that help people develop the habits they consider important in their own lives.
+
+Part of the inspiration behind Ascension comes from books such as _The Power of Habit_ and _The Miracle Morning_.
+
+I would like to turn personal development concepts into an interactive experience where people can set goals, participate in challenges, and track their own progress.
+
+**Not just reading about change, but finding a way to put it into practice.**
+
+## The commitment is to yourself
+
+One of the first decisions I made while designing Ascension was to establish a relationship of trust with the user.
+
+The application should not force anyone to complete a task.
+
+When someone decides to participate in a challenge, they are making a commitment to themselves. Ascension's role is to support them throughout that process, not to monitor their behavior.
+
+Some challenges may include photographic evidence as part of the completion process. However, I do not intend to create complex surveillance mechanisms to ensure that every photograph actually corresponds to the activity performed that day.
+
+Someone could take several photographs on a single day and use them later to maintain their streak.
+
+**But who would they really be fooling?**
+
+Ascension does not offer financial rewards for completing challenges. The real benefit lies in the experience, personal growth, and results people achieve through their own dedication.
+
+When someone chooses to cheat on a task, they are not simply manipulating a counter inside an application. They are failing to honor a commitment they made to themselves.
+
+**The trust we place in our users is the same trust we want to encourage them to place in themselves.**
+
+## More than maintaining a streak
+
+Building a habit requires time, repetition, and consistency.
+
+That is why one of Ascension's core features is allowing users to track how long they have remained committed to a particular goal.
+
+A streak represents the journey someone has already completed. It can serve as motivation to keep going, especially on days when their enthusiasm is not quite the same as when they started.
+
+We also know that life does not always go according to plan.
+
+Unexpected events, responsibilities, difficult days, and other circumstances can prevent someone from completing an activity.
+
+For this reason, Ascension includes mechanisms designed to preserve certain streaks under circumstances defined by the application's rules.
+
+The intention is not to turn a streak into an obligation or make users feel guilty when they cannot complete a task.
+
+We want it to represent progress, not become a measurement of someone's personal worth.
+
+**Losing a streak does not mean losing everything you have built along the way.**
+
+## Before there is code, there is a product
+
+Just as with Veylis, I use artificial intelligence as part of Ascension's development process.
+
+This collaboration begins long before implementation.
+
+We initially worked on shaping the idea, planning the product, defining the MVP, exploring monetization opportunities, and establishing the business rules.
+
+We then created a mockup to visualize how the application could work. Based on that experience, we reviewed proposals, approved decisions, and organized the design in Figma before beginning front-end development.
+
+Backend planning also began by defining the expected behaviors.
+
+Social authentication, experience points and level progression, joining and leaving challenges, task completion, streaks, and recovery mechanisms were designed as parts of the same system.
+
+My goal is to reduce the number of decisions that need to be made during implementation without preventing the product from evolving as new insights emerge.
+
+Artificial intelligence helps me explore alternatives, document decisions, and develop the application, while product decisions and the validation of results remain my responsibility.
+
+<ExpandableContent summary="Why this stack?">
+
+I chose React Native, TypeScript, and Expo to develop Ascension using technologies I already have professional experience with.
+
+Android is the first platform used to validate the application's main workflows on a real device.
+
+This approach allows me to evaluate not only whether a feature works correctly, but also how much effort users need to put into recording an activity during their daily routines.
+
+I use Clerk to manage user identity and authentication.
+
+Figma complements the development process by allowing me to document and validate interface decisions before implementation.
 
 </ExpandableContent>
 
-## What comes next
+<ExpandableContent summary="From specification to testing: building and recovering a streak">
 
-Starting and returning are different moments. I want to test both before adding more customization.
+One of the questions guiding Ascension's specifications is quite simple:
+
+If I miss a day, can I open the challenge tomorrow and understand what to do next?
+
+To answer that question, we need to consider several behaviors during development:
+
+- Correctly record the completion of an activity.
+- Update the streak according to the challenge rules.
+- Notify the user when their streak is about to be broken.
+- Correctly identify when a streak has been broken.
+- Allow its recovery under circumstances defined by the application's rules.
+- Provide the user with a clear way to continue the challenge.
+
+The specification must account for both the ideal workflow and the moments when everyday life does not go according to plan.
+
+A 30-day challenge can give users a clear horizon, but on the daily screen, the priority should be the activity they need to complete at that moment.
+
+Starting and getting back on track are different experiences. Both need to be considered throughout product development and validation.
+
+</ExpandableContent>
+
+## A product that needs to make sense before being purchased
+
+Ascension is also being designed as a commercial product, but with a different monetization approach from Veylis.
+
+I want to provide a free experience that is useful on its own, allowing anyone to explore the application's purpose, participate in challenges, and understand whether the experience makes sense for their life.
+
+If users want to expand their possibilities, they can choose a premium subscription with additional features.
+
+However, I do not want payment to become a requirement for someone to develop or maintain their habits.
+
+**The premium experience should expand the product, not restrict its original purpose.**
+
+## Growing and helping others grow
+
+My vision for Ascension does not end when someone successfully establishes a new habit.
+
+I would like that person to continue using the application to maintain what they have achieved and eventually help other users who are just getting started.
+
+Among the features I intend to explore are communication spaces within challenges, allowing participants to share experiences, difficulties, lessons, and achievements.
+
+Someone who struggles to begin a particular activity today may eventually become the person who encourages others to take their first step.
+
+I want Ascension to be a place where people find the motivation to step outside their comfort zones and begin building the changes they want to see in their own lives.
+
+I don't believe an application can develop discipline on someone's behalf.
+
+But I believe it can help that person find reasons to keep going.
+
+Ascension is not about proving something to an application or to other people.
+
+It is about building the confidence needed to honor the commitments we make to ourselves.
+
+**True growth happens beyond the screen.**
