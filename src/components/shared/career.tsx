@@ -2,51 +2,7 @@ import { career } from "@/lib/career";
 import { tr } from "@/lib/portfolio";
 import type { Locale } from "@/lib/i18n/catalog";
 import { ExpandableContent } from "./editorial";
-
-const projectHeadings = new Set([
-  // Oceaning
-  "KiosksFoods",
-  "Método You",
-
-  // WT2
-  "Smart Houses",
-  "Uma passagem curta",
-  "A short experience",
-  "Una etapa breve",
-
-  // LKS
-  "Posto7",
-  "Rebranding",
-
-  "Monetização",
-  "Monetization",
-  "Monetización",
-
-  "Uma empresa que valorizava suas pessoas",
-  "A company that valued its people",
-  "Una empresa que valoraba a sus personas",
-
-  "O encerramento de um ciclo",
-  "The end of a chapter",
-  "El cierre de una etapa",
-
-  // Tecla T
-  "De volta ao desenvolvimento web",
-  "Returning to web development",
-  "De vuelta al desarrollo web",
-
-  "Trabalhando com código de outras equipes",
-  "Working with code from other teams",
-  "Trabajando con código de otros equipos",
-
-  "Um processo de desenvolvimento mais estruturado",
-  "A more structured development process",
-  "Un proceso de desarrollo más estructurado",
-
-  "O encerramento do contrato",
-  "The end of the contract",
-  "El fin del contrato",
-]);
+import { projectHeadings } from "./headings";
 
 function splitParagraphs(content: string): string[] {
   return content

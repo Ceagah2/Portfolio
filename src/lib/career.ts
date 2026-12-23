@@ -654,60 +654,884 @@ Aprender a leer código es tan importante como aprender a escribirlo.`,
     ),
   },
   {
+    id: "evolved-technologies",
+    company: "Evolved Technologies",
+    start: 2022,
+    end: 2022,
+    role: tr(
+      "Engenheiro de Software",
+      "Software Engineer",
+      "Ingeniero de Software",
+    ),
+    context: tr(
+      `Após o encerramento do meu contrato com a Tecla T, encontrei uma oportunidade no Indeed para trabalhar em uma empresa norte-americana. Aceitei participar do processo seletivo, fui aprovado e comecei minha primeira experiência profissional internacional.
+
+Até chegar à Evolved Technologies, boa parte da minha experiência havia sido adquirida em equipes pequenas, com processos pouco formalizados e decisões arquiteturais que geralmente seguiam as preferências de quem havia iniciado o projeto.
+
+Em alguns momentos, trabalhávamos praticamente no modo Go Horse.
+
+Foi na Evolved que conheci um ambiente de engenharia de software com processos mais maduros e uma dinâmica de trabalho diferente de tudo o que havia experimentado até então.
+
+Showingly
+
+O Showingly era uma plataforma de tecnologia imobiliária voltada ao agendamento e à gestão de visitas a imóveis, conectando compradores, vendedores, corretores e imobiliárias.
+
+O mercado imobiliário norte-americano possuía particularidades que eu ainda desconhecia. Dentro do produto, diferentes profissionais intermediavam negociações, organizavam visitas e acompanhavam os interesses de compradores e vendedores.
+
+Minha principal contribuição foi no desenvolvimento do fluxo de mensageria do aplicativo.
+
+Quando uma visita era agendada, todos os participantes envolvidos precisavam ser informados. Isso envolvia a atualização dos calendários, o envio de e-mails e a programação de lembretes ao longo do tempo.
+
+Trabalhei nesse fluxo de comunicação, que ajudava a manter todas as partes envolvidas sincronizadas durante o processo.
+
+O produto utilizava React com Create React App, React Native, Node.js e MongoDB com Realm. Foi também meu primeiro contato profissional com bancos de dados não relacionais.
+
+Aprendendo a trabalhar em equipe de verdade
+
+Na Evolved, comecei a compreender a importância dos processos que organizam o desenvolvimento de software.
+
+Aprendi a trabalhar com estratégias de branches, abertura de Pull Requests, Code Review, Pair Programming, relatórios de andamento e sincronização entre desenvolvedores.
+
+Também passei a compreender melhor a divisão das tarefas e as dependências entre elas. Uma entrega não era necessariamente uma atividade isolada, mas parte de um conjunto de atividades que precisavam avançar de maneira coordenada.
+
+Até mesmo minha percepção sobre as reuniões diárias mudou.
+
+Entendi que uma daily não precisava ser uma apresentação do trabalho realizado, com compartilhamento de tela e demonstração de funcionalidades. Era um espaço para sincronizar a equipe, levantar dúvidas, identificar bloqueios e entender o que precisava acontecer para que o trabalho continuasse avançando.
+
+Foi uma mudança significativa na minha forma de enxergar o desenvolvimento de software.
+
+Descobrindo que eu sabia falar inglês
+
+Além dos desafios técnicos e profissionais, existia uma novidade: trabalhar diariamente em inglês.
+
+Foi nessa experiência que percebi que conseguia me comunicar, compreender o que era discutido, expressar minhas opiniões e participar de conversas técnicas em outro idioma.
+
+Uma coisa é estudar inglês. Outra é utilizá-lo para discutir código, explicar problemas e trabalhar em conjunto com pessoas de outra cultura.
+
+A experiência também me permitiu conhecer melhor a cultura profissional norte-americana e ampliar minha visão sobre o mercado de tecnologia.
+
+Escolhendo uma direção para minha carreira
+
+Minha passagem pela Evolved terminou com o encerramento do projeto, mas também preciso reconhecer que meu desempenho nas tarefas de backend não era tão bom quanto nas atividades de front-end e mobile.
+
+Eu havia sido contratado como desenvolvedor full-stack, mas ainda tinha muito a aprender, inclusive nas áreas em que já possuía experiência profissional.
+
+Percebi que, naquele momento da minha carreira, tentar aprofundar meus conhecimentos em todas as camadas do desenvolvimento ao mesmo tempo poderia fazer com que eu avançasse horizontalmente, sem necessariamente amadurecer na minha especialidade.
+
+Eu não queria saber um pouco de tudo e continuar sendo júnior em todas essas áreas.
+
+Foi então que decidi direcionar minha carreira para o desenvolvimento front-end, tanto web quanto mobile.`,
+
+      `After my contract with Tecla T ended, I found an opportunity on Indeed to work for a US company. I agreed to take part in the hiring process, passed it, and began my first international professional experience.
+
+Before joining Evolved Technologies, much of my experience had been gained in small teams with relatively informal processes and architectural decisions that generally reflected the preferences of whoever had started the project.
+
+At times, we were practically working in Go Horse mode.
+
+At Evolved, I encountered a software engineering environment with more mature processes and a way of working that was different from anything I had experienced before.
+
+Showingly
+
+Showingly was a real estate technology platform focused on scheduling and managing property showings, connecting buyers, sellers, real estate agents, and brokerages.
+
+The US real estate market had particularities that were unfamiliar to me. Within the product, different professionals facilitated negotiations, organized showings, and looked after the interests of buyers and sellers.
+
+My main contribution was developing the application's messaging flow.
+
+When a showing was scheduled, everyone involved needed to be informed. That involved updating calendars, sending emails, and scheduling reminders over time.
+
+I worked on this communication flow, which helped keep all parties involved in sync throughout the process.
+
+The product used React with Create React App, React Native, Node.js, and MongoDB with Realm. It was also my first professional experience with non-relational databases.
+
+Learning what teamwork really means
+
+At Evolved, I began to understand the importance of the processes that organize software development.
+
+I learned about branching strategies, opening pull requests, code review, pair programming, progress reporting, and coordination between developers.
+
+I also gained a better understanding of how tasks were divided and how dependencies between them worked. A delivery wasn't necessarily an isolated activity, but part of a set of activities that needed to progress in a coordinated way.
+
+Even my perception of daily stand-ups changed.
+
+I realized that a daily stand-up didn't need to be a presentation of completed work, with screen sharing and feature demonstrations. It was a space for the team to sync up, raise questions, identify blockers, and understand what needed to happen to keep work moving forward.
+
+It was a significant change in how I viewed software development.
+
+Discovering that I could speak English
+
+Alongside the technical and professional challenges, there was something new: working in English every day.
+
+During this experience, I realized I could communicate, understand what was being discussed, express my opinions, and participate in technical conversations in another language.
+
+Studying English is one thing. Using it to discuss code, explain problems, and work alongside people from another culture is another.
+
+The experience also allowed me to better understand US workplace culture and broaden my perspective on the technology industry.
+
+Choosing a direction for my career
+
+My time at Evolved ended when the project came to an end, but I also have to acknowledge that my performance on backend tasks wasn't as strong as it was on front-end and mobile work.
+
+I had been hired as a full-stack developer, but I still had a lot to learn, even in the areas where I already had professional experience.
+
+I realized that, at that point in my career, trying to deepen my knowledge across every layer of development at the same time could lead to broadening my skills without necessarily maturing in my specialty.
+
+I didn't want to know a little about everything and remain a junior in all those areas.
+
+That's when I decided to focus my career on front-end development, both web and mobile.`,
+
+      `Tras finalizar mi contrato con Tecla T, encontré en Indeed una oportunidad para trabajar en una empresa estadounidense. Acepté participar en el proceso de selección, fui seleccionado y comencé mi primera experiencia profesional internacional.
+
+Antes de llegar a Evolved Technologies, buena parte de mi experiencia la había adquirido en equipos pequeños, con procesos poco formalizados y decisiones arquitectónicas que generalmente seguían las preferencias de quien había iniciado el proyecto.
+
+En algunos momentos, trabajábamos prácticamente en modo Go Horse.
+
+Fue en Evolved donde conocí un entorno de ingeniería de software con procesos más maduros y una dinámica de trabajo diferente a todo lo que había experimentado hasta entonces.
+
+Showingly
+
+Showingly era una plataforma de tecnología inmobiliaria orientada a la programación y gestión de visitas a inmuebles, que conectaba a compradores, vendedores, agentes inmobiliarios e inmobiliarias.
+
+El mercado inmobiliario estadounidense tenía particularidades que todavía desconocía. Dentro del producto, diferentes profesionales intermediaban en las negociaciones, organizaban visitas y velaban por los intereses de compradores y vendedores.
+
+Mi principal contribución fue el desarrollo del flujo de mensajería de la aplicación.
+
+Cuando se programaba una visita, todos los participantes involucrados debían estar informados. Esto implicaba actualizar los calendarios, enviar correos electrónicos y programar recordatorios a lo largo del tiempo.
+
+Trabajé en ese flujo de comunicación, que ayudaba a mantener sincronizadas a todas las partes involucradas durante el proceso.
+
+El producto utilizaba React con Create React App, React Native, Node.js y MongoDB con Realm. También fue mi primera experiencia profesional con bases de datos no relacionales.
+
+Aprendiendo a trabajar realmente en equipo
+
+En Evolved, comencé a comprender la importancia de los procesos que organizan el desarrollo de software.
+
+Aprendí a trabajar con estrategias de ramas, apertura de pull requests, revisión de código, programación en pareja, informes de progreso y sincronización entre desarrolladores.
+
+También empecé a comprender mejor la división de las tareas y las dependencias entre ellas. Una entrega no era necesariamente una actividad aislada, sino parte de un conjunto de actividades que debían avanzar de manera coordinada.
+
+Incluso cambió mi percepción de las reuniones diarias.
+
+Entendí que una daily no tenía por qué ser una presentación del trabajo realizado, compartiendo la pantalla y mostrando funcionalidades. Era un espacio para sincronizar al equipo, plantear dudas, identificar bloqueos y entender qué debía suceder para que el trabajo siguiera avanzando.
+
+Fue un cambio significativo en mi manera de ver el desarrollo de software.
+
+Descubriendo que sabía hablar inglés
+
+Además de los desafíos técnicos y profesionales, había una novedad: trabajar diariamente en inglés.
+
+Fue en esta experiencia donde me di cuenta de que podía comunicarme, comprender lo que se discutía, expresar mis opiniones y participar en conversaciones técnicas en otro idioma.
+
+Una cosa es estudiar inglés. Otra es utilizarlo para discutir código, explicar problemas y trabajar junto a personas de otra cultura.
+
+La experiencia también me permitió conocer mejor la cultura profesional estadounidense y ampliar mi visión del mercado tecnológico.
+
+Eligiendo una dirección para mi carrera
+
+Mi etapa en Evolved terminó con el cierre del proyecto, pero también debo reconocer que mi desempeño en las tareas de backend no era tan bueno como en las actividades de front-end y desarrollo móvil.
+
+Me habían contratado como desarrollador full-stack, pero todavía tenía mucho que aprender, incluso en las áreas en las que ya contaba con experiencia profesional.
+
+Me di cuenta de que, en aquel momento de mi carrera, intentar profundizar en todas las capas del desarrollo al mismo tiempo podía llevarme a ampliar mis conocimientos sin necesariamente madurar en mi especialidad.
+
+No quería saber un poco de todo y seguir siendo junior en todas esas áreas.
+
+Fue entonces cuando decidí orientar mi carrera hacia el desarrollo front-end, tanto web como móvil.`,
+    ),
+    lesson: tr(
+      `A Evolved mudou significativamente minha percepção sobre o que significa trabalhar com desenvolvimento de software.
+
+Aprendi que a organização de uma equipe, a comunicação, a revisão de código e a sincronização entre desenvolvedores são tão importantes quanto a implementação de uma funcionalidade.
+
+Ganhei confiança para trabalhar em inglês, conheci outra cultura profissional e aprendi a reconhecer com mais clareza meus pontos fortes e minhas limitações técnicas.
+
+Também entendi que escolher uma especialidade não significa deixar de aprender outras tecnologias. Significa saber onde concentrar seus esforços para evoluir profissionalmente.
+
+Até aquele momento, eu sabia desenvolver aplicações. Na Evolved, comecei a entender o que significava fazer parte de uma equipe de engenharia de software.`,
+
+      `Evolved significantly changed my perception of what it means to work in software development.
+
+I learned that team organization, communication, code review, and coordination between developers are just as important as implementing a feature.
+
+I gained confidence working in English, experienced another workplace culture, and learned to recognize my strengths and technical limitations more clearly.
+
+I also understood that choosing a specialty doesn't mean giving up on learning other technologies. It means knowing where to focus your efforts to grow professionally.
+
+Until then, I knew how to develop applications. At Evolved, I began to understand what it meant to be part of a software engineering team.`,
+
+      `Evolved cambió significativamente mi percepción de lo que significa trabajar en el desarrollo de software.
+
+Aprendí que la organización de un equipo, la comunicación, la revisión de código y la sincronización entre desarrolladores son tan importantes como la implementación de una funcionalidad.
+
+Gané confianza para trabajar en inglés, conocí otra cultura profesional y aprendí a reconocer con mayor claridad mis puntos fuertes y mis limitaciones técnicas.
+
+También entendí que elegir una especialidad no significa dejar de aprender otras tecnologías. Significa saber dónde concentrar tus esfuerzos para crecer profesionalmente.
+
+Hasta aquel momento, sabía desarrollar aplicaciones. En Evolved, comencé a comprender lo que significaba formar parte de un equipo de ingeniería de software.`,
+    ),
+  },
+  {
+    id: "hero99",
+    company: "Hero99",
+    start: 2022,
+    end: 2024,
+    role: tr(
+      "Desenvolvedor Front-end Pleno",
+      "Mid-level Front-end Developer",
+      "Desarrollador Front-end de nivel intermedio",
+    ),
+    context: tr(
+      `Minha oportunidade na Hero99 surgiu através da indicação do líder técnico com quem havia trabalhado na LKS. A empresa estava iniciando um novo projeto e formando uma equipe de desenvolvimento.
+
+Foi na Hero99 que me tornei um desenvolvedor pleno. Durante minha passagem pela empresa, tive a oportunidade de trabalhar em diferentes produtos, conhecer novas tecnologias, participar de uma War Room e assumir, pela primeira vez, a liderança de uma equipe.
+
+PDV Mundo
+
+Minha primeira responsabilidade na Hero99 foi dar manutenção em um aplicativo legado voltado ao Trade Marketing, enquanto o restante da equipe desenvolvia sua nova versão.
+
+O aplicativo legado seguia de maneira bastante rigorosa os princípios da Clean Architecture. Apesar da intenção de manter o código organizado, na prática, sua estrutura tornava a manutenção bastante trabalhosa.
+
+Essa experiência me fez refletir sobre a diferença entre aplicar um padrão arquitetural e entender quando sua aplicação realmente faz sentido.
+
+Com o tempo, durante as dailies, comecei a identificar tarefas do novo aplicativo nas quais poderia contribuir. Como já possuía experiência com a manipulação da câmera em dispositivos móveis, essa foi uma das minhas primeiras contribuições para o novo produto.
+
+O projeto utilizava React Native e Expo, enquanto o backend, originalmente desenvolvido em PHP, estava sendo migrado para Node.js com Express.
+
+Infelizmente, o projeto foi pausado por decisão do cliente.
+
+Maquineta Virtual
+
+O Maquineta Virtual surgiu inicialmente como uma solução para pagamentos e comercialização de produtos, mas evoluiu para uma proposta mais abrangente: um gateway de pagamentos white-label.
+
+A ideia era permitir que cada cliente personalizasse a identidade visual e o fluxo de pagamento de seus próprios produtos.
+
+Foi nesse projeto que tive minha primeira experiência profissional com Next.js e Tailwind CSS, duas tecnologias que continuariam fazendo parte da minha carreira nos anos seguintes.
+
+A continuidade do produto foi interrompida devido a questões internas da empresa contratante, antes que pudéssemos concluir o projeto conforme planejado.
+
+Minha primeira War Room
+
+Durante um final de semana, participei de uma War Room dedicada a um projeto de gerenciamento de ligas de futebol.
+
+Desenvolvedores de diferentes equipes se reuniram para trabalhar intensivamente no produto, incluindo o próprio CTO da empresa.
+
+O projeto utilizava React Native com Expo, Next.js e um backend desenvolvido em Java com Maven. Minha responsabilidade estava concentrada no fluxo de criação e cadastro de times.
+
+Foi um final de semana de correria, colaboração e troca de conhecimento entre profissionais que normalmente trabalhavam em projetos diferentes.
+
+Até hoje, foi minha única experiência em uma War Room, e uma das mais interessantes que tive dentro de uma software house.
+
+Capef — BNE
+
+Meu último projeto na Hero99 também foi aquele em que permaneci por mais tempo e assumi maiores responsabilidades.
+
+A proposta era desenvolver um chatbot para o Capef, um setor interno do BNE, utilizando a plataforma SZ Chat, da Fortics.
+
+Diferentemente dos projetos anteriores, o desenvolvimento acontecia através de uma ferramenta visual, na qual os fluxos de atendimento eram construídos conectando blocos e definindo comportamentos.
+
+Eu não possuía experiência com aquela plataforma e, conforme o chatbot crescia, a complexidade dos fluxos também aumentava.
+
+Em diversos momentos, precisamos recorrer à equipe de suporte da Fortics para compreender as possibilidades e limitações da ferramenta e implementar as funcionalidades solicitadas pelo cliente.
+
+Mais uma vez, precisei sair da minha zona de conforto e aprender uma tecnologia enquanto desenvolvia um produto real.
+
+Minha primeira experiência com liderança
+
+Durante o desenvolvimento do chatbot, comecei a assumir a comunicação entre o cliente e nossa equipe.
+
+Inicialmente, essa responsabilidade surgiu de uma necessidade de organização do projeto. Eu participava das conversas com o cliente, compreendia suas solicitações e repassava as informações à Product Owner e ao desenvolvedor responsável pelo backend.
+
+Com o tempo, a Product Owner me confiou formalmente a liderança da equipe.
+
+Passei a conduzir as reuniões com o cliente, apresentar os relatórios semanais de andamento, comunicar os próximos passos, esclarecer dúvidas e alinhar novas solicitações.
+
+Internamente, compartilhava essas informações com a equipe, organizávamos as prioridades e dividíamos as tarefas necessárias para as próximas entregas.
+
+Meu trabalho já não terminava quando eu finalizava uma implementação. Precisava garantir que o cliente e a equipe estivessem alinhados sobre o que estávamos construindo.
+
+O projeto foi concluído e entregue funcionalmente ao cliente.
+
+Após seu encerramento, a Hero99 não possuía outro projeto disponível para me realocar, e minha passagem pela empresa chegou ao fim.`,
+
+      `My opportunity at Hero99 came through a referral from the technical lead I had worked with at LKS. The company was starting a new project and assembling a development team.
+
+It was at Hero99 that I became a mid-level developer. During my time at the company, I had the opportunity to work on different products, explore new technologies, participate in a War Room, and take on team leadership for the first time.
+
+PDV Mundo
+
+My first responsibility at Hero99 was maintaining a legacy Trade Marketing application while the rest of the team developed its new version.
+
+The legacy application followed the principles of Clean Architecture quite rigorously. Despite the intention of keeping the code organized, its structure made maintenance quite cumbersome in practice.
+
+This experience made me reflect on the difference between applying an architectural pattern and understanding when its application actually makes sense.
+
+Over time, during our daily stand-ups, I began identifying tasks in the new application to which I could contribute. Since I already had experience working with mobile device cameras, this became one of my first contributions to the new product.
+
+The project used React Native and Expo, while the backend, originally developed in PHP, was being migrated to Node.js with Express.
+
+Unfortunately, the project was put on hold at the client's request.
+
+Maquineta Virtual
+
+Maquineta Virtual initially emerged as a solution for payments and product sales but evolved into a broader proposal: a white-label payment gateway.
+
+The idea was to allow each client to customize the visual identity and payment flow of their own products.
+
+This project marked my first professional experience with Next.js and Tailwind CSS, two technologies that would remain part of my career in the following years.
+
+The product's development was discontinued due to internal matters within the client's company, before we could complete the project as planned.
+
+My first War Room
+
+Over the course of a weekend, I participated in a War Room dedicated to a football league management project.
+
+Developers from different teams came together to work intensively on the product, including the company's CTO.
+
+The project used React Native with Expo, Next.js, and a backend developed in Java with Maven. My responsibility focused on the team creation and registration flow.
+
+It was a weekend of intense work, collaboration, and knowledge sharing among professionals who normally worked on different projects.
+
+To this day, it remains my only War Room experience and one of the most interesting experiences I had while working at a software development agency.
+
+Capef — BNE
+
+My final project at Hero99 was also the one I worked on the longest and where I took on the most responsibilities.
+
+The goal was to develop a chatbot for Capef, an internal department at BNE, using Fortics' SZ Chat platform.
+
+Unlike my previous projects, development took place through a visual tool in which customer service flows were built by connecting blocks and defining behaviors.
+
+I had no previous experience with the platform, and as the chatbot grew, the complexity of its workflows increased as well.
+
+On several occasions, we needed assistance from the Fortics support team to understand the tool's capabilities and limitations and implement the features requested by the client.
+
+Once again, I had to step outside my comfort zone and learn a new technology while developing a real product.
+
+My first leadership experience
+
+During the development of the chatbot, I began taking responsibility for communication between the client and our team.
+
+Initially, this responsibility emerged from the project's need for better coordination. I participated in conversations with the client, understood their requests, and relayed the information to the Product Owner and the developer responsible for the backend.
+
+Over time, the Product Owner formally entrusted me with team leadership.
+
+I began conducting client meetings, presenting weekly progress reports, communicating next steps, clarifying questions, and aligning new requests.
+
+Internally, I shared this information with the team, and together we organized priorities and divided the tasks necessary for upcoming deliveries.
+
+My work no longer ended when I finished an implementation. I needed to ensure that the client and the team were aligned on what we were building.
+
+The project was completed and delivered to the client in working order.
+
+After its completion, Hero99 had no other project available to reassign me to, and my time at the company came to an end.`,
+
+      `Mi oportunidad en Hero99 surgió gracias a la recomendación del líder técnico con quien había trabajado en LKS. La empresa estaba iniciando un nuevo proyecto y formando un equipo de desarrollo.
+
+Fue en Hero99 donde me convertí en un desarrollador de nivel intermedio. Durante mi etapa en la empresa, tuve la oportunidad de trabajar en diferentes productos, conocer nuevas tecnologías, participar en una War Room y asumir, por primera vez, el liderazgo de un equipo.
+
+PDV Mundo
+
+Mi primera responsabilidad en Hero99 fue realizar el mantenimiento de una aplicación heredada orientada al Trade Marketing, mientras el resto del equipo desarrollaba su nueva versión.
+
+La aplicación heredada seguía de manera bastante rigurosa los principios de Clean Architecture. A pesar de la intención de mantener el código organizado, en la práctica, su estructura dificultaba considerablemente el mantenimiento.
+
+Esta experiencia me hizo reflexionar sobre la diferencia entre aplicar un patrón arquitectónico y comprender cuándo su aplicación realmente tiene sentido.
+
+Con el tiempo, durante las reuniones diarias, comencé a identificar tareas de la nueva aplicación en las que podía contribuir. Como ya tenía experiencia trabajando con las cámaras de dispositivos móviles, esta fue una de mis primeras contribuciones al nuevo producto.
+
+El proyecto utilizaba React Native y Expo, mientras que el backend, originalmente desarrollado en PHP, estaba siendo migrado a Node.js con Express.
+
+Lamentablemente, el proyecto fue puesto en pausa por decisión del cliente.
+
+Maquineta Virtual
+
+Maquineta Virtual surgió inicialmente como una solución para pagos y comercialización de productos, pero evolucionó hacia una propuesta más amplia: una pasarela de pagos de marca blanca.
+
+La idea era permitir que cada cliente personalizara la identidad visual y el flujo de pago de sus propios productos.
+
+Fue en este proyecto donde tuve mi primera experiencia profesional con Next.js y Tailwind CSS, dos tecnologías que continuarían formando parte de mi carrera durante los años siguientes.
+
+El desarrollo del producto fue interrumpido debido a cuestiones internas de la empresa contratante, antes de que pudiéramos concluir el proyecto según lo previsto.
+
+Mi primera War Room
+
+Durante un fin de semana, participé en una War Room dedicada a un proyecto de gestión de ligas de fútbol.
+
+Desarrolladores de diferentes equipos se reunieron para trabajar intensivamente en el producto, incluyendo al propio CTO de la empresa.
+
+El proyecto utilizaba React Native con Expo, Next.js y un backend desarrollado en Java con Maven. Mi responsabilidad se centraba en el flujo de creación y registro de equipos.
+
+Fue un fin de semana de trabajo intenso, colaboración e intercambio de conocimientos entre profesionales que normalmente trabajaban en proyectos diferentes.
+
+Hasta hoy, ha sido mi única experiencia en una War Room y una de las más interesantes que tuve dentro de una empresa de desarrollo de software.
+
+Capef — BNE
+
+Mi último proyecto en Hero99 también fue aquel en el que permanecí durante más tiempo y asumí mayores responsabilidades.
+
+La propuesta consistía en desarrollar un chatbot para Capef, un departamento interno de BNE, utilizando la plataforma SZ Chat de Fortics.
+
+A diferencia de los proyectos anteriores, el desarrollo se realizaba mediante una herramienta visual, en la que los flujos de atención se construían conectando bloques y definiendo comportamientos.
+
+No tenía experiencia previa con aquella plataforma y, a medida que el chatbot crecía, la complejidad de sus flujos también aumentaba.
+
+En varias ocasiones, necesitamos recurrir al equipo de soporte de Fortics para comprender las posibilidades y limitaciones de la herramienta e implementar las funcionalidades solicitadas por el cliente.
+
+Una vez más, tuve que salir de mi zona de confort y aprender una nueva tecnología mientras desarrollaba un producto real.
+
+Mi primera experiencia de liderazgo
+
+Durante el desarrollo del chatbot, comencé a asumir la comunicación entre el cliente y nuestro equipo.
+
+Inicialmente, esta responsabilidad surgió de una necesidad de organización del proyecto. Participaba en las conversaciones con el cliente, comprendía sus solicitudes y transmitía la información a la Product Owner y al desarrollador responsable del backend.
+
+Con el tiempo, la Product Owner me confió formalmente el liderazgo del equipo.
+
+Comencé a dirigir las reuniones con el cliente, presentar informes semanales de progreso, comunicar los próximos pasos, aclarar dudas y coordinar nuevas solicitudes.
+
+Internamente, compartía esta información con el equipo, organizábamos las prioridades y dividíamos las tareas necesarias para las próximas entregas.
+
+Mi trabajo ya no terminaba cuando finalizaba una implementación. Necesitaba garantizar que el cliente y el equipo estuvieran alineados respecto a lo que estábamos construyendo.
+
+El proyecto fue concluido y entregado al cliente en pleno funcionamiento.
+
+Tras su finalización, Hero99 no disponía de otro proyecto al que pudiera reasignarme, y mi etapa en la empresa llegó a su fin.`,
+    ),
+    lesson: tr(
+      `A Hero99 me mostrou que amadurecer profissionalmente não significa apenas conhecer mais tecnologias ou conseguir resolver problemas técnicos mais complexos.
+
+Aprendi que padrões arquiteturais precisam servir ao projeto, e não transformar o desenvolvimento em um exercício de complexidade desnecessária.
+
+Aprendi a transitar entre diferentes produtos, tecnologias e equipes, respeitando as necessidades de cada contexto.
+
+Também descobri que liderar uma equipe não significa necessariamente ser a pessoa que mais sabe tecnicamente. Significa assumir responsabilidades, facilitar a comunicação, organizar o trabalho e criar condições para que as pessoas consigam realizar suas entregas.
+
+Entrei na Hero99 para dar manutenção em um aplicativo legado. Saí de lá depois de liderar uma equipe e concluir a entrega de um produto.
+
+Foi onde comecei a entender que meu valor profissional não estava apenas no código que eu conseguia escrever.`,
+
+      `Hero99 showed me that professional growth isn't just about knowing more technologies or being able to solve more complex technical problems.
+
+I learned that architectural patterns should serve the project rather than turn development into an exercise in unnecessary complexity.
+
+I learned to move between different products, technologies, and teams while respecting the needs of each context.
+
+I also discovered that leading a team doesn't necessarily mean being the most technically knowledgeable person. It means taking responsibility, facilitating communication, organizing work, and creating the conditions for people to deliver successfully.
+
+I joined Hero99 to maintain a legacy application. I left after leading a team and completing the delivery of a product.
+
+It was where I began to understand that my professional value wasn't limited to the code I could write.`,
+
+      `Hero99 me mostró que madurar profesionalmente no significa únicamente conocer más tecnologías o ser capaz de resolver problemas técnicos más complejos.
+
+Aprendí que los patrones arquitectónicos deben estar al servicio del proyecto y no convertir el desarrollo en un ejercicio de complejidad innecesaria.
+
+Aprendí a trabajar con diferentes productos, tecnologías y equipos, respetando las necesidades de cada contexto.
+
+También descubrí que liderar un equipo no significa necesariamente ser la persona con mayores conocimientos técnicos. Significa asumir responsabilidades, facilitar la comunicación, organizar el trabajo y crear las condiciones para que las personas puedan cumplir con sus entregas.
+
+Entré en Hero99 para realizar el mantenimiento de una aplicación heredada. Salí después de liderar un equipo y concluir la entrega de un producto.
+
+Fue donde comencé a comprender que mi valor profesional no se limitaba al código que era capaz de escribir.`,
+    ),
+  },
+  {
     id: "wepedal",
     company: "WePedal",
     start: 2024,
     end: 2024,
-    role: tr(
-      "Desenvolvimento mobile",
-      "Mobile development",
-      "Desarrollo móvil",
-    ),
+    role: tr("Desenvolvedor Mobile", "Mobile Developer", "Desarrollador Móvil"),
     context: tr(
-      "Em um pedal em grupo, o mapa precisa mostrar onde estão os ciclistas. Trabalhei com localização e permissões no aplicativo.",
-      "A group ride needs a map that shows where riders are. I worked on location and permissions in the app.",
-      "En una salida en grupo, el mapa debe mostrar dónde están los ciclistas. Trabajé con la ubicación y los permisos de la app.",
+      `Minha oportunidade na WePedal surgiu através de uma abordagem do próprio CEO da empresa pelo LinkedIn.
+
+Até aquele momento, ele era o único desenvolvedor responsável pelo aplicativo mobile, enquanto outro desenvolvedor cuidava do backend. Como a equipe possuía outras responsabilidades profissionais, o tempo disponível para desenvolver o produto era limitado.
+
+Fui contratado para dar continuidade ao desenvolvimento do aplicativo e contribuir para seu lançamento.
+
+A WePedal me trouxe de volta a um ambiente profissional que eu conhecia e valorizava desde a LKS: uma equipe pequena, relações próximas, amizade e aquela dinâmica característica de uma startup.
+
+Uma rede social sobre duas rodas
+
+A WePedal nasceu com a proposta de conectar ciclistas através de uma rede social dedicada à prática do ciclismo.
+
+A ideia era permitir que pessoas organizassem eventos, criassem grupos, compartilhassem rotas e combinassem pedaladas entre amigos.
+
+O aplicativo utilizava React Native, TypeScript e Expo.
+
+Um aspecto que me chamou bastante atenção foi a qualidade da documentação do backend. Eu não precisava conhecer sua implementação interna ou mesmo as tecnologias utilizadas. A documentação fornecia as informações necessárias para consumir os serviços e desenvolver as funcionalidades do aplicativo.
+
+Isso tornou a comunicação entre o desenvolvimento mobile e o backend muito mais simples.
+
+Rebranding e experiência do usuário
+
+Uma das minhas responsabilidades foi a reformulação da identidade visual do aplicativo.
+
+Trabalhei na implementação do rebranding, na criação do Intro Slider e no desenvolvimento de um tutorial voltado aos novos usuários.
+
+A proposta não era apenas apresentar uma interface visualmente diferente, mas também facilitar os primeiros momentos de quem estivesse conhecendo a plataforma.
+
+Curiosamente, desenvolver um Intro Slider me fez lembrar de um dos primeiros desafios que enfrentei na Oceaning, em 2020.
+
+Quatro anos depois, estava trabalhando novamente com uma funcionalidade semelhante, mas com uma experiência profissional completamente diferente.
+
+Grupos, localização e rotas
+
+Uma parte importante do meu trabalho esteve relacionada à criação e à organização dos grupos de ciclistas.
+
+Trabalhei com geolocalização, permissões nativas dos dispositivos e integração com a API do Mapbox para possibilitar a criação de rotas destinadas às pedaladas.
+
+O aplicativo também permitia que os usuários importassem percursos registrados em outras plataformas, como o Strava. Dessa forma, uma rota previamente gravada poderia ser exportada e cadastrada na WePedal.
+
+Esses percursos ficavam disponíveis dentro dos respectivos grupos, e seu compartilhamento dependia de quem possuía o arquivo original.
+
+Foi uma oportunidade de aprofundar meus conhecimentos sobre mapas, localização e manipulação de arquivos dentro de uma aplicação mobile.
+
+Da primeira versão ao congelamento do projeto
+
+Durante minha passagem pela WePedal, conseguimos lançar a primeira versão do aplicativo.
+
+O produto permaneceu disponível durante algum tempo, mas enfrentou um desafio que eu já havia conhecido na LKS: a dificuldade de tornar uma startup financeiramente sustentável.
+
+A falta de monetização levou ao congelamento do projeto naquele momento, encerrando minha participação no desenvolvimento.
+
+Diferentemente do Posto7, entretanto, a WePedal não deixou de existir. O produto teve continuidade pelas mãos de seus desenvolvedores originais.`,
+
+      `My opportunity at WePedal came when the company's CEO reached out to me directly on LinkedIn.
+
+Until that point, he had been the only developer responsible for the mobile application, while another developer handled the backend. Since the team had other professional commitments, the time available to develop the product was limited.
+
+I was hired to continue developing the application and contribute to its launch.
+
+WePedal brought me back to a professional environment I had known and valued since LKS: a small team, close relationships, friendship, and the characteristic dynamics of a startup.
+
+A social network on two wheels
+
+WePedal was created with the goal of connecting cyclists through a social network dedicated to cycling.
+
+The idea was to allow people to organize events, create groups, share routes, and arrange rides with friends.
+
+The application used React Native, TypeScript, and Expo.
+
+One aspect that particularly caught my attention was the quality of the backend documentation. I didn't need to understand its internal implementation or even the technologies it used. The documentation provided the information necessary to consume its services and develop the application's features.
+
+This made communication between mobile and backend development much easier.
+
+Rebranding and user experience
+
+One of my responsibilities was redesigning the application's visual identity.
+
+I worked on implementing the rebranding, creating the Intro Slider, and developing a tutorial for new users.
+
+The goal wasn't just to present a visually different interface, but also to make the first moments easier for people discovering the platform.
+
+Interestingly, developing an Intro Slider reminded me of one of the first challenges I faced at Oceaning in 2020.
+
+Four years later, I was working on a similar feature again, but with a completely different level of professional experience.
+
+Groups, location, and routes
+
+An important part of my work involved creating and organizing cycling groups.
+
+I worked with geolocation, native device permissions, and integration with the Mapbox API to enable the creation of cycling routes.
+
+The application also allowed users to import routes recorded on other platforms, such as Strava. A previously recorded route could be exported and registered in WePedal.
+
+These routes were available within their respective groups, and sharing them depended on who had access to the original file.
+
+It was an opportunity to deepen my knowledge of maps, location services, and file handling within a mobile application.
+
+From the first release to putting the project on hold
+
+During my time at WePedal, we successfully launched the first version of the application.
+
+The product remained available for some time but faced a challenge I had already encountered at LKS: making a startup financially sustainable.
+
+The lack of monetization led to the project being put on hold at that time, bringing my involvement in its development to an end.
+
+Unlike Posto7, however, WePedal did not cease to exist. The product continued under the care of its original developers.`,
+
+      `Mi oportunidad en WePedal surgió cuando el propio CEO de la empresa se puso en contacto conmigo a través de LinkedIn.
+
+Hasta aquel momento, él era el único desarrollador responsable de la aplicación móvil, mientras otro desarrollador se encargaba del backend. Como el equipo tenía otras responsabilidades profesionales, el tiempo disponible para desarrollar el producto era limitado.
+
+Fui contratado para dar continuidad al desarrollo de la aplicación y contribuir a su lanzamiento.
+
+WePedal me devolvió a un ambiente profesional que conocía y valoraba desde LKS: un equipo pequeño, relaciones cercanas, amistad y aquella dinámica característica de una startup.
+
+Una red social sobre dos ruedas
+
+WePedal nació con la propuesta de conectar ciclistas a través de una red social dedicada a la práctica del ciclismo.
+
+La idea era permitir que las personas organizaran eventos, crearan grupos, compartieran rutas y planificaran salidas en bicicleta con amigos.
+
+La aplicación utilizaba React Native, TypeScript y Expo.
+
+Un aspecto que llamó especialmente mi atención fue la calidad de la documentación del backend. No necesitaba conocer su implementación interna ni siquiera las tecnologías utilizadas. La documentación proporcionaba la información necesaria para consumir los servicios y desarrollar las funcionalidades de la aplicación.
+
+Esto facilitó considerablemente la comunicación entre el desarrollo móvil y el backend.
+
+Rebranding y experiencia de usuario
+
+Una de mis responsabilidades fue la reformulación de la identidad visual de la aplicación.
+
+Trabajé en la implementación del rebranding, la creación del Intro Slider y el desarrollo de un tutorial orientado a los nuevos usuarios.
+
+La propuesta no consistía únicamente en presentar una interfaz visualmente diferente, sino también en facilitar los primeros momentos de quienes estaban descubriendo la plataforma.
+
+Curiosamente, desarrollar un Intro Slider me hizo recordar uno de los primeros desafíos que enfrenté en Oceaning, en 2020.
+
+Cuatro años después, volvía a trabajar en una funcionalidad similar, pero con una experiencia profesional completamente diferente.
+
+Grupos, ubicación y rutas
+
+Una parte importante de mi trabajo estuvo relacionada con la creación y organización de grupos de ciclistas.
+
+Trabajé con geolocalización, permisos nativos de los dispositivos e integración con la API de Mapbox para permitir la creación de rutas destinadas a las salidas en bicicleta.
+
+La aplicación también permitía a los usuarios importar recorridos registrados en otras plataformas, como Strava. De esta manera, una ruta previamente registrada podía exportarse e incorporarse a WePedal.
+
+Estos recorridos estaban disponibles dentro de sus respectivos grupos, y la posibilidad de compartirlos dependía de quién poseía el archivo original.
+
+Fue una oportunidad para profundizar mis conocimientos sobre mapas, servicios de ubicación y manipulación de archivos dentro de una aplicación móvil.
+
+De la primera versión a la pausa del proyecto
+
+Durante mi etapa en WePedal, conseguimos lanzar la primera versión de la aplicación.
+
+El producto permaneció disponible durante algún tiempo, pero enfrentó un desafío que ya había conocido en LKS: la dificultad de convertir una startup en un negocio financieramente sostenible.
+
+La falta de monetización llevó a poner el proyecto en pausa en aquel momento, poniendo fin a mi participación en su desarrollo.
+
+Sin embargo, a diferencia de Posto7, WePedal no dejó de existir. El producto continuó en manos de sus desarrolladores originales.`,
     ),
     lesson: tr(
-      "O fluxo do mapa começa antes de aparecer o primeiro marcador. A pessoa precisa entender por que o app pede a localização.",
-      "The map flow starts before the first pin appears. Riders need to understand why the app asks for their location.",
-      "El flujo empieza antes de que aparezca el primer marcador. Hay que explicar por qué se pide la ubicación.",
+      `A WePedal reforçou minha percepção sobre a importância de uma boa documentação no desenvolvimento de software.
+
+Quando os contratos entre diferentes partes de um sistema são bem definidos e documentados, os desenvolvedores conseguem trabalhar com autonomia, sem depender constantemente uns dos outros para esclarecer detalhes da implementação.
+
+Também pude revisitar os desafios de desenvolver um produto dentro de uma startup, equilibrando expectativas, funcionalidades, experiência do usuário e sustentabilidade do negócio.
+
+Mais uma vez, percebi que lançar um aplicativo não significa necessariamente concluir um projeto. Muitas vezes, significa apenas começar uma nova etapa.
+
+Construir um produto funcional é um desafio técnico. Mantê-lo vivo é um desafio de negócio.`,
+
+      `WePedal reinforced my understanding of the importance of good documentation in software development.
+
+When the contracts between different parts of a system are clearly defined and documented, developers can work independently without constantly relying on each other to clarify implementation details.
+
+I also had the opportunity to revisit the challenges of developing a product within a startup, balancing expectations, features, user experience, and business sustainability.
+
+Once again, I realized that launching an application doesn't necessarily mean completing a project. Often, it simply means beginning a new stage.
+
+Building a functional product is a technical challenge. Keeping it alive is a business challenge.`,
+
+      `WePedal reforzó mi percepción sobre la importancia de una buena documentación en el desarrollo de software.
+
+Cuando los contratos entre las diferentes partes de un sistema están bien definidos y documentados, los desarrolladores pueden trabajar con autonomía, sin depender constantemente unos de otros para aclarar detalles de implementación.
+
+También pude volver a experimentar los desafíos de desarrollar un producto dentro de una startup, equilibrando expectativas, funcionalidades, experiencia de usuario y sostenibilidad del negocio.
+
+Una vez más, comprendí que lanzar una aplicación no significa necesariamente concluir un proyecto. Muchas veces, significa comenzar una nueva etapa.
+
+Construir un producto funcional es un desafío técnico. Mantenerlo vivo es un desafío de negocio.`,
     ),
   },
   {
     id: "amorc",
     company: "AMORC",
     start: 2025,
-    role: tr("Mobile e front-end", "Mobile and front-end", "Móvil y front-end"),
-    context: tr(
-      "Do acesso offline no aplicativo à Área do Afiliado em Next.js, trabalhei em formas de consultar conteúdos em diferentes dispositivos.",
-      "From offline access in the app to a Next.js member portal, I worked on ways to access content across devices.",
-      "Desde el acceso sin conexión en la app hasta el portal de afiliados en Next.js, trabajé en la consulta de contenidos en varios dispositivos.",
-    ),
-    lesson: tr(
-      "Uma lista vazia pode significar que não há material disponível ou que o dispositivo perdeu a conexão. Cada caso pede uma resposta diferente.",
-      "An empty list can mean there’s no content or the device lost its connection. Each case needs a different response.",
-      "Una lista vacía puede indicar que no hay contenido o que se perdió la conexión. Cada caso requiere una respuesta diferente.",
-    ),
-  },
-  {
-    id: "intelltech",
-    company: "IntellTech",
-    start: 2026,
     role: tr(
-      "Desenvolvimento front-end",
-      "Front-end development",
-      "Desarrollo front-end",
+      "Desenvolvedor Front-end e Mobile",
+      "Front-end and Mobile Developer",
+      "Desarrollador Front-end y Móvil",
     ),
     context: tr(
-      "Na manutenção de interfaces em AngularJS, trabalho com fluxos que já fazem parte do dia a dia de quem usa o sistema.",
-      "I maintain AngularJS interfaces with workflows people already use every day.",
-      "Mantengo interfaces en AngularJS con flujos que las personas ya usan a diario.",
+      `Após o encerramento da minha passagem pela WePedal, voltei à conhecida rotina de procurar oportunidades pelo LinkedIn.
+
+Durante esse período, o antigo CTO da Hero99 entrou em contato comigo. Ele perguntou se eu ainda estava procurando emprego e se continuava trabalhando com React Native e Expo.
+
+Foi através dessa conversa que surgiu minha oportunidade na AMORC.
+
+Desde março de 2025, atuo como desenvolvedor front-end e mobile da instituição, trabalhando tanto na manutenção e evolução de aplicações existentes quanto na construção de novos projetos.
+
+Desenvolvimento mobile
+
+Minha primeira responsabilidade foi dar continuidade ao desenvolvimento de uma aplicação mobile que havia sido iniciada por outro desenvolvedor.
+
+Construída com React Native e Expo, a aplicação já estava em produção e possuía uma base de usuários estabelecida.
+
+Minha atuação envolve a manutenção de funcionalidades existentes, correção de bugs, implementação de novos recursos e evolução tecnológica da aplicação.
+
+Investigando a estabilidade do aplicativo
+
+Uma das minhas principais contribuições até o momento foi a investigação e correção de falhas reportadas pelas ferramentas de monitoramento do Google Play.
+
+Após analisar diferentes fluxos de utilização, identifiquei problemas relacionados ao ciclo de vida das telas, à hidratação dos dados e ao gerenciamento da sessão do usuário.
+
+A solução exigiu reorganizar a pilha de navegação e garantir que os componentes dependentes de um estado autenticado fossem desmontados corretamente antes da remoção dos dados da sessão.
+
+Após a implementação dessas correções, o indicador de falhas monitorado pelo Google Play caiu de aproximadamente 20% para 0,8%, representando uma redução relativa de cerca de 96%.
+
+Essa experiência reforçou a importância de investigar a origem de um problema em vez de simplesmente tratar seus sintomas.
+
+Nem sempre uma falha que acontece em determinada tela tem origem naquela tela.
+
+Desenvolvimento de novas aplicações web
+
+Além da manutenção do aplicativo mobile, sou responsável pelo desenvolvimento de novas aplicações web, atuando desde o planejamento até a entrega.
+
+Entre os desafios desses projetos estão a construção de plataformas transacionais, sistemas de acesso restrito, integração com serviços de pagamento e disponibilização de funcionalidades de acordo com diferentes perfis de usuário.
+
+Utilizo Next.js, TypeScript e Tailwind CSS, mantendo a comunicação com os serviços internos intermediada pelo servidor.
+
+Essa abordagem permite centralizar validações, controlar as integrações e reduzir a exposição desnecessária de informações e serviços internos ao navegador.
+
+Também existe uma preocupação constante com segurança, acessibilidade, responsividade e manutenção do código.
+
+Autonomia do início ao fim
+
+Na AMORC, tenho a oportunidade de atuar em diferentes etapas do desenvolvimento de um produto.
+
+Em alguns momentos, meu trabalho consiste em investigar e corrigir problemas dentro de aplicações existentes. Em outros, preciso compreender uma necessidade, planejar a implementação, tomar decisões arquiteturais, construir as interfaces e validar o resultado.
+
+Essa autonomia também traz responsabilidades.
+
+Uma decisão tomada durante o desenvolvimento pode facilitar ou dificultar a manutenção de uma aplicação durante anos. Por isso, procuro não considerar apenas se uma funcionalidade funciona hoje, mas também como ela poderá ser mantida e evoluída no futuro.`,
+
+      `After my time at WePedal came to an end, I returned to the familiar routine of looking for opportunities on LinkedIn.
+
+During this period, the former CTO of Hero99 reached out to me. He asked whether I was still looking for a job and whether I was still working with React Native and Expo.
+
+That conversation led to my opportunity at AMORC.
+
+Since March 2025, I have worked as a front-end and mobile developer at the institution, maintaining and evolving existing applications while also building new projects.
+
+Mobile development
+
+My first responsibility was to continue developing a mobile application originally built by another developer.
+
+Built with React Native and Expo, the application was already in production and had an established user base.
+
+My work involves maintaining existing features, fixing bugs, implementing new functionality, and keeping the application technologically up to date.
+
+Investigating application stability
+
+One of my most significant contributions so far has been investigating and resolving failures reported by Google Play's monitoring tools.
+
+After analyzing different user flows, I identified problems related to screen lifecycles, data hydration, and user session management.
+
+The solution required reorganizing the navigation stack and ensuring that components dependent on an authenticated state were properly unmounted before session data was removed.
+
+Following these changes, the failure indicator monitored by Google Play dropped from approximately 20% to 0.8%, representing a relative reduction of around 96%.
+
+This experience reinforced the importance of investigating the root cause of a problem rather than simply treating its symptoms.
+
+A failure occurring on a particular screen does not necessarily originate from that screen.
+
+Developing new web applications
+
+In addition to maintaining the mobile application, I am responsible for developing new web applications, working from planning through delivery.
+
+The challenges involved in these projects include building transactional platforms, restricted-access systems, integrating payment services, and making features available according to different user profiles.
+
+I use Next.js, TypeScript, and Tailwind CSS, with communication between the applications and internal services mediated by the server.
+
+This approach allows validations to be centralized, integrations to be controlled, and unnecessary exposure of internal information and services to the browser to be reduced.
+
+Security, accessibility, responsiveness, and code maintainability are also ongoing priorities.
+
+End-to-end autonomy
+
+At AMORC, I have the opportunity to work across different stages of product development.
+
+Sometimes, my work consists of investigating and fixing problems within existing applications. At other times, I need to understand a requirement, plan its implementation, make architectural decisions, build interfaces, and validate the outcome.
+
+This autonomy also comes with responsibilities.
+
+A decision made during development can make an application easier or harder to maintain for years. That's why I consider not only whether a feature works today, but also how it can be maintained and evolved in the future.`,
+
+      `Tras finalizar mi etapa en WePedal, volví a la conocida rutina de buscar oportunidades a través de LinkedIn.
+
+Durante ese período, el antiguo CTO de Hero99 se puso en contacto conmigo. Me preguntó si todavía estaba buscando empleo y si continuaba trabajando con React Native y Expo.
+
+Fue a través de esa conversación que surgió mi oportunidad en AMORC.
+
+Desde marzo de 2025, trabajo como desarrollador front-end y móvil de la institución, participando tanto en el mantenimiento y la evolución de aplicaciones existentes como en la construcción de nuevos proyectos.
+
+Desarrollo móvil
+
+Mi primera responsabilidad fue dar continuidad al desarrollo de una aplicación móvil que había sido iniciada por otro desarrollador.
+
+Construida con React Native y Expo, la aplicación ya estaba en producción y contaba con una base de usuarios establecida.
+
+Mi trabajo incluye el mantenimiento de funcionalidades existentes, la corrección de errores, la implementación de nuevas funcionalidades y la evolución tecnológica de la aplicación.
+
+Investigando la estabilidad de la aplicación
+
+Una de mis principales contribuciones hasta el momento ha sido la investigación y corrección de fallos reportados por las herramientas de monitorización de Google Play.
+
+Después de analizar diferentes flujos de uso, identifiqué problemas relacionados con el ciclo de vida de las pantallas, la hidratación de los datos y la gestión de la sesión del usuario.
+
+La solución exigió reorganizar la pila de navegación y garantizar que los componentes dependientes de un estado autenticado se desmontaran correctamente antes de eliminar los datos de la sesión.
+
+Tras implementar estas correcciones, el indicador de fallos monitorizado por Google Play pasó de aproximadamente un 20% a un 0,8%, lo que representa una reducción relativa de alrededor del 96%.
+
+Esta experiencia reforzó la importancia de investigar el origen de un problema en lugar de limitarse a tratar sus síntomas.
+
+Un fallo que ocurre en una determinada pantalla no necesariamente tiene su origen en esa pantalla.
+
+Desarrollo de nuevas aplicaciones web
+
+Además del mantenimiento de la aplicación móvil, soy responsable del desarrollo de nuevas aplicaciones web, participando desde la planificación hasta la entrega.
+
+Entre los desafíos de estos proyectos se encuentran la construcción de plataformas transaccionales, sistemas de acceso restringido, la integración con servicios de pago y la disponibilidad de funcionalidades según diferentes perfiles de usuario.
+
+Utilizo Next.js, TypeScript y Tailwind CSS, manteniendo la comunicación con los servicios internos intermediada por el servidor.
+
+Este enfoque permite centralizar las validaciones, controlar las integraciones y reducir la exposición innecesaria de información y servicios internos al navegador.
+
+También existe una preocupación constante por la seguridad, la accesibilidad, la adaptabilidad a diferentes dispositivos y el mantenimiento del código.
+
+Autonomía de principio a fin
+
+En AMORC, tengo la oportunidad de participar en diferentes etapas del desarrollo de un producto.
+
+En algunos momentos, mi trabajo consiste en investigar y corregir problemas dentro de aplicaciones existentes. En otros, necesito comprender una necesidad, planificar su implementación, tomar decisiones arquitectónicas, construir las interfaces y validar el resultado.
+
+Esta autonomía también implica responsabilidades.
+
+Una decisión tomada durante el desarrollo puede facilitar o dificultar el mantenimiento de una aplicación durante años. Por eso, intento considerar no solo si una funcionalidad funciona hoy, sino también cómo podrá mantenerse y evolucionar en el futuro.`,
     ),
     lesson: tr(
-      "Antes de alterar uma tela, procuro entender quais comportamentos outras partes do sistema esperam dela.",
-      "Before changing a screen, I look at the behavior other parts of the system depend on.",
-      "Antes de cambiar una pantalla, investigo qué comportamientos esperan de ella otras partes del sistema.",
+      `A AMORC representa a consolidação de muitos conhecimentos que adquiri desde minha primeira experiência profissional.
+
+Aprendi a pedir ajuda, trabalhar em equipe, compreender código de outros desenvolvedores, assumir responsabilidades e conduzir projetos com autonomia.
+
+Hoje, meu objetivo é aplicar esses conhecimentos na construção de aplicações funcionais, seguras e compreensíveis, sem criar complexidade onde ela não precisa existir.
+
+Continuo aprendendo a cada projeto, mas minha preocupação já não está apenas em entregar uma funcionalidade.
+
+Está em entregar algo que funcione para quem utiliza e faça sentido para quem terá que dar continuidade ao trabalho.`,
+
+      `AMORC represents the consolidation of much of the knowledge I have acquired since my first professional experience.
+
+I learned to ask for help, work as part of a team, understand code written by other developers, take responsibility, and lead projects with autonomy.
+
+Today, my goal is to apply this knowledge to building functional, secure, and understandable applications without introducing complexity where it doesn't need to exist.
+
+I continue learning with every project, but my concern is no longer just about delivering a feature.
+
+It's about delivering something that works for the people who use it and makes sense to those who will continue working on it.`,
+
+      `AMORC representa la consolidación de muchos de los conocimientos que he adquirido desde mi primera experiencia profesional.
+
+Aprendí a pedir ayuda, trabajar en equipo, comprender el código de otros desarrolladores, asumir responsabilidades y conducir proyectos con autonomía.
+
+Hoy, mi objetivo es aplicar estos conocimientos en la construcción de aplicaciones funcionales, seguras y comprensibles, sin introducir complejidad donde no es necesaria.
+
+Sigo aprendiendo con cada proyecto, pero mi preocupación ya no consiste únicamente en entregar una funcionalidad.
+
+Consiste en entregar algo que funcione para quienes lo utilizan y tenga sentido para quienes tendrán que dar continuidad al trabajo.`,
     ),
   },
 ]);
