@@ -3,6 +3,7 @@ import { home, translate, type Locale } from "@/lib/i18n/catalog";
 import { navigation, sections } from "@/lib/i18n/navigation";
 import { Disclosure, LocaleSwitcher } from "./language";
 import { ThemeSwitcher } from "./theme-switcher";
+import { tr } from "@/lib/portfolio";
 type Props = { locale: Locale; routes?: Record<Locale, string> };
 const width = "mx-auto w-[89%] max-w-[1160px]";
 function Brand({ locale }: Props) {
@@ -88,13 +89,26 @@ export function SiteHeader({ locale, routes }: Props) {
 }
 export function SiteFooter({ locale, routes }: Props) {
   const n = navigation[locale];
+
+  const signature = tr(
+    "Uma xícara de café e algumas linhas de comando.",
+    "A cup of coffee and a few command lines.",
+    "Una taza de café y unas líneas de comandos.",
+  )[locale];
+
   return (
     <footer className={width + " border-t border-border py-8"}>
       <div className="flex flex-wrap items-center justify-between gap-5">
-        <Brand locale={locale} />
+        <div className="flex flex-col gap-1">
+          <Brand locale={locale} />
+
+          <p className="text-sm italic text-muted-foreground">{signature}</p>
+        </div>
+
         <nav aria-label={n.footer} className="flex flex-wrap">
           <Links routes={routes} locale={locale} />
         </nav>
+
         <a
           className="inline-flex min-h-11 items-center gap-2 text-primary"
           href="#top"

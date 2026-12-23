@@ -9,7 +9,7 @@ export default function NotFound() {
         <p className="text-primary">404</p>
         <h1 className="my-6 text-4xl font-bold">Página não encontrada</h1>
         <Button variant="outline" asChild>
-          <Link href="/pt-br/">Voltar ao início</Link>
+          <Link href="/">Voltar ao início</Link>
         </Button>
       </main>
     </DocumentShell>

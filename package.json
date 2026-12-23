@@ -40,7 +40,6 @@
     "sharp": "0.35.6",
     "tailwindcss": "4.3.5",
     "typescript": "5.9.3",
-    "vite": "8.4.2",
     "vitest": "4.1.12"
   },
   "scripts": {
@@ -54,6 +53,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test",
-    "fcheck": "yarn format:check && yarn lint && yarn typecheck && yarn test && node scripts/check-build.mjs && yarn e2e"
+    "fcheck": "yarn format:check && yarn lint && yarn typecheck && yarn test && yarn test:commits && node scripts/check-build.mjs && yarn e2e",
+    "commit:setup": "git config --local core.hooksPath .githooks",
+    "test:commits": "node --test scripts/commit-message.test.mjs"
   }
 }

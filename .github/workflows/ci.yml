@@ -16,6 +16,7 @@ jobs:
       - run: corepack enable
       - run: yarn install --frozen-lockfile
       - run: yarn playwright install --with-deps chromium
+      - run: yarn format
       - run: yarn fcheck
       - run: git diff --exit-code -- yarn.lock
       - uses: actions/upload-artifact@v4

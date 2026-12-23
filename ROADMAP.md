@@ -45,6 +45,12 @@ Estado inicial de cada linha: pendente. A coluna final descreve a verificação 
 
 ## Registro de execução
 
+Favicon (Q03): ícones existentes em `public/` declarados nas páginas e na 404, com suporte a Apple Touch. Verificar o HTML estático e os arquivos servidos com `yarn e2e tests/e2e/static.spec.ts` após gerar a exportação.
+
+Limpeza da migração: removidos os fontes e configurações da aplicação anterior e o workflow de deploy obsoleto. O Vitest mantém Vite como dependência transitiva. O padrão de commits é validado por hook local, instalado com `yarn commit:setup`; `yarn test:commits` verifica mensagens válidas e inválidas. A navegação e a exportação estática (Q01) continuam cobertas por `yarn fcheck`.
+
+Correção da 404 (F02, Q01): o retorno passa pela entrada que respeita o idioma salvo. Verificar os três títulos com `yarn e2e tests/e2e/static.spec.ts`; sem JavaScript, o retorno permanece em português.
+
 Copiar o bloco para cada meta iniciada e manter as anteriores.
 
 - Meta e estado — pendente / em andamento / em revisão / bloqueada / concluída
