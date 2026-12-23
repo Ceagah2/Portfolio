@@ -1,21 +1,162 @@
-## La idea
+## Otra idea que nació mientras procrastinaba.
 
-Dar el primer paso ya cuesta cuando llevas tiempo aplazándolo. La idea es elegir un pequeño reto, practicar un hábito diario y seguir tu progreso.
+La idea de Ascension surgió mientras veía vídeos en YouTube Shorts.
 
-## ¿Por qué esta stack?
+No soy una persona que se levanta antes del amanecer para hacer ejercicio o seguir una rutina extremadamente disciplinada. Pero admiro mucho a quienes consiguen hacerlo.
 
-Elegí React Native con Expo para probar el flujo en un móvil desde el principio. Empezaré con Android para evaluar el esfuerzo de registrar un hábito durante el día.
+De vez en cuando, el algoritmo me muestra una serie de vídeos sobre disciplina, hábitos, productividad y crecimiento personal.
 
-## De la especificación a la prueba · SDD
+Empecé a darme cuenta de que muchas personas, al igual que yo, admiraban ese estilo de vida, pero tenían dificultades para incorporarlo a sus propias rutinas.
 
-Una pregunta guía la especificación. Si pierdo un día, ¿puedo abrir el reto mañana y entender el siguiente paso? La prueba incluye la pausa y el regreso.
+Una vez más, vi una oportunidad.
 
-<ExpandableContent summary="Una decisión de producto">
+Combiné esa observación con experiencias profesionales anteriores, en las que había trabajado con aplicaciones orientadas al seguimiento de hábitos y desafíos personales, y empecé a pensar en cómo transformar aquella idea en un producto.
 
-Un reto de 30 días marca un horizonte. La pantalla diaria prioriza la acción que cabe ahora.
+Así nació Ascension.
+
+## Construir y mantener buenos hábitos
+
+Ascension tiene dos propósitos.
+
+El primero es ayudar a las personas que ya han desarrollado determinados hábitos y desean mantener su disciplina y constancia.
+
+El segundo es ayudar a quienes desean incorporar nuevos hábitos a sus vidas, pero todavía encuentran dificultades para dar los primeros pasos.
+
+Levantarse más temprano, hacer ejercicio, dedicar tiempo al estudio, cuidar la salud o buscar alguna forma de crecimiento personal.
+
+No quiero determinar qué hábitos debería tener una persona. Quiero ofrecer herramientas para que pueda desarrollar aquellos que considera importantes para su propia vida.
+
+Parte de la inspiración de Ascension proviene de libros como *El poder de los hábitos* y *Mañanas milagrosas*.
+
+Me gustaría transformar conceptos de desarrollo personal en una experiencia interactiva, en la que las personas puedan establecer objetivos, participar en desafíos y seguir su propia evolución.
+
+**No solo leer sobre los cambios, sino encontrar una manera de llevarlos a la práctica.**
+
+## El compromiso es contigo mismo
+
+Una de las primeras decisiones que tomé durante la concepción de Ascension fue establecer una relación de confianza con el usuario.
+
+La aplicación no debe obligar a nadie a completar una tarea.
+
+Cuando una persona decide participar en un desafío, está asumiendo un compromiso consigo misma. El papel de Ascension es acompañarla durante ese proceso, no vigilar su comportamiento.
+
+Algunos desafíos pueden incluir registros fotográficos como parte del proceso de finalización. Sin embargo, no pretendo crear mecanismos complejos de vigilancia para garantizar que cada fotografía corresponda realmente a la actividad realizada ese día.
+
+Una persona podría tomar varias fotografías en un mismo día y utilizarlas posteriormente para mantener su racha.
+
+**Pero ¿a quién estaría engañando realmente?**
+
+Ascension no ofrece recompensas económicas por completar desafíos. El verdadero beneficio está en la experiencia, el crecimiento personal y los resultados que cada persona consigue gracias a su propia dedicación.
+
+Cuando alguien decide hacer trampa en una tarea, no está simplemente alterando un contador dentro de una aplicación. Está dejando de cumplir un compromiso que asumió consigo mismo.
+
+**La confianza que depositamos en nuestros usuarios es la misma confianza que queremos animarlos a depositar en sí mismos.**
+
+## Más que mantener una racha
+
+La formación de un hábito requiere tiempo, repetición y constancia.
+
+Por eso, una de las funcionalidades principales de Ascension es permitir que el usuario haga un seguimiento del tiempo que lleva comprometido con un determinado objetivo.
+
+Una racha representa el camino que esa persona ya ha recorrido. Puede servir como motivación para continuar, especialmente en aquellos días en los que el entusiasmo no es el mismo que cuando empezó.
+
+También sabemos que la vida no siempre sucede según lo planeado.
+
+Existen imprevistos, responsabilidades, días difíciles y circunstancias que pueden impedir que alguien realice una actividad.
+
+Por eso, Ascension contempla mecanismos que permiten conservar determinadas rachas en situaciones previstas por las reglas de la aplicación.
+
+La intención no es transformar la racha en una obligación ni hacer que el usuario se sienta culpable cuando no consiga completar una tarea.
+
+Queremos que represente su progreso, no que se convierta en una medida de su valor personal.
+
+**Perder una racha no significa perder todo lo que has construido durante ese tiempo.**
+
+## Antes del código, existe un producto
+
+Al igual que en Veylis, utilizo la inteligencia artificial como parte del proceso de desarrollo de Ascension.
+
+Esta colaboración comienza mucho antes de la implementación.
+
+Inicialmente, trabajamos en la concepción de la idea, la planificación del producto, la definición del MVP, las posibilidades de monetización y la elaboración de las reglas de negocio.
+
+Después, creamos un mockup para visualizar cómo podría funcionar la aplicación. A partir de esa experiencia, revisamos propuestas, aprobamos decisiones y organizamos el diseño en Figma antes de comenzar el desarrollo front-end.
+
+La planificación del backend también comenzó con la definición de los comportamientos esperados.
+
+La autenticación social, la progresión mediante puntos de experiencia y niveles, la entrada y salida de desafíos, la finalización de tareas, las rachas y los mecanismos de recuperación fueron concebidos como partes de un mismo sistema.
+
+Mi objetivo es reducir la cantidad de decisiones que deben tomarse durante la implementación, sin impedir que el producto evolucione a medida que surjan nuevos aprendizajes.
+
+La inteligencia artificial me ayuda a explorar alternativas, documentar decisiones y desarrollar la aplicación, mientras que las decisiones de producto y la validación de los resultados siguen siendo mi responsabilidad.
+
+<ExpandableContent summary="¿Por qué este stack tecnológico?">
+
+Elegí React Native, TypeScript y Expo para desarrollar Ascension utilizando tecnologías con las que ya tengo experiencia profesional.
+
+Android es la primera plataforma utilizada para validar los principales flujos de la aplicación en un dispositivo real.
+
+Este enfoque me permite evaluar no solo si una funcionalidad está implementada correctamente, sino también cuánto esfuerzo necesita hacer el usuario para registrar una actividad durante su rutina diaria.
+
+Utilizo Clerk para gestionar la identidad y la autenticación de los usuarios.
+
+Figma complementa el proceso de desarrollo, permitiéndome documentar y validar las decisiones de interfaz antes de la implementación.
 
 </ExpandableContent>
 
-## Lo que sigue
+<ExpandableContent summary="De la especificación a las pruebas: construir y recuperar una racha">
 
-Empezar y retomar son momentos distintos. Quiero probar ambos antes de ampliar las opciones de personalización.
+Una de las preguntas que orientan las especificaciones de Ascension es bastante sencilla:
+
+Si pierdo un día, ¿puedo abrir el desafío mañana y entender cuál es el siguiente paso?
+
+Para responder a esta pregunta, necesitamos considerar diferentes comportamientos durante el desarrollo:
+
+- Registrar correctamente la finalización de una actividad.
+- Actualizar la racha según las reglas del desafío.
+- Notificar al usuario cuando su racha esté a punto de interrumpirse.
+- Identificar correctamente cuándo se ha interrumpido una racha.
+- Permitir su recuperación en las situaciones previstas por las reglas de la aplicación.
+- Ofrecer al usuario una manera clara de continuar el desafío.
+
+La especificación debe contemplar tanto el flujo ideal como los momentos en los que la rutina no sucede según lo planeado.
+
+Un desafío de 30 días puede ofrecer al usuario un horizonte claro, pero, en la pantalla del día, la prioridad debe ser la actividad que necesita realizar en ese momento.
+
+Empezar y retomar son experiencias diferentes. Ambas deben considerarse durante el desarrollo y la validación del producto.
+
+</ExpandableContent>
+
+## Un producto que debe tener sentido antes de pagar por él
+
+Ascension también está siendo concebido como un producto comercial, pero con una propuesta de monetización diferente a la de Veylis.
+
+Quiero ofrecer una experiencia gratuita que sea útil por sí misma, permitiendo que cualquier persona conozca la propuesta de la aplicación, participe en desafíos y descubra si esa experiencia tiene sentido para su vida.
+
+Si el usuario desea ampliar sus posibilidades, podrá optar por una suscripción premium con funcionalidades adicionales.
+
+Sin embargo, no quiero que el pago sea una condición necesaria para que una persona pueda desarrollar o mantener sus hábitos.
+
+**La experiencia premium debe ampliar las posibilidades del producto, no limitar su propósito original.**
+
+## Crecer y ayudar a otras personas a crecer
+
+Mi visión para Ascension no termina cuando alguien consigue establecer un nuevo hábito.
+
+Me gustaría que esa persona continuara utilizando la aplicación para mantener lo que ha conseguido y, eventualmente, ayudara a otros usuarios que todavía están empezando.
+
+Entre las funcionalidades que pretendo explorar están los espacios de comunicación dentro de los desafíos, permitiendo que sus participantes compartan experiencias, dificultades, aprendizajes y logros.
+
+Una persona que hoy tiene dificultades para iniciar una determinada actividad puede convertirse, en el futuro, en quien anime a otras personas a dar el primer paso.
+
+Quiero que Ascension sea un espacio en el que las personas encuentren motivación para salir de su zona de confort y comenzar a construir los cambios que desean para sus propias vidas.
+
+No creo que una aplicación pueda desarrollar la disciplina por alguien.
+
+Pero sí creo que puede ayudar a esa persona a encontrar motivos para continuar.
+
+Ascension no consiste en demostrar algo a una aplicación o a otras personas.
+
+Consiste en construir la confianza necesaria para cumplir los compromisos que asumimos con nosotros mismos.
+
+** La verdadera evolución ocurre fuera de la pantalla.**
