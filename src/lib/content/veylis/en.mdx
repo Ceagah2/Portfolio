@@ -1,21 +1,133 @@
-## The idea
+## While I was joking, I was already planning a product.
 
-Sometimes rereading a question says as much as the answer. With Veylis I want people to revisit their thoughts during a tarot reading and notice what changed.
+Veylis was born from a family conversation.
 
-## Why this stack?
+My mother-in-law, an evangelical Christian, was telling us that she had drawn some Tarot cards and asked Meta, the artificial intelligence assistant on WhatsApp, what those cards might say about a personal matter.
 
-React Native and Expo power the app. On the backend, NestJS separates authentication from reading logic. Clerk manages identity and Prisma describes the relationships between accounts and readings in PostgreSQL.
+That caught my attention.
 
-## From spec to test · SDD
+If someone I would never have imagined using Tarot was turning to the cards as a tool for reflection, perhaps there was a much larger audience for this kind of experience than I had previously imagined.
 
-I split sign-in into two requirements. Create a local account on the first authenticated visit. Retrieve the same account on later visits. The test must sign in twice to prove the second part.
+I made a few jokes at the time, but while I was joking, I was already putting an idea together in my head.
 
-<ExpandableContent summary="A product decision">
+Then came the planning, the definition of the MVP, the monetization possibilities, and the exploration of features that could become part of future releases.
 
-Creating accounts on demand avoids syncing registrations before first use, but the API must handle repeat visits.
+That's how Veylis was born.
+
+## Much more than Tarot
+
+The initial purpose of Veylis is to offer a digital Tarot experience accessible to different audiences.
+
+However, I never imagined that the product had to stop there.
+
+My intention is for it to gradually become a kind of digital esoteric hub, bringing together different experiences focused on self-discovery, spirituality, and personal reflection.
+
+Among the possibilities I intend to explore are astrology birth charts, a Zen space with guided meditations, a personal affirmation journal, and other tools that could complement the experience.
+
+I want to build an environment that isn't tied to any particular religion, where each person can explore these resources according to their own beliefs and convictions.
+
+**Tarot is the starting point, not the final destination.**
+
+## Thinking like a product creator, not just a developer
+
+From the moment I had the idea, I saw Veylis as an opportunity to build my first original product capable of generating revenue.
+
+That's why development doesn't necessarily begin with choosing technologies or implementing a feature.
+
+It begins with a question: **why would someone be willing to pay for this experience?**
+
+I try to understand the value each feature can provide, which needs it addresses, and how it could justify a subscription or the purchase of a service.
+
+I even conducted market research, looking at the prices charged by professional Tarot readers and trying to understand how these experiences are currently offered.
+
+Throughout my career, I have worked at startups that had good products but struggled to become financially sustainable.
+
+With Veylis, I want to consider business sustainability from the very beginning, without allowing monetization to compromise the experience of the people using the product.
+
+## Exploring backend development again
+
+In 2022, after my experience at Evolved Technologies, I decided to focus my career on front-end and mobile development.
+
+At the time, I believed that trying to learn every layer of software development simultaneously could compromise my professional growth.
+
+Years later, my perspective has changed.
+
+I still have much to learn as a front-end developer, but today I have a professional foundation that allows me to explore new responsibilities without compromising my work in the area I specialize in.
+
+That's why I decided to take responsibility for developing the Veylis backend as well.
+
+While the mobile application uses React Native and Expo, the API is being developed with NestJS, TypeScript, Prisma, and PostgreSQL.
+
+Rather than simply building an API to support the application, I want to understand the decisions involved in authentication, data modeling, contracts between applications, security, and system architecture.
+
+In 2022, expanding my responsibilities could have slowed down my professional growth.
+
+Today, it represents an opportunity to keep growing.
+
+<ExpandableContent summary="Why this technology stack?">
+
+React Native and Expo are technologies I already have professional experience with, allowing me to develop the mobile application without having to start from scratch on a new platform.
+
+On the backend, I use NestJS to organize application responsibilities and separate authentication from business rules.
+
+Clerk handles user identity, while Prisma allows me to model the relationships between accounts and readings in PostgreSQL.
+
+This combination allows me to explore new technical responsibilities without abandoning the tools I'm already familiar with.
 
 </ExpandableContent>
 
-## What comes next
+## Developing with artificial intelligence
 
-Identity and history have different lifecycles. Next I want to check that link in the app, from sign-in to retrieving an earlier reading.
+Veylis also represents a significant change in the way I develop software.
+
+After overcoming my initial resistance to artificial intelligence, I learned to incorporate it into my development process through Spec Driven Development (SDD).
+
+Before starting an implementation, I try to understand the requirement, define the expected behaviors, establish constraints, and determine how the outcome will be validated.
+
+I divide development into milestones, create specifications, and use AI agents to assist with implementation.
+
+My goal is to have the agent write **code that passes the test, rather than writing a test that simply confirms the code it just produced.**
+
+Specifications and acceptance criteria guide the implementation. Technical review and validation remain my responsibility.
+
+In addition to the opportunity to learn about technologies and technical decisions I haven't yet mastered, this way of working gives me a level of speed that would be difficult to achieve on my own.
+
+I can establish goals for each development session and make progress across different parts of the product in an organized way.
+
+<ExpandableContent summary="From specification to test: the first sign-in">
+
+One of the first business rules in Veylis concerns account creation.
+
+On the first authenticated sign-in, the API must create a local account associated with the user's identity.
+
+On subsequent sign-ins, that same account must be retrieved without creating a new record.
+
+Before implementation, these behaviors are defined as acceptance criteria:
+
+- Create a local account on the first authenticated sign-in.
+- Retrieve the existing account on subsequent sign-ins.
+- Ensure that repeated sign-ins do not create duplicate accounts.
+
+The tests must demonstrate that the implementation respects these behaviors.
+
+Creating the account on demand avoids synchronizing user records before their first use, but places the responsibility for correctly handling repeated sign-ins on the API.
+
+This is one of the ways I apply Spec Driven Development within the project.
+
+</ExpandableContent>
+
+**Artificial intelligence does not replace my responsibility for the project. It expands my ability to execute it.**
+
+## The future of Veylis
+
+I want Veylis to grow gradually, starting with a well-defined purpose and expanding its possibilities as the product matures.
+
+My ambition is to build a digital space dedicated to self-discovery and personal reflection, accessible to people with different beliefs, experiences, and ways of seeing the world.
+
+I also want to find out whether I can turn an idea of my own into a useful, sustainable product capable of generating revenue.
+
+Veylis represents an opportunity to put many of the lessons I have accumulated throughout my career into practice, this time making my own product decisions.
+
+It all started with a conversation, a few Tarot cards, and a question.
+
+**The rest of the story is still being written.**
