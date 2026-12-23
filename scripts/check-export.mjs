@@ -18,10 +18,12 @@ const forbidden = preview
 const marker = process.env.TEST_DRAFT;
 if (marker) forbidden.push(marker);
 let pages = 0;
+let previewCareerFound = false;
 for (const entry of files) {
   if (!entry.isFile()) continue;
   const path = join(entry.parentPath, entry.name);
   const bytes = await readFile(path);
+  if (preview && bytes.includes("WePedal")) previewCareerFound = true;
   for (const term of forbidden)
     assert(!bytes.includes(term), "Conteúdo restrito em " + path);
   if (entry.name !== "index.html" || !/^out\/(en|pt-br|es)\//.test(path))
@@ -43,4 +45,5 @@ for (const entry of files) {
   }
 }
 assert(pages >= 21);
+if (preview) assert(previewCareerFound, "Trajetória ausente da prévia");
 console.log(pages + " páginas localizadas verificadas.");

@@ -19,5 +19,5 @@ export function ProjectPage({
         <ProjectGrid locale={l} />
       </section>
     );
-  return <Body id={item.id} locale={l} /> 
+  return <Body id={item.id} locale={l} />;
 }

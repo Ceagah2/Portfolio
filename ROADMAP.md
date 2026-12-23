@@ -45,6 +45,8 @@ Estado inicial de cada linha: pendente. A coluna final descreve a verificação 
 
 ## Registro de execução
 
+Validação em 23/12/2026: corrigida a exposição da trajetória provisória na exportação pública, preservando-a na prévia, e atualizado o teste do bloco expansível de stack. `yarn fcheck` passou: formatação, lint, tipos, 19 testes unitários, 2 testes de mensagens de commit, auditoria das exportações pública e de prévia e 47 testes Playwright. A revisão visual e editorial continua pendente. O Playwright emitiu aviso de conflito entre `NO_COLOR` e `FORCE_COLOR` no ambiente local; os testes passaram.
+
 Favicon (Q03): ícones existentes em `public/` declarados nas páginas e na 404, com suporte a Apple Touch. Verificar o HTML estático e os arquivos servidos com `yarn e2e tests/e2e/static.spec.ts` após gerar a exportação.
 
 Limpeza da migração: removidos os fontes e configurações da aplicação anterior e o workflow de deploy obsoleto. O Vitest mantém Vite como dependência transitiva. O padrão de commits é validado por hook local, instalado com `yarn commit:setup`; `yarn test:commits` verifica mensagens válidas e inválidas. A navegação e a exportação estática (Q01) continuam cobertas por `yarn fcheck`.
