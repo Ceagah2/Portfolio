@@ -50,6 +50,15 @@ Estados propostos por tradução: draft, review, approved, published. Somente pu
 
 Projetos e escritos acrescentam o slug local à coleção. Resolver mudança de idioma por ID, sem substituir fragmentos de texto na URL. Usar pt-BR no atributo lang do português. A URL explícita prevalece sobre preferência local.
 
+## Experimentos do Lab
+
+1. Adicione o registro ao catálogo em `src/lib/lab.ts`. Use um `id` único e estável, preencha `title`, `body`, `topics` e `status` nos três idiomas e indique o estado editorial em `state`. Reserve `body` para o resumo usado no card, na abertura e na descrição da página.
+2. Para criar um detalhe, defina o `slug` usado nos três idiomas e crie `src/lib/content/<id>/pt-br.mdx`, `en.mdx` e `es.mdx`, como nos Projetos. Comece os títulos do MDX em `##`. Use `<ExpandableContent summary="…">` para os detalhes que podem ficar recolhidos.
+3. Configure `featured` se o experimento puder entrar em destaque. Preencha `url` com o endereço em produção para exibir a ação Experimentar no card e no detalhe. Preencha `repositoryUrl` para vincular o repositório público no detalhe.
+4. Use `draft` ou `review` durante a preparação, `preview` para revisão no desenvolvimento e no build de prévia, e `published` após liberar as três versões. O manifesto gera as rotas do Lab a partir dos registros visíveis que têm slug.
+
+O Password Generator serve de referência para a estrutura de rotas, a ação Experimentar e a narrativa em MDX nos três idiomas.
+
 ## Antes de liberar um item
 
 1. Validar fatos com Carlos e remover informações de terceiros ou material confidencial.

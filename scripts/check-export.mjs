@@ -3,10 +3,16 @@ import { join } from "node:path";
 import { strict as assert } from "node:assert";
 const preview = process.argv.includes("--preview");
 const files = await readdir("out", { recursive: true, withFileTypes: true });
+const previewExperiments = {
+  homedroid: "HomeDroid",
+  "once-upon-a-nightmare": "Once Upon a Nightmare",
+  "raccoon-city-stories": "Resident Evil · Raccoon City Stories",
+};
 const forbidden = preview
   ? []
   : [
       "Raccoon City Stories",
+      ...Object.values(previewExperiments),
       "IntellTech",
       "WePedal",
       "Levei dois meses",
@@ -18,10 +24,12 @@ const forbidden = preview
 const marker = process.env.TEST_DRAFT;
 if (marker) forbidden.push(marker);
 let pages = 0;
+const labDetails = new Set();
+const previewDetails = new Set();
 let previewCareerFound = false;
 for (const entry of files) {
   if (!entry.isFile()) continue;
-  const path = join(entry.parentPath, entry.name);
+  const path = join(entry.parentPath, entry.name).replaceAll("\\", "/");
   const bytes = await readFile(path);
   if (preview && bytes.includes("WePedal")) previewCareerFound = true;
   for (const term of forbidden)
@@ -32,18 +40,43 @@ for (const entry of files) {
   const html = bytes.toString();
   assert.match(html, /name="robots" content="noindex/, path);
   assert.equal(html.match(/<h1\b/g)?.length, 1, path);
+  if (path === "out/pt-br/lab/index.html")
+    assert.equal(html.includes("Raccoon City Stories"), preview, path);
+  const labDetail =
+    /^out\/(en|pt-br|es)\/lab\/password-generator\/index\.html$/.exec(path);
+  if (labDetail) {
+    labDetails.add(labDetail[1]);
+    assert.match(html, /<h1[^>]*>Password Generator<\/h1>/, path);
+    assert.match(html, /href="https:\/\/password\.ceagah\.dev"/, path);
+    assert.equal(
+      html.match(/<main\b[\s\S]*?<\/main>/)?.[0].match(/<details\b/g)?.length,
+      2,
+      path,
+    );
+  }
+  for (const [slug, title] of Object.entries(previewExperiments)) {
+    if (!path.endsWith("/lab/" + slug + "/index.html")) continue;
+    previewDetails.add(path);
+    assert.match(html, new RegExp("<h1[^>]*>" + title + "</h1>"), path);
+  }
   for (const [, href] of html.matchAll(/<a [^>]*?href="(\/[^"]*)"/g)) {
     const route = href.split("#")[0];
     assert(
       files.some(
         (e) =>
           e.name === "index.html" &&
-          e.parentPath === join("out", route).replace(/\/$/, ""),
+          e.parentPath === join("out", route).replace(/[\\/]$/, ""),
       ),
       path + " → " + href,
     );
   }
 }
 assert(pages >= 21);
+assert.equal(labDetails.size, 3, "Detalhes do Password Generator ausentes");
+assert.equal(
+  previewDetails.size,
+  preview ? 3 * Object.keys(previewExperiments).length : 0,
+  "Exportação dos experimentos em prévia",
+);
 if (preview) assert(previewCareerFound, "Trajetória ausente da prévia");
 console.log(pages + " páginas localizadas verificadas.");

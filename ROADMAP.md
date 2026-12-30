@@ -43,6 +43,18 @@ Estado inicial de cada linha: pendente. A coluna final descreve a verificação 
 - [ ] Para UI, comparar desktop e mobile, idiomas e temas. Registrar validação visual de Carlos.
 - [ ] Nenhuma pendência impeditiva oculta. Revisão técnica, merge e histórico atualizados.
 
+## Meta 08 · Páginas individuais do Lab · 29/12/2026
+
+- Branch `feat/08-lab-mdx`. F02, F08, Q01, Q02 e Q03. A listagem e os detalhes usam o mesmo catálogo filtrado. O manifesto existente gera as três rotas do Password Generator, com retorno ao Lab, resumo localizado, canonical e alternates. As notas sem slug continuam disponíveis na listagem quando seu estado permite.
+- A página usa `PageHero` e o renderizador MDX dos Projetos. O Password Generator tem narrativa nos três idiomas, com `ExpandableContent`, e a ação Experimentar abre o endereço configurado em `url` em uma nova aba.
+- Para reproduzir a exportação, execute `yarn build` com `PORTFOLIO_PREVIEW=0`. Para testar também a prévia, defina `PORTFOLIO_PREVIEW=1`, rode `yarn build`, `node scripts/check-export.mjs --preview` e `yarn e2e tests/e2e/portfolio.spec.ts`. O teste percorre Home → Lab → Password Generator e troca de idioma. As capturas de 320 e 1440 px ficam em `test-results/`. A revisão visual de Carlos permanece pendente.
+- Build público e verificação da exportação do Lab aprovados. A auditoria da prévia verificou 33 páginas localizadas. Lint, tipos, 21 testes unitários, 2 verificações de mensagens de commit e os 49 testes Playwright passaram. No Edge, o detalhe também passou em axe e reflow nos dois temas, a 320 e 1440 px. Capturas em `test-results/lab-temas/`.
+- Na revisão das traduções e da ação Experimentar, passaram 5 testes unitários e 4 cenários do Lab no Playwright. A verificação de navegador cobre o destino do link, a troca de idioma, os títulos localizados e a abertura dos blocos expansíveis com o teclado.
+- HomeDroid foi cadastrado para revisão em `preview`, com narrativa em português, inglês e espanhol. A auditoria da prévia verificou 36 páginas localizadas. Passaram 5 testes unitários e 5 cenários Playwright do Lab, incluindo acesso pela listagem, troca de idioma e abertura dos blocos expansíveis nos três idiomas.
+- Once Upon a Nightmare foi cadastrado em `preview`, com os três MDX e status Em produção. A auditoria da prévia verificou 39 páginas localizadas. Passaram 5 testes unitários e 6 cenários Playwright do Lab, incluindo acesso pelo card, troca de idioma e abertura dos blocos expansíveis por teclado.
+- Raccoon City Stories ganhou páginas de prévia a partir do card existente. A auditoria verificou 42 páginas localizadas. Passaram os 7 cenários Playwright do Lab, incluindo troca de idioma e abertura dos blocos expansíveis via teclado.
+- No checkout Windows, `yarn fcheck` parou na etapa de formatação com CRLF. Com finais de linha automáticos, restou a divergência preexistente em `src/lib/career.ts`. A auditoria global do build público sinalizou a presença de WePedal na Trajetória, já disponibilizada no código base. O teste unitário preexistente da Trajetória falhou por intervalo inválido na fixture.
+
 ## Registro de execução
 
 Validação em 23/12/2026: corrigida a exposição da trajetória provisória na exportação pública, preservando-a na prévia, e atualizado o teste do bloco expansível de stack. `yarn fcheck` passou: formatação, lint, tipos, 19 testes unitários, 2 testes de mensagens de commit, auditoria das exportações pública e de prévia e 47 testes Playwright. A revisão visual e editorial continua pendente. O Playwright emitiu aviso de conflito entre `NO_COLOR` e `FORCE_COLOR` no ambiente local; os testes passaram.

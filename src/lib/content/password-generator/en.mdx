@@ -1,0 +1,98 @@
+## I got tired of looking for that Python script.
+
+Whenever I needed to create a password for an important service, I relied on a small Python script that I ran in the terminal to generate a random password.
+
+After a security incident at work forced us to rotate our passwords, I realized how often I had to repeat that process.
+
+That's when I thought: why not build my own tool?
+
+Besides solving a recurring problem, it would be an opportunity to learn more about publishing applications and refine my development process.
+
+## From a button to a tool.
+
+I chose Next.js and Tailwind CSS because I already knew them well. My goal wasn't to learn a new stack, but to explore other stages of development.
+
+In just over ten minutes, I had a working first version.
+
+It was extremely simple: a 16-character password and a button to generate another one.
+
+But, as often happens with my projects, I started thinking about what else I could add.
+
+Using Spec Driven Development and AI, I wrote new specifications and expanded what the tool could do.
+
+<ExpandableContent summary="What can you configure?">
+
+- Passwords from 8 to 128 characters long.
+- Optional uppercase letters.
+- Optional numbers.
+- Optional special characters.
+- A warning when you select a password length below 12 characters.
+- A selection of special characters that takes common platform restrictions into account.
+
+These settings let you generate passwords that meet the different requirements of services and platforms.
+
+</ExpandableContent>
+
+In about 30 minutes, I had a much more complete tool than I'd originally imagined.
+
+Now, when I need to create a password, I don't have to look for that Python script or rely on a generator I don't know.
+
+**I just open mine.**
+
+## Security isn't optional.
+
+Even a simple password generator comes with an important responsibility.
+
+Every password is generated locally in the browser, using the Web Crypto API as the source of cryptographic randomness.
+
+One decision I made during implementation was to rule out less secure alternatives if that API was unavailable.
+
+In that case, generation stops instead of falling back to methods like Math.random().
+
+<ExpandableContent summary="A technical decision: security and testability">
+
+The source of randomness was implemented independently using the Web Crypto API's crypto.getRandomValues() function.
+
+The cryptographic provider is supplied through dependency injection. That makes it possible to substitute the source of randomness in tests and verify specific behaviors.
+
+If the environment doesn't provide the required API, the implementation throws a specific error, SecureRandomUnavailableError.
+
+There is no fallback to a less secure source of randomness.
+
+This decision gives the function a clear responsibility and makes it easier to test without compromising the security requirements.
+
+</ExpandableContent>
+
+However simple a project is, its implementation has to live up to the responsibility it takes on.
+
+**I'd rather have the tool generate no password at all than generate one I can't trust.**
+
+## Learning beyond the code.
+
+Building the tool was only one part of the experiment.
+
+I learned the most when I published it.
+
+Having my own domain let me explore subdomain configuration, build and deployment processes, and the security settings needed to make an application available online.
+
+The idea is to turn ceagah.dev into my own playground, using subdomains to share new experiments and tools.
+
+Each release will also be an opportunity to learn more about infrastructure and security, with the needs of each application in mind.
+
+Publishing a project means more than putting its code online. A whole set of decisions and responsibilities begins as soon as implementation ends.
+
+The Password Generator was my first step in that direction.
+
+## I finally managed to stop.
+
+One of the hardest parts of building personal projects is knowing when to stop adding features.
+
+Curiously enough, I managed it with this project.
+
+The tool solves the problem I built it for, meets my needs, and is live.
+
+I have no plans to add features just because I can.
+
+I consider this experiment complete, and I'm still responsible for keeping the tool working properly.
+
+**Sometimes a project doesn't need to grow. It just needs to work.**
