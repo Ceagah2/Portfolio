@@ -23,6 +23,12 @@
 - Execute `yarn fcheck` para verificar os links nos três catálogos, os detalhes nas duas exportações e a ausência dos demais experimentos em prévia no build público.
 - A auditoria pública passou com 33 páginas localizadas, três a mais que a exportação da PR #15.
 
+### Publicação do catálogo completo do Lab
+
+- F02, F08 e Q01 · D14. A branch `feat/publish-lab` libera as duas notas e os quatro experimentos do catálogo nos três idiomas. Os quatro experimentos preservam suas rotas de detalhe.
+- Execute `yarn fcheck` para verificar seis cards por catálogo, links e títulos nas doze páginas de detalhe, conteúdo privado fora do build público, filtros e troca de idioma. O Playwright registra axe e reflow a 320 e 1440 px para as páginas de detalhe em português.
+- A auditoria da exportação pública passou com 39 páginas localizadas. As duas notas aparecem nos três catálogos e os dois relatos recém-liberados acrescentam seis rotas de detalhe.
+
 [Guia de execução](AGENTS.md) · [Requisitos](docs/SPEC.md) · [Decisões](docs/DECISIONS.md)
 
 **Situação em 12/12/2026** — Metas 01 a 09 integradas na feat/v3. Meta 10 em revisão. A validação editorial será feita em uma conversa separada.

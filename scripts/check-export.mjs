@@ -3,15 +3,20 @@ import { join } from "node:path";
 import { strict as assert } from "node:assert";
 const preview = process.argv.includes("--preview");
 const files = await readdir("out", { recursive: true, withFileTypes: true });
-const previewExperiments = {
+const publishedLabDetails = {
+  homedroid: "Home Lab v0",
+  "password-generator": "Password Generator",
   "once-upon-a-nightmare": "Once Upon a Nightmare",
   "raccoon-city-stories": "Resident Evil · Raccoon City Stories",
+};
+const labNoteTitles = {
+  "pt-br": ["Uma ilustração por vez", "Até onde dá para ir com Tab?"],
+  en: ["One illustration at a time", "How far can Tab take you?"],
+  es: ["Una ilustración a la vez", "¿Hasta dónde se llega con Tab?"],
 };
 const forbidden = preview
   ? []
   : [
-      "Raccoon City Stories",
-      ...Object.values(previewExperiments),
       "IntellTech",
       "Levei dois meses",
       "Às vezes, reler",
@@ -23,8 +28,7 @@ const marker = process.env.TEST_DRAFT;
 if (marker) forbidden.push(marker);
 let pages = 0;
 const labDetails = new Set();
-const homeLabLocales = new Set();
-const previewDetails = new Set();
+const labListings = new Set();
 const careerPages = new Set([
   "out/pt-br/trajetoria/index.html",
   "out/en/career/index.html",
@@ -46,37 +50,36 @@ for (const entry of files) {
     assert.match(html, /href="#wepedal"/, path);
     assert.match(html, /id="wepedal"/, path);
   }
-  if (path === "out/pt-br/lab/index.html")
-    assert.equal(html.includes("Raccoon City Stories"), preview, path);
   const labListing = /^out\/(en|pt-br|es)\/lab\/index\.html$/.exec(path);
   if (labListing) {
-    assert(
-      html.includes('href="/' + labListing[1] + '/lab/homedroid/"'),
-      "Link do Home Lab v0 ausente em " + path,
+    const locale = labListing[1];
+    labListings.add(locale);
+    assert.equal(html.match(/<article\b/g)?.length, 6, path);
+    for (const slug of Object.keys(publishedLabDetails)) {
+      const href = "/" + locale + "/lab/" + slug + "/";
+      assert(html.includes('href="' + href + '"'), path + " → " + href);
+    }
+    for (const title of labNoteTitles[locale])
+      assert(html.includes(title), path + " → " + title);
+  }
+  const labDetail = /^out\/(en|pt-br|es)\/lab\/([^/]+)\/index\.html$/.exec(
+    path,
+  );
+  if (labDetail && Object.hasOwn(publishedLabDetails, labDetail[2])) {
+    labDetails.add(path);
+    assert.equal(
+      html.match(/<h1[^>]*>([^<]+)<\/h1>/)?.[1],
+      publishedLabDetails[labDetail[2]],
+      path,
     );
   }
-  const homeLabDetail =
-    /^out\/(en|pt-br|es)\/lab\/homedroid\/index\.html$/.exec(path);
-  if (homeLabDetail) {
-    homeLabLocales.add(homeLabDetail[1]);
-    assert.match(html, /<h1[^>]*>Home Lab v0<\/h1>/, path);
-  }
-  const labDetail =
-    /^out\/(en|pt-br|es)\/lab\/password-generator\/index\.html$/.exec(path);
-  if (labDetail) {
-    labDetails.add(labDetail[1]);
-    assert.match(html, /<h1[^>]*>Password Generator<\/h1>/, path);
+  if (labDetail?.[2] === "password-generator") {
     assert.match(html, /href="https:\/\/password\.ceagah\.dev"/, path);
     assert.equal(
       html.match(/<main\b[\s\S]*?<\/main>/)?.[0].match(/<details\b/g)?.length,
       2,
       path,
     );
-  }
-  for (const [slug, title] of Object.entries(previewExperiments)) {
-    if (!path.endsWith("/lab/" + slug + "/index.html")) continue;
-    previewDetails.add(path);
-    assert.match(html, new RegExp("<h1[^>]*>" + title + "</h1>"), path);
   }
   for (const [, href] of html.matchAll(/<a [^>]*?href="(\/[^"]*)"/g)) {
     const route = href.split("#")[0];
@@ -91,12 +94,11 @@ for (const entry of files) {
   }
 }
 assert(pages >= 21);
-assert.equal(labDetails.size, 3, "Detalhes do Password Generator ausentes");
-assert.equal(homeLabLocales.size, 3, "Detalhes do Home Lab v0 ausentes");
+assert.equal(labListings.size, 3, "Catálogos do Lab ausentes");
 assert.equal(
-  previewDetails.size,
-  preview ? 3 * Object.keys(previewExperiments).length : 0,
-  "Exportação dos experimentos em prévia",
+  labDetails.size,
+  3 * Object.keys(publishedLabDetails).length,
+  "Detalhes publicados do Lab ausentes",
 );
 assert.equal(careerPages.size, 0, "Páginas da Trajetória ausentes");
 console.log(pages + " páginas localizadas verificadas.");

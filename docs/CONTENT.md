@@ -67,6 +67,10 @@ O objetivo é centralizar ideias em arquivos no ambiente pessoal. Organização 
 
 Carlos aprovou os textos em português, inglês e espanhol. O registro passa para `published` com o mesmo slug nos três idiomas.
 
+### Liberação do catálogo do Lab
+
+A pedido de Carlos, os seis itens atuais ficam públicos em português, inglês e espanhol. Uma ilustração por vez e Até onde dá para ir com Tab? são notas do catálogo. Once Upon a Nightmare, Resident Evil · Raccoon City Stories, Home Lab v0 e Password Generator têm página de detalhe. O fluxo de revisão continua disponível para novos itens.
+
 ## Antes de liberar um item
 
 1. Validar fatos com Carlos e remover informações de terceiros ou material confidencial.
