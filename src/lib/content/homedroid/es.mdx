@@ -2,126 +2,85 @@
 
 Mientras veía vídeos en YouTube, descubrí HomeDroid, una propuesta para reutilizar dispositivos Android antiguos como pequeños servidores domésticos.
 
-El vídeo mostraba algunas posibilidades, como almacenar imágenes, películas y series. Pero empecé a preguntarme qué más podría hacer con aquel dispositivo.
+El vídeo mostraba usos como almacenar imágenes, películas y series. Pero empecé a pensar en otra utilidad: tener un lugar propio para registrar mis ideas y acceder a mi entorno de desarrollo incluso lejos de casa.
 
-Fue entonces cuando se me ocurrió utilizarlo como parte de un centro de comunicación entre mis dispositivos.
+Las ideas suelen llegar en los momentos más inoportunos. Hasta entonces, muchas terminaban repartidas entre conversaciones de mi cuenta de ChatGPT. Quería convertirlas en archivos dentro de mi propio entorno, consultar documentos y continuar una tarea sin estar delante del ordenador.
 
-Imagina poder acceder a mi entorno de desarrollo aunque esté lejos de casa, anotar una idea, iniciar una tarea o seguir trabajando en un proyecto sin tener que estar delante de la computadora.
+El nombre HomeDroid encajaba con el plan. El problema era encontrar un Android que colaborara.
 
-Para alguien a quien se le suelen ocurrir ideas locas en los momentos más inoportunos, esto parece bastante útil.
+## Tres teléfonos y ningún servidor.
 
-## Un smartphone viejo y unas habilidades cuestionables en electrónica.
-
-Hay varias formas de montar un servidor doméstico. Podría utilizar una computadora antigua, una Raspberry Pi o incluso contratar un servidor externo.
-
-Pero elegí empezar con un smartphone Android.
-
-Mucha gente tiene un celular viejo guardado en un cajón. Un dispositivo que reemplazó porque ya no cubría sus necesidades del día a día, aunque todavía funcionaba.
-
-Además de poder reutilizar ese equipo, hay otro motivo para mi elección.
-
-Mis habilidades en electrónica son prácticamente inexistentes.
-
-Comprar componentes, soldar y montar circuitos probablemente convertiría un proyecto relativamente barato en una experiencia financieramente cuestionable.
-
-Empezar con un smartphone me permite explorar la infraestructura con equipos que ya conozco.
-
-Quizá en el futuro me aventure en el mundo de Raspberry Pi.
-
-**Por ahora, preservemos la integridad de los componentes electrónicos.**
-
-## Mi propio entorno de desarrollo remoto.
-
-La propuesta inicial consiste en conectar mis computadoras y dispositivos móviles para poder acceder a mi entorno de desarrollo incluso cuando esté lejos de casa.
-
-Tengo un MacBook Pro de 2017 que ya no recibe las últimas actualizaciones del sistema operativo, pero al que todavía puedo darle un nuevo uso.
-
-Quiero utilizarlo como estación de trabajo dedicada a mis proyectos, con VS Code, una terminal, GitHub y Codex, siempre que esas herramientas sigan siendo compatibles con su entorno.
-
-<ExpandableContent summary="¿Cómo pienso montar esta infraestructura?">
-
-La propuesta inicial contempla cuatro dispositivos:
-
-- Mi computadora principal.
-- Un MacBook Pro de 2017.
-- Un smartphone Android dedicado a la infraestructura.
-- Mi smartphone personal.
-
-El MacBook será una estación dedicada al desarrollo y a la ejecución de tareas relacionadas con mis proyectos.
-
-El smartphone Android formará parte de la infraestructura de comunicación, mientras que mi celular personal será uno de los puntos de acceso.
-
-Para empezar, quiero comprobar que estos dispositivos se comunican dentro de mi propia red local.
-
-Después, pienso explorar formas seguras de acceder a ese entorno de manera remota para consultar documentos, anotar ideas y seguir el avance de las tareas.
-
-La arquitectura definitiva sigue en estudio y evolucionará según los resultados de los primeros experimentos.
-
-</ExpandableContent>
-
-Quiero poder anotar una idea, consultar documentos y seguir el avance de las tareas de mis proyectos incluso cuando esté lejos de casa.
-
-**Una idea loca ya no tiene que esperar a que vuelva a casa para convertirse en un archivo Markdown.**
-
-## El primer desafío ni siquiera tuvo que ver con la programación.
-
-Al principio tenía tres smartphones antiguos para empezar los experimentos.
+Tenía tres smartphones antiguos disponibles para el experimento.
 
 Ninguno cargaba.
 
-Antes de configurar una red, instalar un servicio o escribir una línea de código, descubrí que tenía tres excelentes ejemplares de basura electrónica.
+Antes de configurar una red o instalar un servicio, descubrí que tenía tres excelentes ejemplos de basura electrónica. Empecé a buscar teléfonos usados por unos 200 reales y consideré una Raspberry Pi.
 
-Empecé entonces a buscar dispositivos usados y encontré algunas opciones por unos 200 reales brasileños.
+Entonces me di cuenta de que ya tenía una máquina disponible: mi MacBook Pro de 2017, con los proyectos, las herramientas y Codex configurados.
 
-Ahora el proyecto está a la espera de un dispositivo que funcione y, por supuesto, de la aprobación del comité financiero más importante de mi hogar: mi esposa.
+Empecé a utilizar el Mac para ejecutar las tareas en lugar de comprar otro equipo. Android siguió en la historia como punto de acceso.
 
-Al fin y al cabo, tengo que justificar por qué tendremos otro celular y una computadora encendidos en casa para mantener en marcha mi laboratorio particular.
+**Nos saltamos la fase del Droid y llegamos a la versión 0 de mi Home Lab.**
 
-## Puertas de titanio, láseres y alambre de púas.
+## Un lugar para las ideas, accesible desde donde esté.
 
-Una de las principales motivaciones de este experimento es aprender más sobre infraestructura y seguridad.
+El objetivo sigue siendo tener un lugar propio para registrar y desarrollar mis ideas. La primera entrega fue preparar el acceso a ese entorno.
 
-Quiero entender cómo pueden comunicarse mis dispositivos, cómo estructurar una red doméstica, cómo gestionar servicios y cómo acceder a ese entorno de manera remota.
+Abrí el terminal del Mac por SSH desde Windows. Después configuré el acceso desde mi Android utilizando Termius. Para llegar al Mac fuera del Wi-Fi de casa, utilizamos la VPN de Tailscale.
 
-Pero tampoco quiero conectar todo a internet y cruzar los dedos.
+La prueba con 4G funcionó. Mi teléfono pudo acceder al terminal del Mac sin estar conectado a la red doméstica.
 
-<ExpandableContent summary="¿Qué quiero aprender con este experimento?">
+<ExpandableContent summary="¿Qué función cumple cada herramienta?">
 
-Pienso explorar conceptos que normalmente no forman parte de mi día a día como desarrollador front-end:
+- **MacBook:** guarda los archivos y ejecuta Codex y las herramientas de desarrollo.
+- **Windows:** es uno de los puntos de acceso al terminal del Mac por SSH.
+- **Android:** permite acceder al mismo entorno desde el teléfono.
+- **Tailscale:** proporciona la conectividad por VPN para acceder desde fuera de casa.
+- **SSH:** permite trabajar en el terminal remoto.
+- **Termius:** es el cliente SSH que utilizo en Android.
+- **screen:** mantiene la sesión del terminal en ejecución después de desconectarme.
 
-- Redes locales y comunicación entre dispositivos.
-- Acceso remoto autenticado.
-- Control de permisos.
-- Aislamiento de servicios.
-- Monitoreo y disponibilidad.
-- Seguridad de los dispositivos reutilizados.
-
-También quiero entender las limitaciones de utilizar equipos antiguos, sobre todo cuando dejan de recibir actualizaciones de seguridad.
-
-La idea es construir este entorno poco a poco, empezando por la comunicación dentro de la red local y pasando al acceso externo solo después de establecer y comprobar las medidas de protección necesarias.
-
-Además de poder acceder a mis dispositivos a distancia, quiero entender cómo funciona esa comunicación y qué responsabilidades conlleva.
+Los archivos que guardo en este entorno quedan en el Mac. Eso no significa que el modelo de Codex se ejecute localmente: el uso del servicio de IA sigue dependiendo de su conexión y sus condiciones.
 
 </ExpandableContent>
 
-Si este va a ser mi laboratorio particular, quiero que sus puertas sean de titanio y estén protegidas por láseres y alambre de púas.
+**Una idea disparatada ya puede convertirse en un archivo Markdown sin esperar a que llegue a casa.**
 
-Metafóricamente, al menos.
+## Desconectarme sin terminar el trabajo.
 
-## La ciencia sin documentación es pura locura.
+Poder entrar al Mac era solo una parte del problema. También quería salir y volver sin perder la sesión en la que estaba trabajando.
 
-No le he puesto un límite definitivo a este proyecto.
+Intentamos instalar tmux, pero Homebrew encontró limitaciones de soporte en macOS Ventura Intel y un problema de permisos. La instalación no se completó.
 
-Quiero empezar con una pequeña infraestructura doméstica, conectar mis dispositivos y comprobar qué pueden hacer una vez que se comuniquen entre sí.
+La herramienta screen disponible en el Mac resolvió esa necesidad. Creé una sesión, abrí Codex dentro de ella, desconecté el SSH y pude recuperar el mismo terminal después.
 
-Después, seguro que surgirán nuevas ideas.
+También configuramos el Mac para seguir activo, conectado al cargador, con la pantalla apagada y la tapa abierta. Son necesidades distintas: screen mantiene la sesión y la configuración de energía mantiene el sistema disponible.
 
-Quizá añada otros servicios, automatice tareas, incorpore nuevos equipos o por fin pierda el miedo a trabajar con electrónica.
+## ¿Funcionó de verdad o solo apareció un terminal bonito?
 
-Sea cual sea el rumbo que tome el proyecto, quiero documentar todo el proceso.
+Para comprobarlo, iniciamos una tarea de Python con una espera de tres minutos y un mensaje de finalización. Dejé la sesión en screen, cerré la conexión SSH y permití que se apagara la pantalla del Mac.
 
-Los equipos que utilice, las decisiones técnicas, los problemas que encuentre, los intentos fallidos y, sobre todo, lo que aprenda por el camino.
+Cuando volví y recuperé la sesión, el mensaje estaba allí: prueba completada.
 
-No le veo mucha gracia a ser un desarrollador loco haciendo experimentos si no puedo compartir mis descubrimientos.
+<ExpandableContent summary="¿Qué validamos en esta primera versión?">
 
-**Todo científico loco necesita un laboratorio. El mío empezó con tres celulares que ni siquiera encendían.**
+- Acceso al Mac por SSH desde Windows.
+- Acceso desde Android con Termius y Tailscale, utilizando 4G.
+- Recuperación de la sesión de Codex después de desconectar el SSH.
+- Finalización de una tarea tras la desconexión y con la pantalla apagada.
+
+Fue una prueba breve que validó el primer flujo. Todavía necesito observar periodos de uso más largos y documentar el comportamiento tras reinicios e interrupciones de energía.
+
+screen no recupera procesos después de apagar el Mac. La organización de los registros y las copias de seguridad también forman parte de la evolución del laboratorio.
+
+</ExpandableContent>
+
+## Ciencia sin documentación es solo hacer locuras.
+
+Mi Home Lab empezó con el equipo que ya tenía. Ahora puedo acceder al Mac desde Windows o desde el teléfono y recuperar una sesión de trabajo.
+
+El siguiente paso es organizar los registros para que mis ideas tengan un lugar donde consultarlas y desarrollarlas fácilmente. Más adelante quiero pasar a un servidor dedicado, según el uso muestre lo que realmente necesito.
+
+Documentaré las decisiones, las pruebas, las limitaciones y los intentos fallidos. Parte de la gracia del laboratorio está en compartir lo que aprendo fuera de mi trabajo diario con interfaces.
+
+**Todo científico loco necesita un laboratorio. El mío empezó con tres teléfonos que ni encendían y un Mac al que todavía le quedaba trabajo.**

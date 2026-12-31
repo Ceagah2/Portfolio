@@ -9,17 +9,17 @@ export type Experience = {
   lesson: ReturnType<typeof tr>;
 };
 export function timeline(items: Experience[]) {
-      const ids = new Set<string>();
+  const ids = new Set<string>();
 
-      for (const item of items) {
-            if (ids.has(item.id) || item.start > (item.end ?? Infinity)) {
-                  throw Error(item.id);
-            }
+  for (const item of items) {
+    if (ids.has(item.id) || item.start > (item.end ?? Infinity)) {
+      throw Error(item.id);
+    }
 
-            ids.add(item.id);
-      }
+    ids.add(item.id);
+  }
 
-      return [...items];
+  return [...items];
 }
 export const career = timeline([
   {

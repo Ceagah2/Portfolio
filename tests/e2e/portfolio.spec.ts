@@ -32,6 +32,7 @@ for (const path of [
   "projetos/ceagah",
   "trajetoria",
   "lab",
+  "lab/homedroid",
   "lab/password-generator",
   "escritos",
 ]) {
@@ -146,7 +147,7 @@ test("da Home ao mesmo experimento nos três idiomas", async ({ page }) => {
 for (const { slug, title, headings } of [
   {
     slug: "homedroid",
-    title: "HomeDroid",
+    title: "Home Lab v0",
     headings: {
       "pt-br": "Mais uma vez, a culpa é do YouTube.",
       en: "Once again, YouTube is to blame.",
@@ -195,8 +196,10 @@ for (const { slug, title, headings } of [
         await expect(main.locator('a[href^="https://"]')).toHaveCount(0);
         const details = main.locator("details");
         await expect(details).toHaveCount(2);
-        await details.first().locator("summary").press("Space");
-        await expect(details.first()).toHaveAttribute("open", "");
+        for (const detail of await details.all()) {
+          await detail.locator("summary").press("Space");
+          await expect(detail).toHaveAttribute("open", "");
+        }
         if (nextLanguage) {
           await page.locator("header summary:visible").last().click();
           await page.getByRole("link", { name: nextLanguage }).click();

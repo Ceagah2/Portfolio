@@ -59,6 +59,12 @@ Projetos e escritos acrescentam o slug local à coleção. Resolver mudança de 
 
 O Password Generator serve de referência para a estrutura de rotas, a ação Experimentar e a narrativa em MDX nos três idiomas.
 
+### Home Lab v0 · evolução do HomeDroid · 31/12/2026
+
+O relato passa da intenção de comprar um Android para a infraestrutura inicial validada com o Mac. Preservar a origem no YouTube e os três celulares que não carregavam. Tailscale fornece o acesso pela VPN; Termius é o cliente SSH no Android; screen mantém a sessão após desconectar; a configuração de energia mantém o Mac acordado. O acesso pelo 4G e o teste de tarefa após desconexão foram confirmados por Carlos.
+
+O objetivo é centralizar ideias em arquivos no ambiente pessoal. Organização dos registros, backup, disponibilidade prolongada e servidor dedicado são evolução futura. Não apresentar o Codex como modelo executado localmente. O título e o resumo passam a Home Lab v0, preservando o ID e o slug `homedroid` e o estado editorial `preview` para revisão das três traduções.
+
 ## Antes de liberar um item
 
 1. Validar fatos com Carlos e remover informações de terceiros ou material confidencial.

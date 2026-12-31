@@ -4,7 +4,7 @@ import { strict as assert } from "node:assert";
 const preview = process.argv.includes("--preview");
 const files = await readdir("out", { recursive: true, withFileTypes: true });
 const previewExperiments = {
-  homedroid: "HomeDroid",
+  homedroid: "Home Lab v0",
   "once-upon-a-nightmare": "Once Upon a Nightmare",
   "raccoon-city-stories": "Resident Evil · Raccoon City Stories",
 };
@@ -14,7 +14,7 @@ const forbidden = preview
       "Raccoon City Stories",
       ...Object.values(previewExperiments),
       "IntellTech",
-      "WePedal",
+      "HomeDroid",
       "Levei dois meses",
       "Às vezes, reler",
       "procurar-emprego",
@@ -26,12 +26,15 @@ if (marker) forbidden.push(marker);
 let pages = 0;
 const labDetails = new Set();
 const previewDetails = new Set();
-let previewCareerFound = false;
+const careerPages = new Set([
+  "out/pt-br/trajetoria/index.html",
+  "out/en/career/index.html",
+  "out/es/trayectoria/index.html",
+]);
 for (const entry of files) {
   if (!entry.isFile()) continue;
   const path = join(entry.parentPath, entry.name).replaceAll("\\", "/");
   const bytes = await readFile(path);
-  if (preview && bytes.includes("WePedal")) previewCareerFound = true;
   for (const term of forbidden)
     assert(!bytes.includes(term), "Conteúdo restrito em " + path);
   if (entry.name !== "index.html" || !/^out\/(en|pt-br|es)\//.test(path))
@@ -40,6 +43,10 @@ for (const entry of files) {
   const html = bytes.toString();
   assert.match(html, /name="robots" content="noindex/, path);
   assert.equal(html.match(/<h1\b/g)?.length, 1, path);
+  if (careerPages.delete(path)) {
+    assert.match(html, /href="#wepedal"/, path);
+    assert.match(html, /id="wepedal"/, path);
+  }
   if (path === "out/pt-br/lab/index.html")
     assert.equal(html.includes("Raccoon City Stories"), preview, path);
   const labDetail =
@@ -78,5 +85,5 @@ assert.equal(
   preview ? 3 * Object.keys(previewExperiments).length : 0,
   "Exportação dos experimentos em prévia",
 );
-if (preview) assert(previewCareerFound, "Trajetória ausente da prévia");
+assert.equal(careerPages.size, 0, "Páginas da Trajetória ausentes");
 console.log(pages + " páginas localizadas verificadas.");

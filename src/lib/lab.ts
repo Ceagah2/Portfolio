@@ -91,14 +91,18 @@ const notes: Note[] = [
     state: "preview",
     topics: [
       tr("Infraestrutura", "Infrastructure", "Infraestructura"),
-      tr("Android", "Android", "Android"),
+      tr("Acesso remoto", "Remote access", "Acceso remoto"),
     ],
-    title: tr("HomeDroid", "HomeDroid", "HomeDroid"),
-    status: tr("Em estudo", "Exploring", "En estudio"),
+    title: tr("Home Lab v0", "Home Lab v0", "Home Lab v0"),
+    status: tr(
+      "Acesso remoto validado",
+      "Remote access validated",
+      "Acceso remoto validado",
+    ),
     body: tr(
-      "Um experimento para reaproveitar um smartphone Android antigo e conectar meus dispositivos em um ambiente doméstico de desenvolvimento remoto.",
-      "An experiment in repurposing an old Android smartphone and connecting my devices in a home setup for remote development.",
-      "Un experimento para reutilizar un smartphone Android antiguo y conectar mis dispositivos en un entorno doméstico de desarrollo remoto.",
+      "O HomeDroid virou meu Home Lab v0: um Mac acessível pelo Windows e pelo Android, inclusive pelo 4G, como ponto de partida para reunir minhas ideias em um lugar próprio.",
+      "HomeDroid became my Home Lab v0: a Mac accessible from Windows and Android, including over 4G, as a starting point for keeping my ideas in a place of my own.",
+      "HomeDroid se convirtió en mi Home Lab v0: un Mac accesible desde Windows y Android, incluso por 4G, como punto de partida para reunir mis ideas en un lugar propio.",
     ),
   },
   {

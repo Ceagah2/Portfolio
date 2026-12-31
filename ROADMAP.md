@@ -1,5 +1,22 @@
 # Roadmap · ceagah.dev v1.0
 
+## Atualização editorial · Home Lab v0 · 31/12/2026
+
+- F02, F08, Q01 · Branch `docs/homelab-v0`, baseada em `feat/08-lab-mdx` onde está a narrativa existente. Atualizados card, título, estado real do experimento e MDX em português, inglês e espanhol. Mantidos ID, slug e estado editorial de prévia.
+- O relato preserva a origem HomeDroid e registra o uso do Mac, SSH, Tailscale, Termius, 4G, screen e o teste de persistência. Centralizar ideias é o propósito; organização dos registros e servidor dedicado permanecem como próximos passos.
+- Cenários: abrir `/pt-br/lab/homedroid/` pelo card Home Lab v0, alternar para inglês e espanhol preservando o experimento e abrir os dois detalhes por teclado. A exportação padrão deve continuar omitindo o experimento em prévia.
+- Validação: formatação dos arquivos alterados, lint, tipos e dois testes de mensagens de commit aprovados. Suíte unitária: 21 de 22 testes aprovados; falha no teste existente de trajetória (`tests/career.test.ts`), cujos arquivos não foram alterados. O build público compilou, mas a auditoria existente encontrou conteúdo restrito na trajetória. A prévia compilou e suas 42 páginas passaram pela auditoria de exportação. Home Lab v0, HomeDroid e Tailscale permaneceram ausentes dos arquivos do build público verificado.
+- `yarn fcheck` interrompe na formatação existente de quatro arquivos fora desta alteração. Playwright não conseguiu iniciar: o Chromium do sistema não tem seu executável e o download do navegador recebeu HTTP 403. Navegação por teclado, temas e viewports permanecem pendentes de execução em ambiente com navegador disponível. Revisão editorial das traduções pendente. Nenhum merge ou publicação nesta atualização.
+
+### Integração da PR #14 em `feat/08-lab-mdx`
+
+- F02, F07, F08, Q01 e Q02 · D13. O teste da Trajetória usa uma fixture isolada com experiências simultâneas e valida a ordem editorial, intervalos inválidos e IDs duplicados. A auditoria confere o atalho e o destino da WePedal nas três páginas da Trajetória em ambas as exportações.
+- O Git registra arquivos de texto com LF. O CI executa `yarn fcheck` sobre o checkout e a etapa de formatação verifica os próprios arquivos do commit.
+- Para reproduzir, execute `yarn fcheck` com Chromium instalado ou configure `CHROMIUM_PATH` conforme o README. As auditorias cobrem 30 páginas localizadas no build público e 42 na prévia. Home Lab v0 continua em prévia enquanto as traduções aguardam revisão editorial.
+- `yarn fcheck` passou no Windows com Node 24.24.0, Yarn 1.22.22 e Edge como navegador do Playwright. Passaram formatação, lint, tipos, 22 testes unitários, 2 verificações de mensagens de commit e 53 cenários de navegador.
+- O Playwright verifica a navegação do Home Lab v0 nos três idiomas, a abertura dos dois detalhes com Espaço, axe e reflow a 320 e 1440 px. As capturas ficam em `test-results/` ou no artefato `playwright` do CI. Revisão visual de Carlos pendente.
+- No Edge, o Home Lab v0 passou em axe e reflow nos temas claro e escuro a 320 e 1440 px. Capturas em `test-results/homelab-temas/`.
+
 [Guia de execução](AGENTS.md) · [Requisitos](docs/SPEC.md) · [Decisões](docs/DECISIONS.md)
 
 **Situação em 12/12/2026** — Metas 01 a 09 integradas na feat/v3. Meta 10 em revisão. A validação editorial será feita em uma conversa separada.
