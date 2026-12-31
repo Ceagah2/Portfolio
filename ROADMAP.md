@@ -17,6 +17,12 @@
 - O Playwright verifica a navegação do Home Lab v0 nos três idiomas, a abertura dos dois detalhes com Espaço, axe e reflow a 320 e 1440 px. As capturas ficam em `test-results/` ou no artefato `playwright` do CI. Revisão visual de Carlos pendente.
 - No Edge, o Home Lab v0 passou em axe e reflow nos temas claro e escuro a 320 e 1440 px. Capturas em `test-results/homelab-temas/`.
 
+### Liberação editorial do Home Lab v0
+
+- F02, F08 e Q01 · D13. Depois do merge da PR #15, Carlos aprovou os textos em português, inglês e espanhol. O catálogo passa a publicar Home Lab v0 nas três rotas `/lab/homedroid/` localizadas.
+- Execute `yarn fcheck` para verificar os links nos três catálogos, os detalhes nas duas exportações e a ausência dos demais experimentos em prévia no build público.
+- A auditoria pública passou com 33 páginas localizadas, três a mais que a exportação da PR #15.
+
 [Guia de execução](AGENTS.md) · [Requisitos](docs/SPEC.md) · [Decisões](docs/DECISIONS.md)
 
 **Situação em 12/12/2026** — Metas 01 a 09 integradas na feat/v3. Meta 10 em revisão. A validação editorial será feita em uma conversa separada.

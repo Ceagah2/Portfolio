@@ -4,7 +4,6 @@ import { strict as assert } from "node:assert";
 const preview = process.argv.includes("--preview");
 const files = await readdir("out", { recursive: true, withFileTypes: true });
 const previewExperiments = {
-  homedroid: "Home Lab v0",
   "once-upon-a-nightmare": "Once Upon a Nightmare",
   "raccoon-city-stories": "Resident Evil · Raccoon City Stories",
 };
@@ -14,7 +13,6 @@ const forbidden = preview
       "Raccoon City Stories",
       ...Object.values(previewExperiments),
       "IntellTech",
-      "HomeDroid",
       "Levei dois meses",
       "Às vezes, reler",
       "procurar-emprego",
@@ -25,6 +23,7 @@ const marker = process.env.TEST_DRAFT;
 if (marker) forbidden.push(marker);
 let pages = 0;
 const labDetails = new Set();
+const homeLabLocales = new Set();
 const previewDetails = new Set();
 const careerPages = new Set([
   "out/pt-br/trajetoria/index.html",
@@ -49,6 +48,19 @@ for (const entry of files) {
   }
   if (path === "out/pt-br/lab/index.html")
     assert.equal(html.includes("Raccoon City Stories"), preview, path);
+  const labListing = /^out\/(en|pt-br|es)\/lab\/index\.html$/.exec(path);
+  if (labListing) {
+    assert(
+      html.includes('href="/' + labListing[1] + '/lab/homedroid/"'),
+      "Link do Home Lab v0 ausente em " + path,
+    );
+  }
+  const homeLabDetail =
+    /^out\/(en|pt-br|es)\/lab\/homedroid\/index\.html$/.exec(path);
+  if (homeLabDetail) {
+    homeLabLocales.add(homeLabDetail[1]);
+    assert.match(html, /<h1[^>]*>Home Lab v0<\/h1>/, path);
+  }
   const labDetail =
     /^out\/(en|pt-br|es)\/lab\/password-generator\/index\.html$/.exec(path);
   if (labDetail) {
@@ -80,6 +92,7 @@ for (const entry of files) {
 }
 assert(pages >= 21);
 assert.equal(labDetails.size, 3, "Detalhes do Password Generator ausentes");
+assert.equal(homeLabLocales.size, 3, "Detalhes do Home Lab v0 ausentes");
 assert.equal(
   previewDetails.size,
   preview ? 3 * Object.keys(previewExperiments).length : 0,
