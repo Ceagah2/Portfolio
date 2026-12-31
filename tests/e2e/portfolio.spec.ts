@@ -33,7 +33,9 @@ for (const path of [
   "trajetoria",
   "lab",
   "lab/homedroid",
+  "lab/once-upon-a-nightmare",
   "lab/password-generator",
+  "lab/raccoon-city-stories",
   "escritos",
 ]) {
   test("exportação e acessibilidade " + path, async ({ page }, info) => {

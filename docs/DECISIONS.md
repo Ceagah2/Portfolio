@@ -56,3 +56,7 @@ A validação editorial é conjunta para as três traduções nesta etapa. Para 
 A pedido de Carlos, integrar a PR #14 à branch `feat/08-lab-mdx` e reunir as mudanças em uma PR para `main`. A exportação pública segue a ordem editorial e a publicação da Trajetória já adotadas em `main` nos commits `545d96f` e `6b60d68`. Home Lab v0 segue em prévia durante a revisão das três traduções. O CI verifica os arquivos do commit diretamente com `yarn fcheck`.
 
 Após a integração da PR #15, Carlos aprovou as três traduções do Home Lab v0. A aprovação libera esse experimento para a exportação pública.
+
+## D14 · Publicação do catálogo completo do Lab
+
+Após a PR #16, Carlos autorizou a publicação dos seis itens existentes no Lab em português, inglês e espanhol. Aplicamos `published` a cada item atual. Os estados editoriais continuam a controlar a visibilidade dos próximos itens.

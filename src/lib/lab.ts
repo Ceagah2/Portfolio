@@ -20,7 +20,7 @@ const notes: Note[] = [
   {
     id: "raccoon-city-stories",
     slug: "raccoon-city-stories",
-    state: "preview",
+    state: "published",
     featured: true,
     topics: [tr("Jogos", "Games", "Juegos")],
     title: tr(
@@ -37,7 +37,7 @@ const notes: Note[] = [
   },
   {
     id: "one-illustration-at-a-time",
-    state: "preview",
+    state: "published",
     topics: [web, interfaceTopic],
     status: verified,
     title: tr(
@@ -53,7 +53,7 @@ const notes: Note[] = [
   },
   {
     id: "keyboard-navigation",
-    state: "preview",
+    state: "published",
     topics: [
       tr("Acessibilidade", "Accessibility", "Accesibilidad"),
       interfaceTopic,
@@ -108,7 +108,7 @@ const notes: Note[] = [
   {
     id: "once-upon-a-nightmare",
     slug: "once-upon-a-nightmare",
-    state: "preview",
+    state: "published",
     topics: [
       tr("Animação", "Animation", "Animación"),
       tr("Narrativa", "Storytelling", "Narrativa"),
