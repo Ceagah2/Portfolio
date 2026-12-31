@@ -4,7 +4,7 @@ import { strict as assert } from "node:assert";
 const preview = process.argv.includes("--preview");
 const files = await readdir("out", { recursive: true, withFileTypes: true });
 const previewExperiments = {
-  homedroid: "HomeDroid",
+  homedroid: "Home Lab v0",
   "once-upon-a-nightmare": "Once Upon a Nightmare",
   "raccoon-city-stories": "Resident Evil · Raccoon City Stories",
 };

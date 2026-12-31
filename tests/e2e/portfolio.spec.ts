@@ -146,7 +146,7 @@ test("da Home ao mesmo experimento nos três idiomas", async ({ page }) => {
 for (const { slug, title, headings } of [
   {
     slug: "homedroid",
-    title: "HomeDroid",
+    title: "Home Lab v0",
     headings: {
       "pt-br": "Mais uma vez, a culpa é do YouTube.",
       en: "Once again, YouTube is to blame.",
