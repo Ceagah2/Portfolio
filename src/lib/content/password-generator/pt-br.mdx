@@ -1,0 +1,98 @@
+## Cansei de procurar aquele código em Python.
+
+Sempre que precisava criar uma senha para algum serviço importante, recorria a um pequeno código em Python que executava no terminal para gerar uma senha aleatória.
+
+Depois de um incidente de segurança no ambiente profissional, que exigiu a rotação das nossas senhas, percebi quantas vezes precisava repetir esse processo.
+
+Foi quando pensei: por que não criar minha própria ferramenta?
+
+Além de resolver um problema recorrente, seria uma oportunidade de aprender mais sobre publicação de aplicações e aperfeiçoar minha metodologia de desenvolvimento.
+
+## De um botão a uma ferramenta.
+
+Escolhi Next.js e Tailwind CSS justamente por serem tecnologias com as quais já tenho bastante familiaridade. O objetivo não era aprender uma nova stack, mas explorar outras etapas do desenvolvimento.
+
+Em pouco mais de dez minutos, já tinha uma primeira versão funcional.
+
+Era extremamente simples: uma senha de 16 caracteres e um botão para gerar outra.
+
+Mas, como acontece frequentemente com meus projetos, comecei a pensar no que mais poderia adicionar.
+
+Utilizando Spec Driven Development e inteligência artificial, elaborei novas especificações e ampliei as possibilidades da ferramenta.
+
+<ExpandableContent summary="O que a ferramenta permite configurar?">
+
+- Senhas entre 8 e 128 caracteres.
+- Inclusão opcional de letras maiúsculas.
+- Inclusão opcional de números.
+- Inclusão opcional de caracteres especiais.
+- Aviso ao selecionar senhas com menos de 12 caracteres.
+- Seleção de caracteres especiais considerando as restrições comuns de diferentes plataformas.
+
+Essas configurações permitem adaptar a geração de senhas aos diferentes requisitos encontrados em serviços e plataformas.
+
+</ExpandableContent>
+
+Em aproximadamente 30 minutos, já tinha uma ferramenta muito mais completa do que aquela que havia imaginado inicialmente.
+
+Hoje, quando preciso criar uma senha, não preciso procurar aquele código em Python ou recorrer a um gerador desconhecido.
+
+**Simplesmente acesso o meu.**
+
+## Segurança não é opcional.
+
+Apesar da simplicidade da ferramenta, existe uma responsabilidade importante ao desenvolver um gerador de senhas.
+
+Toda a geração acontece localmente, no navegador, utilizando a Web Crypto API como fonte de aleatoriedade criptográfica.
+
+Uma das decisões estabelecidas durante a implementação foi não permitir alternativas menos seguras caso essa API estivesse indisponível.
+
+Nesse cenário, a geração é interrompida, em vez de recorrer a métodos como Math.random().
+
+<ExpandableContent summary="Uma decisão técnica: segurança e testabilidade">
+
+A fonte de aleatoriedade foi implementada de maneira independente, utilizando a função crypto.getRandomValues() da Web Crypto API.
+
+O provedor criptográfico é recebido por injeção de dependência, permitindo substituir a fonte de aleatoriedade em ambientes de teste e validar comportamentos específicos.
+
+Caso o ambiente não disponibilize a API necessária, a implementação lança um erro específico, SecureRandomUnavailableError.
+
+Não existe um mecanismo de fallback para uma fonte de aleatoriedade menos segura.
+
+Essa decisão permite manter uma responsabilidade bem definida para a função, facilitando sua validação sem comprometer os requisitos de segurança estabelecidos.
+
+</ExpandableContent>
+
+Por mais simples que seja um projeto, sua implementação precisa respeitar a responsabilidade daquilo que se propõe a fazer.
+
+**Prefiro que a ferramenta não gere uma senha a gerar uma senha na qual não posso confiar.**
+
+## Aprendendo além do código.
+
+O desenvolvimento da ferramenta foi apenas uma parte do experimento.
+
+Meu principal aprendizado aconteceu durante a publicação.
+
+Com meu próprio domínio, pude explorar a configuração de subdomínios, processos de build, deploy e as configurações de segurança necessárias para disponibilizar uma aplicação na internet.
+
+A ideia é transformar o ceagah.dev em meu próprio playground, utilizando subdomínios para disponibilizar novos experimentos e ferramentas.
+
+Cada publicação será também uma oportunidade de aprender mais sobre infraestrutura e segurança, respeitando as necessidades de cada aplicação.
+
+Publicar um projeto não significa apenas disponibilizar seu código na internet. Existe uma série de decisões e responsabilidades que começam justamente quando a implementação termina.
+
+O Password Generator foi meu primeiro passo nessa direção.
+
+## Finalmente, consegui parar.
+
+Uma das minhas maiores dificuldades ao desenvolver projetos pessoais é saber quando parar de adicionar funcionalidades.
+
+Curiosamente, com este projeto, consegui.
+
+A ferramenta resolve o problema para o qual foi criada, atende às minhas necessidades e está publicada.
+
+Não tenho planos de adicionar novas funcionalidades simplesmente porque posso.
+
+Considero este experimento concluído, sem deixar de lado a responsabilidade de manter a ferramenta funcionando corretamente.
+
+**Às vezes, um projeto não precisa crescer. Precisa apenas funcionar.**

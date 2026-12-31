@@ -4,6 +4,7 @@ import type { labNotes } from "@/lib/lab";
 import { tr } from "@/lib/portfolio";
 import type { Locale } from "@/lib/i18n/catalog";
 import { Button } from "@/components/ui/button";
+import { LabLinks } from "./lab-links";
 export function Lab({
   notes,
   locale: l,
@@ -68,13 +69,19 @@ export function Lab({
                     ? "md:col-span-2 bg-muted p-7 rounded-2xl"
                     : "border-t border-border py-6"
                 }
-                key={n.title}
+                key={n.id}
               >
                 <p className="font-mono text-primary text-sm">
                   {n.topics.join(" + ")} · {n.status}
                 </p>
                 <h2 className="text-2xl font-bold mt-3 mb-4">{n.title}</h2>
                 <p className="max-w-[65ch] text-muted-foreground">{n.body}</p>
+                <LabLinks
+                  locale={l}
+                  title={n.title}
+                  path={n.path}
+                  url={n.url}
+                />
               </article>
             ),
         )}

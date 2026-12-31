@@ -2,6 +2,8 @@ import { ContactForm } from "@/components/shared/contact";
 import { copy } from "@/lib/contact";
 import { Writing } from "@/components/shared/writing";
 import { Lab } from "@/components/shared/lab";
+import { LabLinks } from "@/components/shared/lab-links";
+import { Body } from "@/components/shared/body";
 import { labNotes } from "@/lib/lab";
 import { Career } from "@/components/shared/career";
 import { notFound } from "next/navigation";
@@ -18,7 +20,7 @@ import Image from "next/image";
 import { Scene } from "@/components/shared/theme-switcher";
 import { features, projects, tr, url } from "@/lib/portfolio";
 import { SiteHeader, SiteFooter } from "@/components/shared/navigation";
-import { Eyebrow } from "@/components/shared/editorial";
+import { Eyebrow, PageHero } from "@/components/shared/editorial";
 import { ProjectPage } from "@/components/shared/project-page";
 export const dynamicParams = false;
 export function generateStaticParams({
@@ -60,6 +62,10 @@ export async function generateMetadata(props: Props) {
 export default async function Page(props: Props) {
   const { l, item } = await resolve(props);
   const { collection, detail, routes } = item;
+  const notes = collection === "lab" ? labNotes(l) : [];
+  const experiment = detail
+    ? notes.find((note) => note.id === item.id)
+    : undefined;
   const n = navigation[l];
   const feature = !detail && features.find((f) => f.key === collection);
   const project = projects.find((p) => p.id === item.id);
@@ -88,44 +94,67 @@ export default async function Page(props: Props) {
       <SiteHeader locale={l} routes={routes} />
       <main className="wrap py-10" id="content" tabIndex={-1}>
         {back}
-        <header
-          className={
-            contact
-              ? "pair py-10 md:items-start"
-              : media
-                ? "pair py-12 md:py-16"
-                : "py-10"
-          }
-        >
-          <div>
-            <Eyebrow>{detail ? n[collection] : "ceagah.dev"}</Eyebrow>
-            <h1 className="mt-4 max-w-[22ch] text-[clamp(2.5rem,6vw,5rem)] leading-[1.06] font-bold tracking-tighter">
-              {contact ? copy.title[l] : item.title}
-            </h1>
-            <p className="mt-5 text-xl text-muted-foreground max-w-[56ch]">
-              {item.summary}
+        {experiment ? (
+          <PageHero label={n.lab} title={item.title} description={item.summary}>
+            <p className="font-mono text-primary text-sm">
+              {experiment.topics.join(" + ")} · {experiment.status}
             </p>
-            {contact && (
-              <>
-                <p className="my-5">{copy.intro[l]}</p>
-                <a href="https://github.com/Ceagah2" className="go">
-                  GitHub ↗
-                </a>
-              </>
-            )}
-            {project && (
-              <p className="mt-6 text-primary font-mono text-sm">
-                {project.tag} ·{" "}
-                {tr("Em desenvolvimento", "In development", "En desarrollo")[l]}
+            <LabLinks
+              locale={l}
+              title={item.title}
+              url={experiment.url}
+              repositoryUrl={experiment.repositoryUrl}
+            />
+          </PageHero>
+        ) : (
+          <header
+            className={
+              contact
+                ? "pair py-10 md:items-start"
+                : media
+                  ? "pair py-12 md:py-16"
+                  : "py-10"
+            }
+          >
+            <div>
+              <Eyebrow>{detail ? n[collection] : "ceagah.dev"}</Eyebrow>
+              <h1 className="mt-4 max-w-[22ch] text-[clamp(2.5rem,6vw,5rem)] leading-[1.06] font-bold tracking-tighter">
+                {contact ? copy.title[l] : item.title}
+              </h1>
+              <p className="mt-5 text-xl text-muted-foreground max-w-[56ch]">
+                {item.summary}
               </p>
-            )}
-          </div>
-          {contact ? <ContactForm locale={l} /> : media}
-        </header>
+              {contact && (
+                <>
+                  <p className="my-5">{copy.intro[l]}</p>
+                  <a href="https://github.com/Ceagah2" className="go">
+                    GitHub ↗
+                  </a>
+                </>
+              )}
+              {project && (
+                <p className="mt-6 text-primary font-mono text-sm">
+                  {project.tag} ·{" "}
+                  {
+                    tr("Em desenvolvimento", "In development", "En desarrollo")[
+                      l
+                    ]
+                  }
+                </p>
+              )}
+            </div>
+            {contact ? <ContactForm locale={l} /> : media}
+          </header>
+        )}
         {collection === "projects" && <ProjectPage locale={l} item={item} />}
         {collection === "career" && <Career locale={l} />}
         {collection === "writing" && <Writing locale={l} item={item} />}
-        {collection === "lab" && <Lab locale={l} notes={labNotes(l)} />}
+        {collection === "lab" &&
+          (detail ? (
+            <Body id={item.id} locale={l} />
+          ) : (
+            <Lab locale={l} notes={notes} />
+          ))}
         <div className="mt-12">{back}</div>
       </main>
       <SiteFooter locale={l} routes={routes} />

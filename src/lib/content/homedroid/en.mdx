@@ -1,0 +1,86 @@
+## Once again, YouTube is to blame.
+
+While watching videos on YouTube, I came across HomeDroid, an idea for repurposing old Android devices as small home servers.
+
+The video showed uses such as storing images, movies, and TV shows. I started thinking about another use: having a place of my own to record ideas and access my development environment while away from home.
+
+Ideas tend to arrive at inconvenient times. Until then, many ended up scattered across conversations in my ChatGPT account. I wanted to turn those ideas into files in my own environment, consult documents, and continue a task without sitting at my computer.
+
+The HomeDroid name suited the plan. Finding a cooperative Android device was another matter.
+
+## Three phones and no server.
+
+I had three old smartphones available for the experiment.
+
+None of them would charge.
+
+Before configuring a network or installing a service, I discovered that I owned three excellent examples of electronic waste. I started looking for used phones around R$200 and considered a Raspberry Pi.
+
+Then I realized I already had a machine available: my 2017 MacBook Pro, with my projects, tools, and Codex configured.
+
+I started using the Mac to run the work instead of buying another device. Android stayed in the story as a way to access it.
+
+**We skipped the Droid stage and arrived at version 0 of my Home Lab.**
+
+## A place for ideas that I can reach from anywhere.
+
+The goal is still to have a place of my own to record and develop ideas. The first milestone was setting up access to that environment.
+
+I opened the Mac's terminal over SSH from Windows. Then I configured access from my Android phone using Termius. We used the Tailscale VPN to reach the Mac from outside my home Wi-Fi.
+
+The 4G test worked. My phone could access the Mac's terminal without being connected to the home network.
+
+<ExpandableContent summary="What does each tool do?">
+
+- **MacBook:** stores files and runs Codex and the development tools.
+- **Windows:** provides one way to access the Mac's terminal over SSH.
+- **Android:** lets me access that same environment from my phone.
+- **Tailscale:** provides VPN connectivity for access away from home.
+- **SSH:** lets me work in the remote terminal.
+- **Termius:** is the SSH client I use on Android.
+- **screen:** keeps the terminal session running after I disconnect.
+
+Files saved in this environment live on the Mac. That does not mean the Codex model runs locally: using the AI service still depends on its connection and terms.
+
+</ExpandableContent>
+
+**An odd idea can now become a Markdown file without waiting until I get home.**
+
+## Disconnecting without ending the work.
+
+Reaching the Mac was only part of the problem. I also wanted to leave and return without losing the session I was working in.
+
+We tried installing tmux, but Homebrew encountered support limitations on macOS Ventura Intel and a permissions issue. The installation did not complete.
+
+The screen utility available on the Mac met that need. I created a session, opened Codex inside it, disconnected SSH, and was able to return to the same terminal later.
+
+We also configured the Mac to stay awake while plugged in, with its display off and lid open. These address different needs: screen keeps the session alive; the power settings keep the system available.
+
+## Did it work, or did we just get a nice-looking terminal?
+
+We tested it with a Python task that waited three minutes and printed a completion message. I detached the screen session, ended the SSH connection, and let the Mac's display turn off.
+
+When I returned and reattached the session, the message was there: test completed.
+
+<ExpandableContent summary="What did we validate in this first version?">
+
+- SSH access to the Mac from Windows.
+- Access from Android with Termius and Tailscale over 4G.
+- Returning to the Codex session after disconnecting SSH.
+- A task completing after disconnection with the display off.
+
+This was a short test that validated the initial workflow. I still need to observe longer periods of use and document what happens after restarts and power interruptions.
+
+screen does not restore processes after the Mac shuts down. Organizing the records and backing up the files are also part of the lab's next steps.
+
+</ExpandableContent>
+
+## Science without documentation is just messing around.
+
+My Home Lab started with equipment I already owned. I can now reach the Mac from Windows or my phone and return to a working session.
+
+Next, I want to organize the records so my ideas have a place where I can easily find and develop them. Later, I want to move to a dedicated server as actual use reveals what I need.
+
+I will document the decisions, tests, limitations, and unsuccessful attempts. Sharing what I learn beyond my everyday interface work is part of the point of this lab.
+
+**Every mad scientist needs a laboratory. Mine started with three phones that would not turn on and a Mac that still had work to do.**

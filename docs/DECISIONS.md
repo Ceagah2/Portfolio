@@ -50,3 +50,7 @@ Por solicitação de Carlos, as Metas 05 a 09 compartilham uma branch e uma PR p
 O modo de revisão permite conferir as páginas com conteúdo provisório nos três idiomas sem liberar material no build padrão. No desenvolvimento e na exportação de prévia, o portfólio contém os exemplos editoriais preparados para esta revisão. A exportação padrão omite as narrativas MDX provisórias, os vínculos, as notas e o artigo em preparação. O site permanece com noindex. Textos de apresentação da Home e resumos dos projetos ainda precisam de revisão antes do lançamento.
 
 A validação editorial é conjunta para as três traduções nesta etapa. Para liberar versões em datas diferentes, será necessário separar os estados por idioma e adaptar alternates e seletor às traduções disponíveis.
+
+## D13 · Integração editorial de fim de ano · 31/12/2026
+
+A pedido de Carlos, integrar a PR #14 à branch `feat/08-lab-mdx` e reunir as mudanças em uma PR para `main`. A exportação pública segue a ordem editorial e a publicação da Trajetória já adotadas em `main` nos commits `545d96f` e `6b60d68`. Home Lab v0 segue em prévia durante a revisão das três traduções. O CI verifica os arquivos do commit diretamente com `yarn fcheck`.

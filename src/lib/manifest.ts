@@ -1,4 +1,5 @@
 import { writings } from "./writing";
+import { labEntries } from "./lab";
 import { z } from "zod";
 import { type Locale } from "./i18n/catalog";
 import { navigation } from "./i18n/navigation";
@@ -62,6 +63,9 @@ export function manifest(l: Locale) {
     list("career"),
     list("contact"),
     list("lab"),
+    ...labEntries().flatMap(({ id, slug, title, body }) =>
+      slug ? [entry("lab", id, title[l], body[l], tr(slug, slug, slug))] : [],
+    ),
     list("writing"),
     ...writings().map((a) =>
       entry("writing", a.id, a.title[l], a.summary[l], a.slugs),

@@ -1,22 +1,28 @@
 import { visible, type State } from "./publication";
-import { tr } from "./portfolio";
+import { tr, url } from "./portfolio";
 import type { Locale } from "./i18n/catalog";
 type Note = {
+  id: string;
+  slug?: string;
   state: State;
   featured?: boolean;
-  topic: ReturnType<typeof tr>;
-  extra?: ReturnType<typeof tr>;
+  topics: ReturnType<typeof tr>[];
   title: ReturnType<typeof tr>;
   status: ReturnType<typeof tr>;
   body: ReturnType<typeof tr>;
+  url?: string;
+  repositoryUrl?: string;
 };
 const web = tr("Web", "Web", "Web");
+const interfaceTopic = tr("Interface", "Interface", "Interfaz");
 const verified = tr("Testado", "Tested", "Probado");
 const notes: Note[] = [
   {
+    id: "raccoon-city-stories",
+    slug: "raccoon-city-stories",
     state: "preview",
     featured: true,
-    topic: tr("Jogos", "Games", "Juegos"),
+    topics: [tr("Jogos", "Games", "Juegos")],
     title: tr(
       "Resident Evil · Raccoon City Stories",
       "Resident Evil · Raccoon City Stories",
@@ -30,9 +36,9 @@ const notes: Note[] = [
     ),
   },
   {
+    id: "one-illustration-at-a-time",
     state: "preview",
-    topic: web,
-    extra: tr("Interface", "Interface", "Interfaz"),
+    topics: [web, interfaceTopic],
     status: verified,
     title: tr(
       "Uma ilustração por vez",
@@ -46,9 +52,12 @@ const notes: Note[] = [
     ),
   },
   {
+    id: "keyboard-navigation",
     state: "preview",
-    extra: tr("Interface", "Interface", "Interfaz"),
-    topic: tr("Acessibilidade", "Accessibility", "Accesibilidad"),
+    topics: [
+      tr("Acessibilidade", "Accessibility", "Accesibilidad"),
+      interfaceTopic,
+    ],
     status: verified,
     title: tr(
       "Até onde dá para ir com Tab?",
@@ -61,24 +70,92 @@ const notes: Note[] = [
       "Dejé el ratón y recorrí el menú. Escape debe devolver el foco al botón que abrió las opciones para que el siguiente Tab tenga un destino previsible.",
     ),
   },
+  {
+    id: "password-generator",
+    slug: "password-generator",
+    state: "published",
+    featured: true,
+    url: "https://password.ceagah.dev",
+    topics: [web, tr("Segurança", "Security", "Seguridad")],
+    title: tr("Password Generator", "Password Generator", "Password Generator"),
+    status: tr("Concluído", "Completed", "Completado"),
+    body: tr(
+      "A geração acontece localmente no navegador, utilizando a Web Crypto API, sem recorrer a fontes de aleatoriedade menos seguras.",
+      "Passwords are generated locally in the browser using the Web Crypto API, without falling back to less secure sources of randomness.",
+      "Las contraseñas se generan localmente en el navegador mediante la Web Crypto API, sin recurrir a fuentes de aleatoriedad menos seguras.",
+    ),
+  },
+  {
+    id: "homedroid",
+    slug: "homedroid",
+    state: "preview",
+    topics: [
+      tr("Infraestrutura", "Infrastructure", "Infraestructura"),
+      tr("Acesso remoto", "Remote access", "Acceso remoto"),
+    ],
+    title: tr("Home Lab v0", "Home Lab v0", "Home Lab v0"),
+    status: tr(
+      "Acesso remoto validado",
+      "Remote access validated",
+      "Acceso remoto validado",
+    ),
+    body: tr(
+      "O HomeDroid virou meu Home Lab v0: um Mac acessível pelo Windows e pelo Android, inclusive pelo 4G, como ponto de partida para reunir minhas ideias em um lugar próprio.",
+      "HomeDroid became my Home Lab v0: a Mac accessible from Windows and Android, including over 4G, as a starting point for keeping my ideas in a place of my own.",
+      "HomeDroid se convirtió en mi Home Lab v0: un Mac accesible desde Windows y Android, incluso por 4G, como punto de partida para reunir mis ideas en un lugar propio.",
+    ),
+  },
+  {
+    id: "once-upon-a-nightmare",
+    slug: "once-upon-a-nightmare",
+    state: "preview",
+    topics: [
+      tr("Animação", "Animation", "Animación"),
+      tr("Narrativa", "Storytelling", "Narrativa"),
+    ],
+    title: tr(
+      "Once Upon a Nightmare",
+      "Once Upon a Nightmare",
+      "Once Upon a Nightmare",
+    ),
+    status: tr("Em produção", "In production", "En producción"),
+    body: tr(
+      "Um experimento para produzir histórias curtas de suspense com JavaScript, React e Remotion, criando personagens e movimentos reutilizáveis.",
+      "An experiment in making short suspense stories with JavaScript, React, and Remotion by building reusable characters and movements.",
+      "Un experimento para producir historias cortas de suspense con JavaScript, React y Remotion, creando personajes y movimientos reutilizables.",
+    ),
+  },
 ];
-export function labNotes(l: Locale) {
+export function labEntries() {
   const marker = process.env.TEST_DRAFT;
   const input = marker
     ? [
         ...notes,
         {
           ...notes[0],
+          id: "test-draft",
+          slug: "test-draft-" + marker,
           state: "draft" as const,
           body: tr(marker, marker, marker),
         },
       ]
     : notes;
-  return visible(input).map((n) => ({
+  const entries = visible(input);
+  if (new Set(entries.map((n) => n.id)).size !== entries.length)
+    throw Error("Duplicate Lab experiment ID");
+  return entries;
+}
+
+export function labNotes(l: Locale) {
+  return labEntries().map((n) => ({
+    id: n.id,
     title: n.title[l],
     body: n.body[l],
-    topics: n.extra ? [n.topic[l], n.extra[l]] : [n.topic[l]],
+    topics: n.topics.map((topic) => topic[l]),
     featured: n.featured,
     status: n.status[l],
+    path: n.slug ? url(l, "lab", n.slug) : undefined,
+    url: n.url,
+    repositoryUrl: n.repositoryUrl,
   }));
 }

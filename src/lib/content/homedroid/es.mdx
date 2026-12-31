@@ -1,0 +1,86 @@
+## Una vez más, la culpa es de YouTube.
+
+Mientras veía vídeos en YouTube, descubrí HomeDroid, una propuesta para reutilizar dispositivos Android antiguos como pequeños servidores domésticos.
+
+El vídeo mostraba usos como almacenar imágenes, películas y series. Pero empecé a pensar en otra utilidad: tener un lugar propio para registrar mis ideas y acceder a mi entorno de desarrollo incluso lejos de casa.
+
+Las ideas suelen llegar en los momentos más inoportunos. Hasta entonces, muchas terminaban repartidas entre conversaciones de mi cuenta de ChatGPT. Quería convertirlas en archivos dentro de mi propio entorno, consultar documentos y continuar una tarea sin estar delante del ordenador.
+
+El nombre HomeDroid encajaba con el plan. El problema era encontrar un Android que colaborara.
+
+## Tres teléfonos y ningún servidor.
+
+Tenía tres smartphones antiguos disponibles para el experimento.
+
+Ninguno cargaba.
+
+Antes de configurar una red o instalar un servicio, descubrí que tenía tres excelentes ejemplos de basura electrónica. Empecé a buscar teléfonos usados por unos 200 reales y consideré una Raspberry Pi.
+
+Entonces me di cuenta de que ya tenía una máquina disponible: mi MacBook Pro de 2017, con los proyectos, las herramientas y Codex configurados.
+
+Empecé a utilizar el Mac para ejecutar las tareas en lugar de comprar otro equipo. Android siguió en la historia como punto de acceso.
+
+**Nos saltamos la fase del Droid y llegamos a la versión 0 de mi Home Lab.**
+
+## Un lugar para las ideas, accesible desde donde esté.
+
+El objetivo sigue siendo tener un lugar propio para registrar y desarrollar mis ideas. La primera entrega fue preparar el acceso a ese entorno.
+
+Abrí el terminal del Mac por SSH desde Windows. Después configuré el acceso desde mi Android utilizando Termius. Para llegar al Mac fuera del Wi-Fi de casa, utilizamos la VPN de Tailscale.
+
+La prueba con 4G funcionó. Mi teléfono pudo acceder al terminal del Mac sin estar conectado a la red doméstica.
+
+<ExpandableContent summary="¿Qué función cumple cada herramienta?">
+
+- **MacBook:** guarda los archivos y ejecuta Codex y las herramientas de desarrollo.
+- **Windows:** es uno de los puntos de acceso al terminal del Mac por SSH.
+- **Android:** permite acceder al mismo entorno desde el teléfono.
+- **Tailscale:** proporciona la conectividad por VPN para acceder desde fuera de casa.
+- **SSH:** permite trabajar en el terminal remoto.
+- **Termius:** es el cliente SSH que utilizo en Android.
+- **screen:** mantiene la sesión del terminal en ejecución después de desconectarme.
+
+Los archivos que guardo en este entorno quedan en el Mac. Eso no significa que el modelo de Codex se ejecute localmente: el uso del servicio de IA sigue dependiendo de su conexión y sus condiciones.
+
+</ExpandableContent>
+
+**Una idea disparatada ya puede convertirse en un archivo Markdown sin esperar a que llegue a casa.**
+
+## Desconectarme sin terminar el trabajo.
+
+Poder entrar al Mac era solo una parte del problema. También quería salir y volver sin perder la sesión en la que estaba trabajando.
+
+Intentamos instalar tmux, pero Homebrew encontró limitaciones de soporte en macOS Ventura Intel y un problema de permisos. La instalación no se completó.
+
+La herramienta screen disponible en el Mac resolvió esa necesidad. Creé una sesión, abrí Codex dentro de ella, desconecté el SSH y pude recuperar el mismo terminal después.
+
+También configuramos el Mac para seguir activo, conectado al cargador, con la pantalla apagada y la tapa abierta. Son necesidades distintas: screen mantiene la sesión y la configuración de energía mantiene el sistema disponible.
+
+## ¿Funcionó de verdad o solo apareció un terminal bonito?
+
+Para comprobarlo, iniciamos una tarea de Python con una espera de tres minutos y un mensaje de finalización. Dejé la sesión en screen, cerré la conexión SSH y permití que se apagara la pantalla del Mac.
+
+Cuando volví y recuperé la sesión, el mensaje estaba allí: prueba completada.
+
+<ExpandableContent summary="¿Qué validamos en esta primera versión?">
+
+- Acceso al Mac por SSH desde Windows.
+- Acceso desde Android con Termius y Tailscale, utilizando 4G.
+- Recuperación de la sesión de Codex después de desconectar el SSH.
+- Finalización de una tarea tras la desconexión y con la pantalla apagada.
+
+Fue una prueba breve que validó el primer flujo. Todavía necesito observar periodos de uso más largos y documentar el comportamiento tras reinicios e interrupciones de energía.
+
+screen no recupera procesos después de apagar el Mac. La organización de los registros y las copias de seguridad también forman parte de la evolución del laboratorio.
+
+</ExpandableContent>
+
+## Ciencia sin documentación es solo hacer locuras.
+
+Mi Home Lab empezó con el equipo que ya tenía. Ahora puedo acceder al Mac desde Windows o desde el teléfono y recuperar una sesión de trabajo.
+
+El siguiente paso es organizar los registros para que mis ideas tengan un lugar donde consultarlas y desarrollarlas fácilmente. Más adelante quiero pasar a un servidor dedicado, según el uso muestre lo que realmente necesito.
+
+Documentaré las decisiones, las pruebas, las limitaciones y los intentos fallidos. Parte de la gracia del laboratorio está en compartir lo que aprendo fuera de mi trabajo diario con interfaces.
+
+**Todo científico loco necesita un laboratorio. El mío empezó con tres teléfonos que ni encendían y un Mac al que todavía le quedaba trabajo.**
