@@ -65,6 +65,8 @@ O relato passa da intenção de comprar um Android para a infraestrutura inicial
 
 O objetivo é centralizar ideias em arquivos no ambiente pessoal. Organização dos registros, backup, disponibilidade prolongada e servidor dedicado são evolução futura. Não apresentar o Codex como modelo executado localmente. O título e o resumo passam a Home Lab v0, preservando o ID e o slug `homedroid` e o estado editorial `preview` para revisão das três traduções.
 
+Carlos aprovou os textos em português, inglês e espanhol. O registro passa para `published` com o mesmo slug nos três idiomas.
+
 ## Antes de liberar um item
 
 1. Validar fatos com Carlos e remover informações de terceiros ou material confidencial.

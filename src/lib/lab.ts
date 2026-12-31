@@ -88,7 +88,7 @@ const notes: Note[] = [
   {
     id: "homedroid",
     slug: "homedroid",
-    state: "preview",
+    state: "published",
     topics: [
       tr("Infraestrutura", "Infrastructure", "Infraestructura"),
       tr("Acesso remoto", "Remote access", "Acceso remoto"),
