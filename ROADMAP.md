@@ -171,3 +171,10 @@ A PR #9 foi integrada à feat/v3. O encerramento da Home mantém o GitHub e leva
 - Executar `yarn fcheck`. A exportação padrão de teste não recebe chave, a prévia de teste usa uma chave fictícia e o Playwright intercepta o captcha e o envio. Conferir no artefato playwright as capturas em português, inglês e espanhol.
 - Conferir foco e descrição dos erros, bloqueio de envio duplicado, campos preservados em falhas, timeout de 15 segundos, expiração, nova verificação e limpeza após resposta positiva. O sucesso indica aceitação pelo serviço.
 - Carlos confirmou a criação do formulário exclusivo e a ativação do hCaptcha no Web3Forms. O build aceita a chave pública de WEB3_FORMS_API_KEY e prioriza NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY quando preenchida. Confirmar a rejeição de um token inválido e o recebimento de uma mensagem autorizada na caixa correta. Registrar data e resultado sem incluir dados pessoais. Pendentes também revisão de privacidade, textos e leitor de tela com o widget real.
+
+## Cartão de visita digital · 01/01/2027
+
+- F02, F03 e D02/D06: rota estática independente `/card/`, com versões em português, inglês e espanhol, acesso direto pelo QR Code e sem inclusão no manifesto editorial, menus ou rodapé do portfólio. Metadados próprios com `noindex, nofollow`; o endereço é público para quem o conhecer, não um controle de acesso.
+- Layout aprovado em desktop e mobile, com o ícone CH oficial, tema do sistema por padrão, seletor de idioma, download do vCard e atalhos para portfólio, LinkedIn, GitHub e contato. O vCard contém somente nome profissional, função e site; sem telefone ou e-mail pessoal.
+- Cenários de aceite: recarregar o endereço direto, navegar por teclado, alternar idioma e tema mantendo a página, baixar o vCard sem JavaScript e verificar os destinos. A auditoria das duas exportações exige o cartão e o vCard e verifica sua ausência nos links das demais páginas.
+- Executar `yarn fcheck` e consultar as capturas dos dois temas em 320, 390 e 1440 px no artefato Playwright do CI. Validar o QR Code real e a importação do vCard em Android/iOS antes de enviar os cartões físicos à gráfica.
