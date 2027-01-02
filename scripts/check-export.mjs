@@ -29,6 +29,18 @@ if (marker) forbidden.push(marker);
 let pages = 0;
 const labDetails = new Set();
 const labListings = new Set();
+const cardPages = new Set([
+  "out/card/index.html",
+  "out/pt-br/card/index.html",
+  "out/en/card/index.html",
+  "out/es/card/index.html",
+]);
+const vcard = await readFile("out/carlos-ceagah.vcf", "utf8");
+assert.match(vcard, /^BEGIN:VCARD\r?\nVERSION:3\.0\r?\n/);
+assert.match(vcard, /^FN:Carlos Ceagah\r?$/m);
+assert.match(vcard, /^URL:https:\/\/ceagah\.dev\/\r?$/m);
+assert.match(vcard, /END:VCARD\r?\n$/);
+assert.doesNotMatch(vcard, /^(TEL|EMAIL)[;:]/m);
 const careerPages = new Set([
   "out/pt-br/trajetoria/index.html",
   "out/en/career/index.html",
@@ -40,10 +52,22 @@ for (const entry of files) {
   const bytes = await readFile(path);
   for (const term of forbidden)
     assert(!bytes.includes(term), "Conteúdo restrito em " + path);
-  if (entry.name !== "index.html" || !/^out\/(en|pt-br|es)\//.test(path))
-    continue;
-  pages++;
+  if (entry.name !== "index.html") continue;
   const html = bytes.toString();
+  const isCard = cardPages.delete(path);
+  if (isCard) {
+    assert.match(html, /name="robots" content="noindex, nofollow"/, path);
+    assert.match(html, /href="\/carlos-ceagah\.vcf" download/, path);
+    assert.match(html, /src="\/favicon-192\.png"/, path);
+  } else {
+    assert.doesNotMatch(
+      html,
+      /<a [^>]*href="\/(?:pt-br\/|en\/|es\/)?card\/?"/,
+      "Cartão exposto na navegação: " + path,
+    );
+  }
+  if (!isCard && !/^out\/(en|pt-br|es)\//.test(path)) continue;
+  pages++;
   assert.match(html, /name="robots" content="noindex/, path);
   assert.equal(html.match(/<h1\b/g)?.length, 1, path);
   if (careerPages.delete(path)) {
@@ -83,6 +107,7 @@ for (const entry of files) {
   }
   for (const [, href] of html.matchAll(/<a [^>]*?href="(\/[^"]*)"/g)) {
     const route = href.split("#")[0];
+    if (isCard && route === "/carlos-ceagah.vcf") continue;
     assert(
       files.some(
         (e) =>
@@ -94,6 +119,7 @@ for (const entry of files) {
   }
 }
 assert(pages >= 21);
+assert.equal(cardPages.size, 0, "Cartões estáticos ausentes");
 assert.equal(labListings.size, 3, "Catálogos do Lab ausentes");
 assert.equal(
   labDetails.size,
